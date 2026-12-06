@@ -14,7 +14,7 @@ export function createProvider(): LlmProvider {
     case 'claude-cli':
       return new ClaudeCliProvider(env.LLM_MODEL || 'sonnet');
     case 'ollama':
-      return new OpenAiCompatibleProvider('ollama', env.LLM_BASE_URL || 'http://localhost:11434/v1', env.LLM_MODEL || 'qwen3.5:9b', '');
+      return new OpenAiCompatibleProvider('ollama', env.LLM_BASE_URL || 'http://localhost:11434/v1', env.LLM_MODEL || 'qwen3.5:9b', '', true);
     case 'openai-compatible':
       return new OpenAiCompatibleProvider('openai-compatible', env.LLM_BASE_URL, env.LLM_MODEL, env.LLM_API_KEY);
     case 'mock':

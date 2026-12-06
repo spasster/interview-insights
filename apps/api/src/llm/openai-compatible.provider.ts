@@ -12,6 +12,8 @@ export class OpenAiCompatibleProvider implements LlmProvider {
     private readonly baseUrl: string,
     readonly model: string,
     private readonly apiKey: string,
+    /** Ollama: выключить рассуждения. Qwen 3.5 по умолчанию «думает» и тратит на это весь лимит токенов до JSON. */
+    private readonly noThinking = false,
   ) {
     this.name = name;
     if (!baseUrl) throw new FatalLlmError(`LLM_PROVIDER=${name}, но LLM_BASE_URL пустой`);
@@ -29,6 +31,7 @@ export class OpenAiCompatibleProvider implements LlmProvider {
           model: this.model,
           max_tokens: req.maxTokens,
           temperature: 0,
+          ...(this.noThinking ? { reasoning_effort: 'none' } : {}),
           messages: [
             { role: 'system', content: req.system },
             { role: 'user', content: req.prompt },

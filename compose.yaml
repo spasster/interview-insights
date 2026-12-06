@@ -52,5 +52,30 @@ services:
     depends_on:
       api: { condition: service_started }
 
+  # Локальная модель для проверяющих, без ключей: docker compose --profile ollama up
+  # и в .env: LLM_PROVIDER=ollama, LLM_BASE_URL=http://ollama:11434/v1
+  ollama:
+    image: ollama/ollama:0.40.21
+    profiles: [ollama]
+    volumes: [ollama:/root/.ollama]
+    environment:
+      # По умолчанию окно маленькое: кусок интервью с промптом не влезает, модель видит обрывок и зацикливается
+      OLLAMA_CONTEXT_LENGTH: "16384"
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      retries: 20
+
+  # Один раз скачивает модель (qwen3.5:9b ≈ 6 ГБ) в volume и выходит
+  ollama-pull:
+    image: ollama/ollama:0.40.21
+    profiles: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen3.5:9b}"]
+    depends_on:
+      ollama: { condition: service_healthy }
+
 volumes:
   pgdata:
+  ollama:

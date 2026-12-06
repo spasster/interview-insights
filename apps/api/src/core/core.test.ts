@@ -157,6 +157,11 @@ describe('quotes', () => {
     expect(verifyQuote('записи накапливаются и я их не открываю', turns, 'Спикер 1').status).toBe('not_found');
   });
 
+  it('обрезанное слово на краю цитаты — не дословно (нашёл бенчмарк)', () => {
+    expect(verifyQuote('записи копятся и я их просто не смот', turns, 'Спикер 1').status).not.toBe('exact');
+    expect(verifyQuote('иси копятся и я их просто не смотрю', turns, 'Спикер 1').status).not.toBe('exact');
+  });
+
   it('слишком короткая цитата не проверяема', () => {
     expect(verifyQuote('ну да', turns, 'Спикер 1').status).toBe('not_found');
   });

@@ -72,9 +72,14 @@ function toOriginal(n: Normalized, normStart: number, normEnd: number) {
 
 function findExact(quote: string, turn: Turn): QuoteMatch | null {
   const nt = normalize(turn.text);
-  const idx = nt.norm.indexOf(quote);
-  if (idx === -1) return null;
-  return { status: 'exact', score: 1, turnIndex: turn.index, ...toOriginal(nt, idx, idx + quote.length) };
+  // Только по границам слов: иначе обрезанное «пофи» засчитывается как дословное «пофиг»
+  for (let idx = nt.norm.indexOf(quote); idx !== -1; idx = nt.norm.indexOf(quote, idx + 1)) {
+    const end = idx + quote.length;
+    if ((idx === 0 || nt.norm[idx - 1] === ' ') && (end === nt.norm.length || nt.norm[end] === ' ')) {
+      return { status: 'exact', score: 1, turnIndex: turn.index, ...toOriginal(nt, idx, end) };
+    }
+  }
+  return null;
 }
 
 function findFuzzy(quote: string, turn: Turn): QuoteMatch | null {

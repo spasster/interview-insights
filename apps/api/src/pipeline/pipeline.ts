@@ -42,7 +42,11 @@ export class Pipeline {
       where: { id: runId },
       include: { study: { include: { hypotheses: { orderBy: { code: 'asc' } }, interviews: true } }, steps: { orderBy: { order: 'asc' } } },
     });
-    await this.db.run.update({ where: { id: runId }, data: { status: 'running', error: null } });
+    // Модель пишем здесь, а не при создании: прогон создаёт API, а разбирает воркер, и .env у них может отличаться.
+    await this.db.run.update({
+      where: { id: runId },
+      data: { status: 'running', error: null, provider: this.llm.provider.name, model: this.llm.provider.model },
+    });
 
     const pending = run.steps.filter((s) => s.status !== 'done' && s.status !== 'skipped');
     // Интервью разбираются параллельно (до EXTRACT_CONCURRENCY), темы и гипотезы — после всех.

@@ -122,5 +122,12 @@ export class StudiesService {
 function summarizeTurns(turns: Turn[]) {
   const speakers = [...new Set(turns.map((t) => t.speaker))];
   const last = turns.at(-1)?.start ?? null;
-  return { turnCount: turns.length, speakers, durationSec: last };
+  // Первая длинная реплика каждого спикера: по ней человек в UI узнаёт, кто интервьюер.
+  const samples = Object.fromEntries(
+    speakers.map((sp) => {
+      const t = turns.find((x) => x.speaker === sp && x.text.length > 40) ?? turns.find((x) => x.speaker === sp)!;
+      return [sp, t.text.length > 160 ? `${t.text.slice(0, 160)}…` : t.text];
+    }),
+  );
+  return { turnCount: turns.length, speakers, samples, durationSec: last };
 }

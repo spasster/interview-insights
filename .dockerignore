@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.nuxt
+**/.output
+apps/api/src/generated
+.env
+.git
+docs
+demo

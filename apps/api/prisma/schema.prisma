@@ -1,0 +1,189 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Study {
+  id         String       @id @default(cuid())
+  title      String
+  goal       String?
+  isDemo     Boolean      @default(false)
+  createdAt  DateTime     @default(now())
+  hypotheses Hypothesis[]
+  interviews Interview[]
+  runs       Run[]
+}
+
+model Hypothesis {
+  id      String             @id @default(cuid())
+  studyId String
+  study   Study              @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  code    String // H1, H2…
+  text    String
+  results HypothesisResult[]
+}
+
+/// Расшифровка уже после маскировки ПДн: оригинал не храним.
+model Interview {
+  id           String        @id @default(cuid())
+  studyId      String
+  study        Study         @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  filename     String
+  format       String // txt | vtt | docx
+  title        String?
+  /// Turn[]: { index, speaker, start, text }
+  turns        Json
+  interviewer  String
+  /// Сколько ПДн замаскировано по типам
+  pii          Json
+  createdAt    DateTime      @default(now())
+  observations Observation[]
+}
+
+enum RunStatus {
+  queued
+  running
+  done
+  partial
+  failed
+}
+
+model Run {
+  id         String             @id @default(cuid())
+  studyId    String
+  study      Study              @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  status     RunStatus          @default(queued)
+  provider   String
+  model      String
+  error      String?
+  createdAt  DateTime           @default(now())
+  finishedAt DateTime?
+  steps      RunStep[]
+  observations Observation[]
+  themes     Theme[]
+  hypotheses HypothesisResult[]
+  llmCalls   LlmCall[]
+}
+
+enum StepStatus {
+  pending
+  running
+  done
+  failed
+  skipped
+}
+
+/// Шаг пайплайна. Прогон продолжается с первого невыполненного шага.
+model RunStep {
+  id         String     @id @default(cuid())
+  runId      String
+  run        Run        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  name       String // extract:<interviewId> | themes | hypotheses | report
+  order      Int
+  status     StepStatus @default(pending)
+  attempts   Int        @default(0)
+  error      String?
+  meta       Json?
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  @@unique([runId, name])
+}
+
+enum ObservationType {
+  pain
+  need
+  behavior
+}
+
+enum QuoteStatus {
+  exact
+  fuzzy
+  interviewer
+  not_found
+}
+
+model Observation {
+  id          String          @id @default(cuid())
+  runId       String
+  run         Run             @relation(fields: [runId], references: [id], onDelete: Cascade)
+  interviewId String
+  interview   Interview       @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  turnIndex   Int?
+  quote       String
+  summary     String
+  type        ObservationType
+  quoteStatus QuoteStatus
+  score       Float
+  /// Позиция цитаты в тексте реплики, для подсветки
+  start       Int?
+  end         Int?
+  themes      ThemeObservation[]
+}
+
+model Theme {
+  id              String             @id @default(cuid())
+  runId           String
+  run             Run                @relation(fields: [runId], references: [id], onDelete: Cascade)
+  title           String
+  description     String
+  respondentCount Int
+  isSignal        Boolean // меньше 3 респондентов
+  edited          Boolean            @default(false)
+  order           Int
+  observations    ThemeObservation[]
+}
+
+model ThemeObservation {
+  themeId       String
+  theme         Theme       @relation(fields: [themeId], references: [id], onDelete: Cascade)
+  observationId String
+  observation   Observation @relation(fields: [observationId], references: [id], onDelete: Cascade)
+
+  @@id([themeId, observationId])
+}
+
+enum Verdict {
+  supported
+  refuted
+  mixed
+  no_data
+}
+
+model HypothesisResult {
+  id             String     @id @default(cuid())
+  runId          String
+  run            Run        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  hypothesisId   String
+  hypothesis     Hypothesis @relation(fields: [hypothesisId], references: [id], onDelete: Cascade)
+  verdict        Verdict
+  rationale      String
+  observationIds String[]
+}
+
+/// Учёт вызовов LLM и кеш ответов по хешу входа.
+model LlmCall {
+  id           String   @id @default(cuid())
+  runId        String?
+  run          Run?     @relation(fields: [runId], references: [id], onDelete: SetNull)
+  step         String
+  provider     String
+  model        String
+  inputHash    String
+  ok           Boolean
+  error        String?
+  inputTokens  Int?
+  outputTokens Int?
+  costUsd      Float?
+  durationMs   Int
+  response     Json?
+  createdAt    DateTime @default(now())
+
+  @@index([inputHash, ok])
+}

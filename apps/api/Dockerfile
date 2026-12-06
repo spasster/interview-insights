@@ -10,4 +10,5 @@ COPY apps/api apps/api
 RUN DATABASE_URL=postgresql://build@localhost/build pnpm --filter api build
 WORKDIR /app/apps/api
 EXPOSE 3001
-CMD ["sh", "-c", "npx prisma migrate deploy && node dist/main.js"]
+# Миграции и демо-исследование (если его ещё нет) — при каждом старте, оба шага идемпотентны
+CMD ["sh", "-c", "npx prisma migrate deploy && node dist/seed.js && node dist/main.js"]

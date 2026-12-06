@@ -27,7 +27,8 @@ services:
     environment:
       DATABASE_URL: postgresql://insights:insights@postgres:5432/insights
       REDIS_URL: redis://redis:6379
-    ports: ["3001:3001"]
+    # Наружу смотрит только web; API доступен через его /api
+    ports: ["127.0.0.1:3001:3001"]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -40,6 +41,14 @@ services:
     environment:
       DATABASE_URL: postgresql://insights:insights@postgres:5432/insights
       REDIS_URL: redis://redis:6379
+    depends_on:
+      api: { condition: service_started }
+
+  web:
+    build: { context: ., dockerfile: apps/web/Dockerfile }
+    environment:
+      NUXT_API_URL: http://api:3001
+    ports: ["3000:3000"]
     depends_on:
       api: { condition: service_started }
 

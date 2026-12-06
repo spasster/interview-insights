@@ -164,7 +164,8 @@ model HypothesisResult {
   hypothesis     Hypothesis @relation(fields: [hypothesisId], references: [id], onDelete: Cascade)
   verdict        Verdict
   rationale      String
-  observationIds String[]
+  supportIds     String[]
+  refuteIds      String[]
 }
 
 /// Учёт вызовов LLM и кеш ответов по хешу входа.

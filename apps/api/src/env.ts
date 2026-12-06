@@ -9,6 +9,7 @@ const schema = z.object({
   PORT: z.coerce.number().default(3001),
   LLM_PROVIDER: z.enum(['anthropic', 'claude-cli', 'ollama', 'openai-compatible', 'mock']).default('mock'),
   LLM_MODEL: z.string().default(''),
+  LLM_EFFORT: z.enum(['low', 'medium', 'high']).default('medium'),
   ANTHROPIC_API_KEY: z.string().default(''),
   LLM_BASE_URL: z.string().default(''),
   LLM_API_KEY: z.string().default(''),

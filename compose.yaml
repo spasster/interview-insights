@@ -32,5 +32,16 @@ services:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
 
+  # Тот же образ, другая команда. С LLM_PROVIDER=claude-cli воркер запускают на хосте, не здесь.
+  worker:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    command: ["node", "dist/worker.js"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://insights:insights@postgres:5432/insights
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      api: { condition: service_started }
+
 volumes:
   pgdata:

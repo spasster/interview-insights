@@ -20,6 +20,9 @@ watch(
 );
 onUnmounted(() => clearInterval(timer));
 
+// Сайдбар показывает ссылку на последний отчёт: обновляем список, когда разбор сменил статус
+watch(() => run.value?.status, (now, before) => { if (before && now !== before) refreshNuxtData('studies'); });
+
 const hasReport = computed(() => !!run.value && (run.value.status === 'done' || run.value.status === 'partial'));
 const failedSteps = computed(() => run.value?.steps.filter((s) => s.status === 'failed') ?? []);
 // Интервью разбора — по шагам извлечения: столбцы матрицы и вкладки расшифровки

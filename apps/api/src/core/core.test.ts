@@ -8,6 +8,7 @@ import { prepareInterview } from './prepare.js';
 import { guessInterviewer } from './speakers.js';
 import { normalize, verifyQuote } from './quotes.js';
 import { InputError, type Turn } from './types.js';
+import { countVerdict } from './verdict.js';
 
 const DEMO = join(import.meta.dirname, '../../../../demo/disco-ege/interviews');
 const demoFiles = readdirSync(DEMO).filter((f) => f.endsWith('.txt'));
@@ -180,5 +181,29 @@ describe('chunk', () => {
   it('длинная реплика не зацикливает', () => {
     const big: Turn[] = [{ ...turns[0]!, text: 'x'.repeat(1000) }, turns[1]!];
     expect(chunkTurns(big, 100, 2)).toHaveLength(2);
+  });
+});
+
+describe('countVerdict', () => {
+  const o = (...ids: string[]) => ids.map((interviewId) => ({ interviewId }));
+
+  it('считает разные интервью, а не цитаты', () => {
+    expect(countVerdict('mixed', o('a', 'a', 'b'), o('c'), 5)).toEqual({ forN: 2, againstN: 1, total: 5, mismatch: false });
+  });
+  it('«подтверждается» — за больше половины интервью и против не больше одного', () => {
+    expect(countVerdict('supported', o('a', 'b', 'c'), o('d'), 5).mismatch).toBe(false);
+    expect(countVerdict('supported', o('a', 'b', 'c'), o('d', 'e'), 5).mismatch).toBe(true);
+    expect(countVerdict('supported', o('a', 'b'), [], 5).mismatch).toBe(true);
+    expect(countVerdict('supported', o('a'), o('b', 'c'), 5).mismatch).toBe(true);
+  });
+  it('«опровергается» и «неоднозначно» сверяются со счётом', () => {
+    expect(countVerdict('refuted', [], o('a', 'b', 'c'), 5).mismatch).toBe(false);
+    expect(countVerdict('refuted', o('a', 'b'), o('c', 'd', 'e'), 5).mismatch).toBe(true);
+    expect(countVerdict('mixed', o('a'), o('b'), 5).mismatch).toBe(false);
+    expect(countVerdict('mixed', o('a', 'b'), [], 5).mismatch).toBe(true);
+  });
+  it('«мало данных» при цитатах из половины интервью — расхождение', () => {
+    expect(countVerdict('no_data', o('a'), [], 5).mismatch).toBe(false);
+    expect(countVerdict('no_data', o('a', 'b', 'c'), [], 5).mismatch).toBe(true);
   });
 });

@@ -3,6 +3,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import type { Queue } from 'bullmq';
 import { timingSafeEqual } from 'node:crypto';
 import type { Turn } from '../core/types.js';
+import { countVerdict } from '../core/verdict.js';
 import { env } from '../env.js';
 import { createProvider } from '../llm/factory.js';
 import { Pipeline } from '../pipeline/pipeline.js';
@@ -29,6 +30,11 @@ export class RunsService {
 
   /** Pipeline нужен API только для создания шагов: сам LLM не вызывается, ключ не трогается. */
   private pipeline() {
+    // mock отвечает заготовкой: в тестах это нужно, а в интерфейсе выглядит как настоящий отчёт.
+    if (env.LLM_PROVIDER === 'mock' && !env.ALLOW_MOCK)
+      throw new BadRequestException(
+        'Модель не подключена: в .env стоит LLM_PROVIDER=mock. Укажите anthropic с ключом, ollama или openai-compatible — см. README, раздел «Запуск». Готовые отчёты открываются и без модели.',
+      );
     let provider;
     try {
       provider = createProvider();
@@ -127,14 +133,19 @@ export class RunsService {
       })),
       hypotheses: run.hypotheses
         .sort((a, b) => a.hypothesis.code.localeCompare(b.hypothesis.code))
-        .map((h) => ({
-          code: h.hypothesis.code,
-          text: h.hypothesis.text,
-          verdict: h.verdict,
-          rationale: h.rationale,
-          support: h.supportIds.map((id) => obsById.get(id)).filter(Boolean),
-          refute: h.refuteIds.map((id) => obsById.get(id)).filter(Boolean),
-        })),
+        .map((h) => {
+          const support = h.supportIds.map((id) => observations.find((o) => o.id === id)).filter((o) => o !== undefined);
+          const refute = h.refuteIds.map((id) => observations.find((o) => o.id === id)).filter((o) => o !== undefined);
+          return {
+            code: h.hypothesis.code,
+            text: h.hypothesis.text,
+            verdict: h.verdict,
+            rationale: h.rationale,
+            count: countVerdict(h.verdict, support, refute, interviews.length),
+            support: support.map(view),
+            refute: refute.map(view),
+          };
+        }),
       /** Проверенные цитаты, которые не вошли ни в одну тему. */
       unthemed: observations.filter((o) => ['exact', 'fuzzy'].includes(o.quoteStatus) && !inThemes.has(o.id)).map(view),
       /** Цитаты, которые не нашлись в исходнике или принадлежат интервьюеру: в отчёт не идут, показываем для прозрачности. */

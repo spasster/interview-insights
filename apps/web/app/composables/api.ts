@@ -50,6 +50,8 @@ export interface Theme {
 
 export interface HypothesisView {
   code: string; text: string; verdict: Verdict; rationale: string;
+  /** Счёт по цитатам считает код; mismatch — вердикт модели с ним не сходится. */
+  count: { forN: number; againstN: number; total: number; mismatch: boolean };
   support: ObservationView[]; refute: ObservationView[];
 }
 

@@ -14,6 +14,8 @@ const schema = z.object({
   LLM_BASE_URL: z.string().default(''),
   LLM_API_KEY: z.string().default(''),
   RUN_PASSWORD: z.string().default(''),
+  /** Разрешить прогоны на заглушке mock (тесты, CI). */
+  ALLOW_MOCK: z.stringbool().default(false),
 });
 
 export const env = schema.parse(process.env);

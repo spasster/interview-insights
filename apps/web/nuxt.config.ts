@@ -3,9 +3,9 @@ export default defineNuxtConfig({
   // Отчёт — рабочий инструмент за ссылкой, SEO не нужен: SPA проще и без гидрации.
   ssr: false,
   devtools: { enabled: false },
+  // Шрифты лежат в сборке, а не на Google Fonts: в закрытом контуре банка внешней сети нет.
   css: [
-    '@fontsource-variable/source-serif-4',
-    '@fontsource-variable/inter',
+    '@fontsource-variable/golos-text',
     '@fontsource-variable/jetbrains-mono',
     '~/assets/main.css',
   ],
@@ -14,6 +14,8 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'ru' },
       title: 'Interview Insights',
       meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+      // Выбранная тема ставится до отрисовки, иначе при загрузке мигает светлая
+      script: [{ innerHTML: "try{var s=localStorage.getItem('scheme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}" }],
     },
   },
   runtimeConfig: {

@@ -1,34 +1,58 @@
 <script setup lang="ts">
-// Тема: по умолчанию как в системе, переключатель запоминает выбор.
-const scheme = ref<'light dark' | 'light' | 'dark'>('light dark');
-onMounted(() => {
-  const saved = localStorage.getItem('scheme');
-  if (saved === 'light' || saved === 'dark') scheme.value = saved;
-});
-watch(scheme, (v) => {
-  document.documentElement.style.colorScheme = v;
-  if (v === 'light dark') localStorage.removeItem('scheme');
-  else localStorage.setItem('scheme', v);
-});
-const next = { 'light dark': 'light', light: 'dark', dark: 'light dark' } as const;
-const label = { 'light dark': 'тема: как в системе', light: 'тема: светлая', dark: 'тема: тёмная' };
+// Сайдбар: список исследований из GET /studies; у открытого — ссылки на отчёт и на интервью. Страница отчёта добавляет «В отчёте».
+const route = useRoute();
+const { data: studies, refresh } = useAsyncData('studies', () => api<StudyListItem[]>('/studies'), { lazy: true });
+// Открытое исследование ставят страницы исследования и отчёта
+const activeStudy = useState<string | null>('activeStudy', () => null);
+// Список меняется при загрузке и удалении интервью, при новом исследовании: обновляем при каждом переходе
+watch(() => route.path, () => refresh());
+const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].includes(s.lastRun.status) ? s.lastRun : null);
 </script>
 
 <template>
-  <header class="top">
-    <NuxtLink to="/" class="brand">Interview Insights</NuxtLink>
-    <span class="meta tagline">темы из интервью с проверенными цитатами</span>
-    <span class="spacer" />
-    <button class="meta theme" @click="scheme = next[scheme]">{{ label[scheme] }}</button>
-  </header>
-  <NuxtPage />
+  <div class="app">
+    <aside class="side">
+      <NuxtLink to="/" class="logo"><span class="mk">ii</span>Interview Insights</NuxtLink>
+      <div class="label nav-h">Исследования</div>
+      <nav class="nav" aria-label="Исследования">
+        <template v-for="s in studies ?? []" :key="s.id">
+          <NuxtLink :to="`/studies/${s.id}`" :class="{ on: activeStudy === s.id && route.path.startsWith('/studies/') }">
+            <span class="t">{{ s.title }}</span><span class="c">{{ s.interviewCount }}</span>
+          </NuxtLink>
+          <template v-if="activeStudy === s.id">
+            <NuxtLink v-if="lastReport(s)" :to="`/runs/${lastReport(s)!.id}`" class="sub" :class="{ on: route.path.startsWith('/runs/') }">
+              <span class="t">Отчёт · {{ dateTime(lastReport(s)!.createdAt) }}</span>
+            </NuxtLink>
+            <NuxtLink v-if="route.path.startsWith('/runs/')" :to="`/studies/${s.id}`" class="sub"><span class="t">Интервью и гипотезы</span></NuxtLink>
+          </template>
+        </template>
+        <div v-if="!studies" class="skeleton" style="margin: 8px; width: 70%" />
+      </nav>
+      <div id="side-report" />
+      <div class="side-foot"><ThemeToggle /><span class="theme-note">Тема</span><span class="spacer" /><NuxtLink to="/studies/new" class="btn small">Новое</NuxtLink></div>
+    </aside>
+    <NuxtPage />
+  </div>
 </template>
 
 <style scoped>
-.top { display: flex; align-items: baseline; gap: 14px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
-.brand { font: 600 18px var(--serif); text-decoration: none; }
-.theme { background: none; border: 0; cursor: pointer; white-space: nowrap; }
-.brand { white-space: nowrap; }
-.theme:hover { color: var(--ink); }
-@media (max-width: 640px) { .tagline { display: none; } }
+.side { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; overflow-y: auto; padding: 14px 10px; min-height: 0; }
+.logo { display: flex; align-items: center; gap: 9px; padding: 4px 8px 14px; font-weight: 650; font-size: 14px; }
+.mk { width: 20px; height: 20px; border-radius: 4px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 600 11px var(--mono); }
+.theme-note { font-size: 13px; color: var(--ink-2); }
+.side-foot { margin-top: auto; display: flex; align-items: center; gap: 4px; padding: 12px 0 2px; border-top: 1px solid var(--line); }
+@media (max-width: 860px) { .side { display: none; } }
+</style>
+
+<style>
+.nav-h { padding: 14px 8px 6px; }
+/* Пункты навигации: общие для app.vue и страницы отчёта (через телепорт в #side-report) */
+.nav a, .nav button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border-radius: 4px; color: var(--ink-2); font-size: 13.5px; line-height: 1.35; }
+.nav a:hover, .nav button:hover { background: var(--hover); color: var(--ink); }
+.nav a.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
+.nav .c { margin-left: auto; font: 11.5px var(--mono); color: var(--ink-3); }
+.nav .sub { padding-left: 22px; }
+.nav .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.nav .dot.b-supported { color: var(--ok); } .nav .dot.b-refuted { color: var(--bad); } .nav .dot.b-mixed { color: var(--warn); } .nav .dot.b-no_data { color: var(--ink-3); }
 </style>

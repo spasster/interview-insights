@@ -16,9 +16,9 @@ function detail(s: RunStep): string {
 </script>
 
 <template>
-  <ol class="steps">
+  <ol class="frame steps">
     <li v-for="s in steps" :key="s.id">
-      <span class="meta status" :class="STEP_STATUS[s.status].cls">
+      <span class="st" :class="STEP_STATUS[s.status].cls">
         <span v-if="s.status === 'running'" class="dot" />{{ STEP_STATUS[s.status].text }}
       </span>
       <span>{{ stepTitle(s.name, s.interview) }}</span>
@@ -28,11 +28,12 @@ function detail(s: RunStep): string {
 </template>
 
 <style scoped>
-:where(.steps) { margin: 0; }
-.steps { list-style: none; padding: 0; border-top: 1px solid var(--line); }
-.steps li { display: grid; grid-template-columns: 84px 1fr; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 0; }
 .steps li > :last-child { grid-column: 2; }
-.status { display: inline-flex; align-items: center; gap: 6px; }
+.st { font: 12px/1.6 var(--mono); display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); }
+.st.st-ok { color: var(--ok); } .st.st-bad { color: var(--bad); } .st.st-warn { color: var(--warn); } .st.st-accent { color: var(--warn); }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }

@@ -85,14 +85,15 @@ function drop(e: DragEvent) {
 
 <style scoped>
 .zone {
-  display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center;
-  padding: 28px 16px; margin: 0; border: 1.5px dashed var(--line); border-radius: 10px;
-  cursor: pointer; font-weight: 400; background: var(--surface);
+  display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
+  padding: 18px; margin: 0; border: 1px dashed var(--line-2); border-radius: 6px;
+  cursor: pointer; font-weight: 400; background: var(--card); color: var(--ink-2);
 }
-.zone:hover, .zone.over { border-color: var(--accent); }
-.zone.disabled { cursor: not-allowed; color: var(--muted); }
+.zone strong { color: var(--ink); font-weight: 600; }
+.zone:hover, .zone.over { border-color: var(--sel); background: var(--sel-soft); }
+.zone.disabled { cursor: not-allowed; color: var(--ink-3); }
 .files { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .files li { display: grid; grid-template-columns: 96px 1fr; column-gap: 12px; }
 .name { word-break: break-all; }
-.msg { grid-column: 2; font-size: 14px; color: var(--bad); }
+.msg { grid-column: 2; font-size: 13px; color: var(--bad); }
 </style>

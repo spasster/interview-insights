@@ -26,7 +26,7 @@ export const OBS_TYPE: Record<ObsType, string> = { pain: 'боль', need: 'по
 
 export const RUN_STATUS: Record<RunStatus, { text: string; cls: string }> = {
   queued: { text: 'в очереди', cls: 'muted' },
-  running: { text: 'идёт разбор', cls: 'st-accent' },
+  running: { text: 'идёт разбор', cls: 'st-warn' },
   done: { text: 'готово', cls: 'st-ok' },
   partial: { text: 'готово частично', cls: 'st-warn' },
   failed: { text: 'ошибка', cls: 'st-bad' },
@@ -34,7 +34,7 @@ export const RUN_STATUS: Record<RunStatus, { text: string; cls: string }> = {
 
 export const STEP_STATUS: Record<StepStatus, { text: string; cls: string }> = {
   pending: { text: 'ждёт', cls: 'muted' },
-  running: { text: 'идёт', cls: 'st-accent' },
+  running: { text: 'идёт', cls: 'st-warn' },
   done: { text: 'готово', cls: 'st-ok' },
   failed: { text: 'ошибка', cls: 'st-bad' },
   skipped: { text: 'пропущен', cls: 'muted' },
@@ -45,6 +45,11 @@ export const VERDICT: Record<Verdict, { text: string; cls: string }> = {
   refuted: { text: 'опровергается', cls: 'st-bad' },
   mixed: { text: 'неоднозначно', cls: 'st-warn' },
   no_data: { text: 'нет данных', cls: 'muted' },
+};
+
+/** Вердикт в таблице и бейджах: с заглавной, класс b-<verdict> красит рамку и точку. */
+export const VERDICT_BADGE: Record<Verdict, string> = {
+  supported: 'Подтверждается', refuted: 'Опровергается', mixed: 'Неоднозначно', no_data: 'Мало данных',
 };
 
 export const REJECT_REASON: Partial<Record<QuoteStatus, string>> = {
@@ -92,6 +97,8 @@ export function reportMarkdown(r: RunReport): string {
     out.push('## Гипотезы', '');
     for (const h of r.hypotheses) {
       out.push(`### ${h.code}. ${h.text}`, '', `**${VERDICT[h.verdict].text}.** ${h.rationale}`, '');
+      const c = h.count;
+      out.push(`За — ${c.forN} из ${c.total} интервью, против — ${c.againstN}${c.mismatch ? '. Вердикт модели расходится со счётом по цитатам.' : '.'}`, '');
       if (h.support.length) out.push('За:', '', ...h.support.flatMap(q));
       if (h.refute.length) out.push('Против:', '', ...h.refute.flatMap(q));
     }

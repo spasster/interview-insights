@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// Расшифровка сбоку: открывается на реплике с цитатой, цитата подсвечена. Так любой вывод проверяется за секунду.
-const props = defineProps<{ o: ObservationView }>();
-const emit = defineEmits<{ close: [] }>();
+// Расшифровка рядом с отчётом: открывается на реплике с цитатой, цитата подсвечена. Так любой вывод проверяется за секунду.
+const props = defineProps<{ o: ObservationView; interviews: { n: number; filename: string }[] }>();
+const emit = defineEmits<{ close: []; 'open-iv': [n: number] }>();
 
 const cache = useState<Record<string, Interview>>('interviews', () => ({}));
 const interview = ref<Interview | null>(null);
@@ -14,7 +14,8 @@ async function load() {
   try {
     interview.value = cache.value[id] ??= await api<Interview>(`/interviews/${id}`);
     await nextTick();
-    body.value?.querySelector('.hit')?.scrollIntoView({ block: 'center' });
+    const hit = body.value?.querySelector<HTMLElement>('.hit');
+    if (hit && body.value) body.value.scrollTop = hit.offsetTop - body.value.clientHeight / 2 + hit.clientHeight / 2;
   } catch (e) {
     error.value = errorText(e);
   }
@@ -33,45 +34,64 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 </script>
 
 <template>
-  <div class="backdrop" @click="emit('close')" />
-  <aside class="panel" role="dialog" aria-label="Расшифровка интервью">
-    <header>
-      <div>
-        <p class="meta">И{{ o.interview!.n }} · {{ o.interview!.filename }}</p>
-        <h3>{{ o.interview!.title || 'Расшифровка' }}</h3>
+  <aside class="pane" role="complementary" aria-label="Расшифровка интервью">
+    <div class="pane-bar">
+      <span class="label">Расшифровка</span>
+      <span class="spacer" />
+      <div class="ivtabs">
+        <button v-for="iv in interviews" :key="iv.n" :class="{ on: iv.n === o.interview!.n }" :title="iv.filename" @click="emit('open-iv', iv.n)">И{{ iv.n }}</button>
       </div>
-      <button class="btn small" @click="emit('close')">Закрыть</button>
-    </header>
-    <div ref="body" class="body">
+      <button class="icon" aria-label="Закрыть" @click="emit('close')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <div class="pane-info">
+      <h3>И{{ o.interview!.n }} · {{ (o.interview!.title || o.interview!.filename).replace(/^Интервью \d+\.\s*/, '') }}</h3>
+      <p class="mono">{{ o.interview!.filename }}<template v-if="interview"> · {{ interview.turns.length }} реплик</template></p>
+      <div class="pane-q">
+        <span class="label">{{ OBS_TYPE[o.type] }}<template v-if="o.timecode !== null"> · {{ timecode(o.timecode) }}</template> · {{ o.quoteStatus === 'fuzzy' ? 'найдена с расхождениями' : 'найдена дословно' }}</span>
+        {{ o.summary }}
+      </div>
+    </div>
+    <div ref="body" class="pane-body">
       <div v-if="error" class="notice bad">{{ error }} <button class="link" @click="load">Повторить</button></div>
-      <div v-else-if="!interview" class="stack">
+      <div v-else-if="!interview" class="stack" style="padding: 8px">
         <div v-for="i in 6" :key="i" class="skeleton" :style="{ width: `${90 - i * 8}%` }" />
       </div>
       <template v-else>
-        <p class="meta note">Имена, телефоны и другие персональные данные скрыты ещё при загрузке — так текст видела и модель.</p>
-        <div v-for="t in interview.turns" :key="t.index" class="turn" :class="{ hit: t.index === o.turnIndex, me: t.speaker === interview.interviewer }">
-          <p class="meta">{{ t.speaker === interview.interviewer ? 'Интервьюер' : 'Респондент' }}<template v-if="t.start !== null"> · {{ timecode(t.start) }}</template></p>
-          <p v-if="parts(t)" class="text">{{ parts(t)![0] }}<mark>{{ parts(t)![1] }}</mark>{{ parts(t)![2] }}</p>
-          <p v-else class="text">{{ t.text }}</p>
+        <div v-for="t in interview.turns" :key="t.index" class="turn" :class="{ hit: t.index === o.turnIndex, me: t.speaker === interview.interviewer }" :title="t.speaker === interview.interviewer ? 'Интервьюер' : 'Респондент'">
+          <span class="who">{{ t.start !== null ? timecode(t.start) : '' }}</span>
+          <p v-if="parts(t)">{{ parts(t)![0] }}<mark>{{ parts(t)![1] }}</mark>{{ parts(t)![2] }}</p>
+          <p v-else>{{ t.text }}</p>
         </div>
       </template>
     </div>
+    <div class="pane-note">Персональные данные скрыты при загрузке — так текст видела модель.</div>
   </aside>
 </template>
 
 <style scoped>
-.backdrop { position: fixed; inset: 0; background: rgb(0 0 0 / 0.25); z-index: 10; }
-.panel {
-  position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100%); z-index: 11;
-  background: var(--bg); border-left: 1px solid var(--line); display: flex; flex-direction: column;
+.pane { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; background: var(--card); }
+.pane-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line); }
+.ivtabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.ivtabs button { font: 500 12px var(--mono); padding: 5px 7px; border-radius: 3px; color: var(--ink-3); white-space: nowrap; }
+.ivtabs button:hover { background: var(--hover); color: var(--ink); }
+.ivtabs button.on { background: var(--ink); color: var(--bg); }
+.pane-info { padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.pane-info h3 { font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.pane-q { margin-top: 10px; padding: 10px 12px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
+.pane-q .label { display: block; margin-bottom: 4px; }
+.pane-body { position: relative; flex: 1; overflow-y: auto; padding: 8px 8px 80px; }
+.turn { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 7px 8px; border-radius: 4px; }
+.who { font: 11.5px/1.75 var(--mono); color: var(--ink-3); }
+.turn p { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+.turn.me p { color: var(--ink-3); }
+.turn.hit { background: var(--sel-soft); }
+.turn.hit .who { color: var(--sel); }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+.pane-note { padding: 8px 16px; font: 11.5px/1.5 var(--mono); color: var(--ink-3); border-top: 1px solid var(--line); flex: none; }
+@media (max-width: 1240px) {
+  .pane { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); z-index: 30; box-shadow: -1px 0 0 var(--line), -12px 0 32px rgb(0 0 0 / .12); }
 }
-header { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.body { overflow-y: auto; padding: 16px 20px 64px; }
-.note { margin-bottom: 16px; }
-.turn { padding: 8px 10px; border-radius: 6px; }
-.turn + .turn { margin-top: 4px; }
-.turn.me .text { color: var(--muted); }
-.turn.hit { background: var(--surface); outline: 1px solid var(--line); }
-.text { white-space: pre-wrap; }
-mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
+@media (max-width: 860px) { .pane { width: 100%; } }
 </style>

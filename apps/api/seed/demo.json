@@ -1,53 +1,47 @@
 {
  "study": {
-  "id": "cmxh8mimn000001o52xqpa9bp",
+  "id": "cmxhf3e9l000001put3uy4ubl",
   "title": "Disco: подготовка к ЕГЭ",
   "goal": "Понять, как школьники сейчас готовятся к ЕГЭ, где теряют мотивацию и бросают, кто принимает решение о платной подготовке.",
   "isDemo": true,
-  "createdAt": "2026-12-10T07:30:39.695Z"
+  "createdAt": "2026-12-10T10:31:44.890Z"
  },
  "hypotheses": [
   {
-   "id": "cmxh8mimo000101o5wsxn8n22",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3e9n000101pusex4qig8",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "code": "H1",
    "text": "Школьники бросают регулярную подготовку из-за скуки и однообразия, а не из-за сложности заданий."
   },
   {
-   "id": "cmxh8mimo000201o5v5nw9nkp",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3e9n000201purx5bn8d0",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "code": "H2",
    "text": "Соревнование с живым соперником мотивирует заниматься регулярнее, чем решение задач в одиночку."
   },
   {
-   "id": "cmxh8mimo000301o50t8iospz",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3e9n000301pujr4mgezd",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "code": "H3",
-   "text": "За подготовку платит родитель, но выбор сервиса делает сам школьник."
+   "text": "Платную подготовку оплачивают родители, а не сами школьники."
   },
   {
-   "id": "cmxh8mimo000401o5b9rhny36",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3e9n000401pujh96f2rg",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "code": "H4",
    "text": "Школьники не понимают, какие темы у них слабые, и решают то, что уже умеют."
   },
   {
-   "id": "cmxh8mimo000501o5r45jf0e8",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3e9n000501pu1l6v7t30",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "code": "H5",
-   "text": "Платную подготовку оплачивают родители, а не сами школьники."
-  },
-  {
-   "id": "cmxh8mimo000601o56h9msn8j",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
-   "code": "H6",
    "text": "Публичный рейтинг среди незнакомых соперников мотивирует школьников заниматься."
   }
  ],
  "interviews": [
   {
-   "id": "cmxh8miny000701o5x360fiur",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3eb1000601pun6zehag1",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "filename": "01-alina-onlayn-shkola.txt",
    "format": "txt",
    "title": "Интервью 1. 17.11.2026, МТС Линк, 31 мин",
@@ -746,11 +740,11 @@
     "phone": 1,
     "school": 1
    },
-   "createdAt": "2026-12-10T07:30:39.742Z"
+   "createdAt": "2026-12-10T10:31:44.941Z"
   },
   {
-   "id": "cmxh8mio5000801o52u3pji5y",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3eb8000701pubt7j1soz",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "filename": "02-kirill-repetitor.txt",
    "format": "txt",
    "title": "Интервью 2. 19.11.2026, Контур.Толк, 30 мин",
@@ -1563,11 +1557,11 @@
     "phone": 1,
     "school": 0
    },
-   "createdAt": "2026-12-10T07:30:39.749Z"
+   "createdAt": "2026-12-10T10:31:44.948Z"
   },
   {
-   "id": "cmxh8miob000901o5g51ub72s",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3ebe000801pus20al2eb",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "filename": "03-olga-viktorovna-i-makar.txt",
    "format": "txt",
    "title": "Интервью 3. 20.11.2026, Контур.Толк, 30 мин",
@@ -2698,11 +2692,11 @@
     "phone": 1,
     "school": 0
    },
-   "createdAt": "2026-12-10T07:30:39.755Z"
+   "createdAt": "2026-12-10T10:31:44.954Z"
   },
   {
-   "id": "cmxh8mioe000a01o53ktnthd0",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3ebi000901pu43icrjo8",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "filename": "04-timofey-sam-po-yutubu.txt",
    "format": "txt",
    "title": "Интервью 4. 24.11.2026, МТС Линк, 17 мин",
@@ -3281,11 +3275,11 @@
     "phone": 1,
     "school": 1
    },
-   "createdAt": "2026-12-10T07:30:39.758Z"
+   "createdAt": "2026-12-10T10:31:44.958Z"
   },
   {
-   "id": "cmxh8mioi000b01o5mzoj36ty",
-   "studyId": "cmxh8mimn000001o52xqpa9bp",
+   "id": "cmxhf3ebn000a01pu1ea0hic4",
+   "studyId": "cmxhf3e9l000001put3uy4ubl",
    "filename": "05-sonya-trevoga.txt",
    "format": "txt",
    "title": "Интервью 5. 26.11.2026, Контур.Толк, 28 мин",
@@ -4104,89 +4098,24 @@
     "phone": 0,
     "school": 1
    },
-   "createdAt": "2026-12-10T07:30:39.762Z"
+   "createdAt": "2026-12-10T10:31:44.963Z"
   }
  ],
  "run": {
-  "id": "cmxh8mip1000c01o5nl86d0bx",
-  "studyId": "cmxh8mimn000001o52xqpa9bp",
+  "id": "cmxhf3ecf000b01pu4oo3kctf",
+  "studyId": "cmxhf3e9l000001put3uy4ubl",
   "status": "done",
   "provider": "claude-cli",
   "model": "sonnet",
   "error": null,
-  "createdAt": "2026-12-10T07:30:39.781Z",
-  "finishedAt": "2026-12-10T07:31:54.517Z"
+  "createdAt": "2026-12-10T10:31:44.991Z",
+  "finishedAt": "2026-12-10T10:32:46.052Z"
  },
  "steps": [
   {
-   "id": "cmxh8mip2000g01o5475eq3x0",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "extract:cmxh8mioe000a01o53ktnthd0",
-   "order": 3,
-   "status": "done",
-   "attempts": 1,
-   "error": null,
-   "meta": {
-    "exact": 12,
-    "fuzzy": 0,
-    "chunks": 1,
-    "not_found": 0,
-    "interviewer": 0
-   },
-   "startedAt": "2026-12-10T07:30:56.081Z",
-   "finishedAt": "2026-12-10T07:31:04.587Z"
-  },
-  {
-   "id": "cmxh8mip2000i01o52rmtf939",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "themes",
-   "order": 5,
-   "status": "done",
-   "attempts": 1,
-   "error": null,
-   "meta": {
-    "themes": 9,
-    "droppedIds": 0
-   },
-   "startedAt": "2026-12-10T07:31:24.806Z",
-   "finishedAt": "2026-12-10T07:31:36.592Z"
-  },
-  {
-   "id": "cmxh8mip2000e01o5oilv3epr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "extract:cmxh8mio5000801o52u3pji5y",
-   "order": 1,
-   "status": "done",
-   "attempts": 1,
-   "error": null,
-   "meta": {
-    "exact": 24,
-    "fuzzy": 0,
-    "chunks": 2,
-    "not_found": 0,
-    "interviewer": 0
-   },
-   "startedAt": "2026-12-10T07:30:39.030Z",
-   "finishedAt": "2026-12-10T07:30:57.826Z"
-  },
-  {
-   "id": "cmxh8mip2000j01o5ef787l34",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "hypotheses",
-   "order": 6,
-   "status": "done",
-   "attempts": 1,
-   "error": null,
-   "meta": {
-    "hypotheses": 6
-   },
-   "startedAt": "2026-12-10T07:31:36.594Z",
-   "finishedAt": "2026-12-10T07:31:54.516Z"
-  },
-  {
-   "id": "cmxh8mip2000f01o5tchsojsq",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "extract:cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ecg000e01pu6aj6cywg",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "extract:cmxhf3ebe000801pus20al2eb",
    "order": 2,
    "status": "done",
    "attempts": 1,
@@ -4198,32 +4127,14 @@
     "not_found": 0,
     "interviewer": 0
    },
-   "startedAt": "2026-12-10T07:30:39.030Z",
-   "finishedAt": "2026-12-10T07:30:56.079Z"
+   "startedAt": "2026-12-10T10:31:43.991Z",
+   "finishedAt": "2026-12-10T10:32:01.778Z"
   },
   {
-   "id": "cmxh8mip2000d01o5y7ux3kj7",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "extract:cmxh8miny000701o5x360fiur",
-   "order": 0,
-   "status": "done",
-   "attempts": 1,
-   "error": null,
-   "meta": {
-    "exact": 22,
-    "fuzzy": 1,
-    "chunks": 2,
-    "not_found": 0,
-    "interviewer": 0
-   },
-   "startedAt": "2026-12-10T07:30:39.030Z",
-   "finishedAt": "2026-12-10T07:30:56.864Z"
-  },
-  {
-   "id": "cmxh8mip2000h01o55gwrk6hw",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "name": "extract:cmxh8mioi000b01o5mzoj36ty",
-   "order": 4,
+   "id": "cmxhf3ecg000d01pu0brqeg98",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "extract:cmxhf3eb8000701pubt7j1soz",
+   "order": 1,
    "status": "done",
    "attempts": 1,
    "error": null,
@@ -4234,31 +4145,101 @@
     "not_found": 0,
     "interviewer": 0
    },
-   "startedAt": "2026-12-10T07:30:56.865Z",
-   "finishedAt": "2026-12-10T07:31:24.797Z"
+   "startedAt": "2026-12-10T10:31:43.991Z",
+   "finishedAt": "2026-12-10T10:32:02.656Z"
+  },
+  {
+   "id": "cmxhf3ecg000c01puc2s2ln4f",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "extract:cmxhf3eb1000601pun6zehag1",
+   "order": 0,
+   "status": "done",
+   "attempts": 1,
+   "error": null,
+   "meta": {
+    "exact": 23,
+    "fuzzy": 0,
+    "chunks": 2,
+    "not_found": 1,
+    "interviewer": 0
+   },
+   "startedAt": "2026-12-10T10:31:43.990Z",
+   "finishedAt": "2026-12-10T10:32:02.751Z"
+  },
+  {
+   "id": "cmxhf3ecg000f01puvz8w1k9t",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "extract:cmxhf3ebi000901pu43icrjo8",
+   "order": 3,
+   "status": "done",
+   "attempts": 1,
+   "error": null,
+   "meta": {
+    "exact": 12,
+    "fuzzy": 0,
+    "chunks": 1,
+    "not_found": 0,
+    "interviewer": 0
+   },
+   "startedAt": "2026-12-10T10:32:01.780Z",
+   "finishedAt": "2026-12-10T10:32:09.670Z"
+  },
+  {
+   "id": "cmxhf3ecg000g01pupuzkuzul",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "extract:cmxhf3ebn000a01pu1ea0hic4",
+   "order": 4,
+   "status": "done",
+   "attempts": 1,
+   "error": null,
+   "meta": {
+    "exact": 23,
+    "fuzzy": 1,
+    "chunks": 2,
+    "not_found": 0,
+    "interviewer": 0
+   },
+   "startedAt": "2026-12-10T10:32:02.657Z",
+   "finishedAt": "2026-12-10T10:32:22.982Z"
+  },
+  {
+   "id": "cmxhf3ecg000h01purrnm6ge3",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "themes",
+   "order": 5,
+   "status": "done",
+   "attempts": 1,
+   "error": null,
+   "meta": {
+    "themes": 9,
+    "droppedIds": 0
+   },
+   "startedAt": "2026-12-10T10:32:22.990Z",
+   "finishedAt": "2026-12-10T10:32:36.776Z"
+  },
+  {
+   "id": "cmxhf3ecg000i01pu93gkae0h",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "name": "hypotheses",
+   "order": 6,
+   "status": "done",
+   "attempts": 1,
+   "error": null,
+   "meta": {
+    "hypotheses": 5
+   },
+   "startedAt": "2026-12-10T10:32:36.781Z",
+   "finishedAt": "2026-12-10T10:32:46.050Z"
   }
  ],
  "observations": [
   {
-   "id": "cmxh8n1u1002fycvuf31kn1ih",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 67,
-   "quote": "Я не хочу, чтобы он знал, когда я проигрываю. Выигрывать пусть видят.",
-   "summary": "Респондент не хочет, чтобы поражения были видны одноклассникам, а победы пусть видят.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 46,
-   "end": 114
-  },
-  {
-   "id": "cmxh8mv9n0004ycvuwel2cfb2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral00043cvuampv5nyd",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 60,
    "quote": "Там не сложно, там надо просто аккуратно. Скучно.",
-   "summary": "Респондент 2 не стал решать задание 27 по информатике, потому что оно длинное и скучное, а не потому что сложное.",
+   "summary": "Школьник не решил задание 27 по информатике не из-за сложности, а потому что оно длинное и скучное.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -4266,12 +4247,12 @@
    "end": 87
   },
   {
-   "id": "cmxh8mv9n0005ycvu53em2yrn",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral00053cvulzuufs3o",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 62,
    "quote": "Я могу решить, я просто не хочу. Оно как огород полоть.",
-   "summary": "Респондент 2 считает, что способен решить задание, но не хочет из-за однообразия.",
+   "summary": "Школьник сравнивает однообразные задания с прополкой огорода и признаёт, что умеет их решать, но не хочет.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -4279,38 +4260,25 @@
    "end": 61
   },
   {
-   "id": "cmxh8mv9n0006ycvunqw7vmll",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 64,
-   "quote": "Потому что там он со мной сидит. Это другое. Там не скучно, потому что там он рядом.",
-   "summary": "Респондент 2 не скучает на занятиях с репетитором, потому что рядом живой человек.",
+   "id": "cmxhf3ral00063cvun2o3hgjb",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 66,
+   "quote": "Ну, он рядом. С ним я не успеваю заскучать.",
+   "summary": "На занятиях с живым репетитором школьнику не скучно, в отличие от онлайн-курса.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
    "start": 0,
-   "end": 83
+   "end": 42
   },
   {
-   "id": "cmxh8mv9n0007ycvun78hm5yi",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 94,
-   "quote": "Я скучаю на вебинарах. И я не успеваю на живые, они в шесть вечера, а я с репетитора вот-вот.",
-   "summary": "Респондент 2 скучает на вебинарах онлайн-курса и не успевает на живые трансляции, а записи смотреть лень.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 67,
-   "end": 159
-  },
-  {
-   "id": "cmxh8mv9n0008ycvubewsugqf",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral00073cvus3qsat4b",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 96,
    "quote": "Ну, я просто закрываю и иду смотреть на ютубе. Там меня никто не ругает.",
-   "summary": "Когда на курсе скучно, Респондент 2 закрывает его и уходит смотреть YouTube.",
+   "summary": "Когда на вебинаре курса становится скучно, школьник закрывает его и уходит смотреть ютуб.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4318,38 +4286,25 @@
    "end": 71
   },
   {
-   "id": "cmxh8mv9n0009ycvuz8xvgw4d",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 106,
-   "quote": "Чтобы было коротко. Чтобы я мог решить, ну, одну задачу и ощущать, что сделал.",
-   "summary": "Респондент 2 хочет короткий формат, в котором можно решить одну задачу за около пятнадцати минут и почувствовать результат.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 32,
-   "end": 109
-  },
-  {
-   "id": "cmxh8mv9n000aycvu6uwwo0mo",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral00083cvujuun35af",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 35,
-   "quote": "Ну я сам искал. Мне в ютубе реклама пошла, потом друг сказал.",
-   "summary": "Респондент 2 сам нашёл онлайн-курс по рекламе и совету друга, показал маме, и она оплатила.",
+   "quote": "Я маме показал, она сказала: «Ну ладно». Она оплатила.",
+   "summary": "Школьник сам нашёл онлайн-курс по информатике, а мать согласилась и оплатила.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 0,
-   "end": 60
+   "start": 129,
+   "end": 182
   },
   {
-   "id": "cmxh8mv9n000bycvuzw9mnrtu",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral00093cvu6tg22k88",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 85,
    "quote": "Ну, платим мы. Значит, и решаем мы. Конечно, мы советуемся. Но последнее слово за нами.",
-   "summary": "Респондент 1 считает, что последнее слово в расходах на подготовку принадлежит платящим родителям.",
+   "summary": "Мать считает, что решение о платной подготовке принимают родители, потому что они платят.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4357,51 +4312,12 @@
    "end": 86
   },
   {
-   "id": "cmxh8mv9n000cycvunn377dse",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 79,
-   "quote": "[ИМЯ] я не спрашивала, потому что это очевидно, что нужен репе...",
-   "summary": "Респондент 1 выбрала репетитора по рекомендации знакомой и не спрашивала сына.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 216,
-   "end": 277
-  },
-  {
-   "id": "cmxh8mvvh001dycvujezpptz2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 103,
-   "quote": "Чтобы было «давай попробуем ещё раз». Ну это детсадовское, но мне реально помогает.",
-   "summary": "Респондентке нужна мягкая подача ошибок без красных пометок «неверно».",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 35,
-   "end": 117
-  },
-  {
-   "id": "cmxh8mv9n000dycvuznnnkf9v",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 42,
-   "quote": "Не оценки, не баллы, не обещания, а вот: он сегодня решал, он решал сорок минут, он решал вот эти темы.",
-   "summary": "Респондент 1 хочет видеть отчёт о том, что и сколько времени ребёнок решал, чтобы понимать, за что платит.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 113,
-   "end": 215
-  },
-  {
-   "id": "cmxh8mv9n000eycvu2ck9hcbj",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000a3cvull9s6cpw",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 75,
    "quote": "я знаю, что слабо, но я не знаю, сколько баллов оно мне стоит. Ну, и поэтому я могу не туда тратить время.",
-   "summary": "Респондент 2 знает слабые темы, но не понимает их вес в баллах и опасается тратить время не на то.",
+   "summary": "Школьник знает свои слабые темы, но не понимает, сколько баллов они ему стоят, и опасается тратить время не на то.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -4409,12 +4325,25 @@
    "end": 150
   },
   {
-   "id": "cmxh8mv9n000fycvu9kzravhr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000b3cvue7mpo7hj",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 42,
+   "quote": "он сегодня решал, он решал сорок минут, он решал вот эти темы. Хотя бы так.",
+   "summary": "Мать хочет видеть, что и сколько времени сын решал, и платит за это значительные суммы.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 154,
+   "end": 228
+  },
+  {
+   "id": "cmxhf3ral000c3cvu2f7m5fh2",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 90,
    "quote": "вместо курса я бы взял нормальные пробники. Ну, чтобы раз в неделю, как на настоящем ЕГЭ, и чтобы разбирали.",
-   "summary": "Респондент 2 хочет еженедельные пробники в формате ЕГЭ с разбором вместо онлайн-курса.",
+   "summary": "Школьник хотел бы вместо курса еженедельные пробники в формате ЕГЭ с разбором.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -4422,51 +4351,51 @@
    "end": 158
   },
   {
-   "id": "cmxh8mv9n000gycvuh3o6bm5i",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 119,
-   "quote": "Школьник против школьника, чтобы он проиграл и расстроился? Зачем? Ему надо спокойно заниматься.",
-   "summary": "Мать опасается, что соревнование с другим школьником расстроит сына, и считает, что ему нужны спокойные занятия.",
-   "type": "pain",
+   "id": "cmxhf3ral000d3cvu07tn0nwm",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 106,
+   "quote": "Чтобы я мог решить, ну, одну задачу и ощущать, что сделал. Не вот эти полтора часа.",
+   "summary": "Школьник хочет короткие занятия, после которых можно решить одну задачу и почувствовать результат.",
+   "type": "need",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 155,
-   "end": 250
+   "start": 52,
+   "end": 134
   },
   {
-   "id": "cmxh8mv9n000hycvuvjuhrsoj",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 116,
-   "quote": "Ну, это как в шахматах, наверное. Я бы попробовал.",
-   "summary": "Школьник готов попробовать дуэли на скорость, но только по информатике и математике.",
+   "id": "cmxhf3ral000e3cvuh7h2dpfg",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 112,
+   "quote": "Нормально. Мы иногда спорим. Он считает, что я неправильно решаю. Это даже весело.",
+   "summary": "Школьник обменивается нерешёнными задачами с другом в телеграме, и такие споры ему кажутся весёлыми.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
    "start": 0,
-   "end": 49
+   "end": 81
   },
   {
-   "id": "cmxh8mv9n000iycvudqiky5ib",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 126,
-   "quote": "Ну, важно, наверное. Если я внизу, то я не хочу.",
-   "summary": "Школьник признаёт, что при низкой позиции в рейтинге он потеряет желание участвовать.",
+   "id": "cmxhf3ral000f3cvuq7ln7pt6",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 48,
+   "quote": "Мне это не нужно. Я знаю, что мне делать.",
+   "summary": "Школьник воспринимает ежедневные отчёты для родителей как контроль и отвергает их.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 0,
-   "end": 47
+   "start": 198,
+   "end": 238
   },
   {
-   "id": "cmxh8mv9n000jycvuhu49jsuz",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000g3cvuh6s325vn",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 130,
    "quote": "Я ушёл, потому что стало скучно.",
-   "summary": "Школьник объясняет уход из шахмат скукой, а не проигрышем на турнире, как считает мать.",
+   "summary": "Респондент 2 объясняет, что бросил шахматы из-за скуки, а не из-за проигрыша на турнире.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -4474,12 +4403,38 @@
    "end": 31
   },
   {
-   "id": "cmxh8mv9n000kycvujvatgux9",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000h3cvu8qqml52p",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 126,
+   "quote": "Если я внизу, то я не хочу. Но я привык, у меня в шахматах там плюс-минус одно и то же.",
+   "summary": "Респондент 2 не хочет участвовать, если окажется внизу рейтинга, хотя говорит, что привык к такому месту.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 21,
+   "end": 107
+  },
+  {
+   "id": "cmxhf3ral000i3cvurxwou7tq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 119,
+   "quote": "Школьник против школьника, чтобы он проиграл и расстроился? Зачем? Ему надо спокойно заниматься.",
+   "summary": "Респондент 1 (мать) опасается, что соревнование с другим школьником расстроит сына, который тяжело переносит неудачи.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 155,
+   "end": 250
+  },
+  {
+   "id": "cmxhf3ral000j3cvulkzl42v1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 132,
    "quote": "Вот график, видишь, как ты растёшь. Это мне нужно. Это нормально.",
-   "summary": "Мать хочет, чтобы сервис показывал личный прогресс сына, а соревнования были необязательными.",
+   "summary": "Респондент 1 хочет, чтобы сервис показывал только личный прогресс сына, а соревнования были для тех, кому это интересно.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -4487,12 +4442,25 @@
    "end": 90
   },
   {
-   "id": "cmxh8mv9n000lycvuntia1y3v",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000k3cvufaks6t18",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 116,
+   "quote": "Ну, это как в шахматах, наверное. Я бы попробовал.",
+   "summary": "Респондент 2 готов попробовать соревнование на скорость в информатике и математике.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 49
+  },
+  {
+   "id": "cmxhf3ral000l3cvueum0sh1m",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 136,
    "quote": "Я. Двести пятьдесят, это ерунда. Я бы маме сказал, и она бы оплатила.",
-   "summary": "Школьник сам решил бы подключить сервис, а оплатила бы мать.",
+   "summary": "Респондент 2 считает, что сам инициировал бы подключение сервиса, а оплатила бы мать.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4500,12 +4468,12 @@
    "end": 68
   },
   {
-   "id": "cmxh8mv9n000mycvukxw8e0ch",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000m3cvu1wk7euay",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 141,
    "quote": "он предлагает, а я решаю. А деньги небольшие, я бы и согласилась, если бы был какой-то мне виден результат.",
-   "summary": "Сын предлагает платные сервисы, мать принимает решение и платит, если видит результат.",
+   "summary": "Сын предлагает платные сервисы, а мать решает и платит; она согласилась бы, если бы видела результат.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4513,51 +4481,25 @@
    "end": 126
   },
   {
-   "id": "cmxh8mv9n000nycvuv4ylfpmn",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000n3cvusg7dql3f",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 141,
-   "quote": "[ИМЯ] решил столько-то, слабые темы такие-то",
-   "summary": "Мать хочет раз в неделю получать короткий отчёт о решённом и слабых темах сына.",
+   "quote": "Вот чтобы я, как родитель, получала раз в неделю короткое письмо: «[ИМЯ] решил столько-то, слабые темы такие-то».",
+   "summary": "Респондент 1 хочет еженедельный отчёт о количестве решённого и слабых темах сына.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 196,
+   "start": 128,
    "end": 239
   },
   {
-   "id": "cmxh8mv9n000oycvu2aojb71h",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 144,
-   "quote": "Но чтобы это был я сам, кто решает, что она видит.",
-   "summary": "Школьник хочет сам решать, отправлять ли отчёт родителю.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 63,
-   "end": 112
-  },
-  {
-   "id": "cmxh8mv9n000pycvuc4zwrsrx",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
-   "turnIndex": 149,
-   "quote": "Паникую. Ну, не показываю, но внутри. Я думаю, что я мало вложила.",
-   "summary": "Мать скрыто тревожится, когда результаты сына не растут, и ищет репетитора по русскому.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 65
-  },
-  {
-   "id": "cmxh8mv9n000qycvurh9dxl4z",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000o3cvu9w33g5i2",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 162,
    "quote": "Он у нас, как бы, не пропускает, потому что там живой человек и ему неловко.",
-   "summary": "Школьник не пропускает занятия с репетитором из-за неловкости перед живым человеком, а курс пропускал.",
+   "summary": "По словам матери, сын не пропускает занятия с репетиторами, потому что ему неловко перед живым человеком, а курс пропускал.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4565,12 +4507,25 @@
    "end": 95
   },
   {
-   "id": "cmxh8mv9n000rycvugtb1v4f2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miob000901o5g51ub72s",
+   "id": "cmxhf3ral000p3cvur6kfddft",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 163,
+   "quote": "Я информатику смотрю, но не в курсе, а на ютубе, с полякова.",
+   "summary": "Респондент 2 вместо оплаченного курса учит информатику по бесплатным видео на ютубе.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 9,
+   "end": 68
+  },
+  {
+   "id": "cmxhf3ral000q3cvuoyvbj9o1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
    "turnIndex": 170,
    "quote": "Чтобы у него была одна точка, где всё лежит. Не пять сайтов, не ютуб, не телеграм.",
-   "summary": "Мать хочет единое место подготовки, где виден процесс, вместо разрозненных ресурсов.",
+   "summary": "Респондент 1 хочет единое место для подготовки сына вместо разрозненных сайтов и каналов.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -4578,298 +4533,25 @@
    "end": 81
   },
   {
-   "id": "cmxh8mvvh000tycvu7xuqkcoi",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 29,
-   "quote": "Это приятнее же. Ты решила, зелёная галочка, ты молодец.",
-   "summary": "Респондентка решает в основном задачи, которые уже умеет, потому что это приятнее, и пропускает сложные.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 33,
-   "end": 88
-  },
-  {
-   "id": "cmxh8mvvh000uycvugud6aymw",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 25,
-   "quote": "Ну, я знаю, что я не очень в стереометрии и в параметрах.",
-   "summary": "Слабые темы респондентка определяет по ощущению, без системной диагностики.",
-   "type": "behavior",
-   "quoteStatus": "fuzzy",
-   "score": 0.9444444444444444,
-   "start": 35,
-   "end": 87
-  },
-  {
-   "id": "cmxh8mvvh000vycvu3a0x3xfi",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 27,
-   "quote": "я типа посмотрела, поняла, вроде всё логично, и закрыла. А потом на следующем варианте такая же задача, и я опять не могу.",
-   "summary": "К нерешённым задачам респондентка не возвращается, смотрит решение поверхностно, и ошибки повторяются.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 64,
-   "end": 185
-  },
-  {
-   "id": "cmxh8mvvh000wycvu8d3w08cl",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 17,
-   "quote": "Он такой красный и прямо кричит на меня. И вот поэтому я теперь вообще туда не захожу.",
-   "summary": "Накопившиеся непросмотренные записи (красный счётчик) отталкивают респондентку от личного кабинета онлайн-школы.",
+   "id": "cmxhf3ral000r3cvu99a4so2t",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebe000801pus20al2eb",
+   "turnIndex": 149,
+   "quote": "Я думаю, что я мало вложила. Что надо ещё репетитора.",
+   "summary": "Респондент 1 тревожится из-за непрограммных результатов сына и склонна решать это дополнительным репетитором.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 101,
-   "end": 186
+   "start": 38,
+   "end": 90
   },
   {
-   "id": "cmxh8mvvh000xycvub01hh7pg",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 21,
-   "quote": "Мне стыдно, если честно.",
-   "summary": "Респондентку останавливает стыд из-за пропусков, а автоматические сообщения куратора усиливают его.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 23
-  },
-  {
-   "id": "cmxh8mvvh000yycvu9qmqzzo3",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 41,
-   "quote": "Но в записи неинтересно. Я включаю запись, там препод полтора часа рассказывает про параметры, я на двадцатой минуте уже в телефоне.",
-   "summary": "Длинные записи вебинаров респондентке неинтересны, и она отвлекается на телефон.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 58,
-   "end": 189
-  },
-  {
-   "id": "cmxh8mvvh000zycvuq8mofe0u",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 41,
-   "quote": "Надо чтобы было коротко и чтобы я что-то делала, а не слушала.",
-   "summary": "Респондентка хочет короткие занятия, около пятнадцати минут, где нужно самой действовать.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 191,
-   "end": 252
-  },
-  {
-   "id": "cmxh8mvvh0010ycvueuyqhie2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 45,
-   "quote": "Платил папа. Ну, они вместе с мамой. Я сказала, что хочу годовой, потому что скидка.",
-   "summary": "Курс оплатили родители, но формат и годовой тариф выбрала сама респондентка.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 83
-  },
-  {
-   "id": "cmxh8mvvh0011ycvu7uqc6d0d",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 47,
-   "quote": "мама кидала мне ссылки на репетиторов, но я сказала, нет, хочу онлайн, чтобы по расписанию мне было удобно.",
-   "summary": "Родители предлагали репетиторов, но респондентка сама выбрала онлайн-формат.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 29,
-   "end": 135
-  },
-  {
-   "id": "cmxh8mvvh0012ycvupce12fmb",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 37,
-   "quote": "он стоил три тысячи в час, и я сказала родителям, что не надо.",
-   "summary": "Респондентка сама отказалась от дорогого репетитора по информатике, учитывая цену для родителей.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 136,
-   "end": 197
-  },
-  {
-   "id": "cmxh8mvvh0013ycvutbc5ec1x",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 53,
-   "quote": "вебинары не главное, главное решать самой. Ну а решать я не очень умею, получается.",
-   "summary": "Респондентка считает, что главная проблема в самостоятельном решении задач, а не в вебинарах, и признаёт слабые навыки.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 180,
-   "end": 262
-  },
-  {
-   "id": "cmxh8mvvh0014ycvu3y8or3ei",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 59,
-   "quote": "Я с [ИМЯ] сравниваюсь, наверное. Потому что у неё профиль такой же, мы вместе на пробник ходили",
-   "summary": "Респондентка сравнивает себя с одноклассницей с тем же профилем и не сравнивает с олимпиадником.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 257,
-   "end": 352
-  },
-  {
-   "id": "cmxh8mvvh0015ycvut4spv595",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 67,
-   "quote": "Если нет рейтинга, нет азарта. Но если есть рейтинг, то я смотрю, что я внизу, и мне плохо.",
-   "summary": "Респондентка считает, что без рейтинга пропадает азарт, а с рейтингом, когда она внизу, ей становится плохо.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 28,
-   "end": 118
-  },
-  {
-   "id": "cmxh8mvvh0016ycvu50ykkujr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 95,
-   "quote": "а незнакомый, он видит только цифру. И он думает «ну вот, девятый, а я пятый».",
-   "summary": "Респондентка опасается, что незнакомый соперник оценит её только по месту в рейтинге.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 25,
-   "end": 101
-  },
-  {
-   "id": "cmxh8mvvh0017ycvu0nhdimg4",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 93,
-   "quote": "Мы запускали таймер, одновременно открывали задачу и потом сверяли. И никто не соревновался, мы просто решали.",
-   "summary": "Респондентка дважды решала задачи по видеосвязи с подругой без соревнования: с таймером и сверкой ответов, и ей это понравилось.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 8,
-   "end": 117
-  },
-  {
-   "id": "cmxh8mvvh0018ycvudirzq81m",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 73,
-   "quote": "сейчас я не знаю, с чего начать, и поэтому не начинаю. Это тоже правда.",
-   "summary": "Респондентка не начинает заниматься, потому что не знает, какие её темы слабые и с чего начать.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 153,
-   "end": 223
-  },
-  {
-   "id": "cmxh8mvvh0019ycvuoiw32x8z",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 77,
-   "quote": "там цветные полоски по темам, но они ничего не значат. Я на них посмотрела и закрыла.",
-   "summary": "Результат входного теста онлайн-школы не помог респондентке понять слабые темы, и она его закрыла.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 155,
-   "end": 239
-  },
-  {
-   "id": "cmxh8mvvh001aycvup0ipimnk",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 81,
-   "quote": "Их просто так много уже, что я смотрю и мне даже начинать лень.",
-   "summary": "Накопившиеся записи занятий (12 штук) отбивают у респондентки желание начинать.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 34,
-   "end": 96
-  },
-  {
-   "id": "cmxh8mvvh001bycvu5hqntphu",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 87,
-   "quote": "если бы я сама платила, то вообще ничего бы не платила, наверное. Но я не плачу.",
-   "summary": "Респондентка сама за подготовку не платит, а при самостоятельной оплате не платила бы совсем.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 24,
-   "end": 103
-  },
-  {
-   "id": "cmxh8mvvh001cycvus15hgmxa",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 99,
-   "quote": "Но чтобы они были подобраны, а не я искала.",
-   "summary": "Респондентка хочет получать на день небольшой набор заданий, подобранных за неё.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 22,
-   "end": 64
-  },
-  {
-   "id": "cmxh8mvvh001eycvux8o4xm5b",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 75,
-   "quote": "Есть Ященка тридцать шесть вариантов, лежит у меня на столе, я решила, наверное, четыре.",
-   "summary": "Респондентка купила сборник на 36 вариантов, но решила около четырёх.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 87
-  },
-  {
-   "id": "cmxh8mvvh001fycvu1enulk5h",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8miny000701o5x360fiur",
-   "turnIndex": 89,
-   "quote": "я записываю в планер, ставлю плюсик. Потом иногда выкладываю сторис, ну, закрытый список",
-   "summary": "После решённого варианта респондентка отмечает его в планере и иногда выкладывает сторис для трёх подруг, чья реакция ей приятна.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 6,
-   "end": 94
-  },
-  {
-   "id": "cmxh8mwm7001hycvuhk5z5z4m",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1000t3cvuyxnh9p5a",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 10,
    "quote": "я сажусь в среду в одиннадцать вечера и за сорок минут всё делаю. Ну, там бывает до часу.",
-   "summary": "Респондент делает домашнее задание по русскому в ночь перед занятием, а не заранее, и считает такой режим привычным.",
+   "summary": "Респондент делает домашнее задание по русскому только в ночь перед занятием, по привычке, и считает, что так быстрее.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4877,51 +4559,12 @@
    "end": 231
   },
   {
-   "id": "cmxh8mwm7001iycvuo4hih7gg",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 20,
-   "quote": "потом пришло сообщение от пацанов, они зовут в кс. Ну я сказал, на один матч. А был пять с лишним часов.",
-   "summary": "Вместо запланированного просмотра лекции по истории респондент засел на четыре часа в игре и потом чувствовал вину.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 167,
-   "end": 270
-  },
-  {
-   "id": "cmxh8mwm7001jycvukxozm63f",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 24,
-   "quote": "Я тогда пишу [ФИО] ну это репетитор ом, что я заболел, и мы переносим.",
-   "summary": "Когда домашка не сделана, респондент говорит репетитору, что заболел, и переносит занятие.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 62,
-   "end": 131
-  },
-  {
-   "id": "cmxh8mwm7001kycvus6vvewly",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 28,
-   "quote": "Она мне скажет «я за это деньги плачу». Ну и она права, но не надо.",
-   "summary": "Респондент скрывает от мамы пропуски и несделанную домашку, опасаясь упрёков из-за оплаты.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 19,
-   "end": 85
-  },
-  {
-   "id": "cmxh8mwm7001lycvuu6awblgs",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1000u3cvuamkekwks",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 32,
    "quote": "Мама. У неё коллега, у коллеги дочь, которая занималась у [ФИО], ну, это мой репетитор, и сдала на девяносто.",
-   "summary": "Репетитора выбрала мама по рекомендации коллеги, и респондент сам не выбирал, как и платит за занятия она.",
+   "summary": "Репетитора выбрала мама по рекомендации коллеги, сам респондент не выбирал.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -4929,77 +4572,90 @@
    "end": 108
   },
   {
-   "id": "cmxh8mwm7001mycvuik592u6l",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 36,
-   "quote": "Я тупо решаю тест на реши егэ, смотрю процент и говорю: ну ок, семьдесят процентов.",
-   "summary": "По обществознанию респондент смотрит только общий процент в тесте и не разбирает ошибки.",
+   "id": "cmxhf3rz1000v3cvujwezb4w4",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 30,
+   "quote": "Вроде 25 сотен за занятие, ну, 2500. Два раза в неделю, получается, ну, около двадцати тысяч в месяц.",
+   "summary": "Занятия с репетитором по русскому оплачивает мама, около двадцати тысяч в месяц.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 191,
-   "end": 273
-  },
-  {
-   "id": "cmxh8mwm7001nycvu8afspggi",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 38,
-   "quote": "Политика какая-то, право, там всякие формы государства.",
-   "summary": "Респондент помнит свои слабые темы лишь в общих чертах, хотя собирается поступать на право.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 32,
-   "end": 86
-  },
-  {
-   "id": "cmxh8mwm7001oycvuntd26jkz",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 50,
-   "quote": "И то это раз в месяц. И потом я неделю злой и ничего не делаю, и потом опять в кс.",
-   "summary": "Соревнование с одноклассником на пробнике бывает редко и после проигрыша приводит у респондента к злости и неделе без занятий.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 35,
+   "start": 16,
    "end": 116
   },
   {
-   "id": "cmxh8mwm7001pycvu0i2c6jfi",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 56,
-   "quote": "русский это не скорость. Ну, ударения, паронимы, ладно, это можно быстро. Но сочинение.",
-   "summary": "Респондент не видит, как соревнование на скорость применить к русскому, особенно к сочинению.",
+   "id": "cmxhf3rz1000w3cvux9udv5qg",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 28,
+   "quote": "Нет, и не надо ей. Она мне скажет «я за это деньги плачу». Ну и она права, но не надо.",
+   "summary": "Респондент скрывает от мамы пропуски и несделанную домашку, потому что боится упрёка за потраченные деньги.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 39,
-   "end": 125
+   "start": 0,
+   "end": 85
   },
   {
-   "id": "cmxh8mwm7001qycvuyor2mvok",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1000x3cvuya2gkicy",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 36,
+   "quote": "Но где я ошибся, я не особо разбираю. Ну, прочитал правильный ответ, понял.",
+   "summary": "По обществознанию респондент решает тесты, смотрит только процент и ошибки глубоко не разбирает.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 275,
+   "end": 349
+  },
+  {
+   "id": "cmxhf3rz1000y3cvuj29rajro",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 38,
+   "quote": "Нет. Ну, такое, в общих чертах. Политика какая-то, право, там всякие формы государства.",
+   "summary": "Респондент не помнит, в каких темах ошибался, и слабые места знает лишь в общих чертах, хотя метит на право.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 86
+  },
+  {
+   "id": "cmxhf3rz1000z3cvu4zkfl2mq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 66,
-   "quote": "Я бросил через две недели. Мне было просто скучно, там одно и то же.",
-   "summary": "Респондент бросил онлайн-курс через две недели из-за скуки однотипного формата видео и теста.",
+   "quote": "Там такой интерфейс скучный, как в школе, тебе дают видеоурок, потом тест. Я бросил через две недели.",
+   "summary": "Респондент бросил онлайн-курс через две недели, потому что формат видео и теста быстро наскучил.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 194,
-   "end": 261
+   "start": 119,
+   "end": 219
   },
   {
-   "id": "cmxh8mwm7001rycvuxld2tszq",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100103cvukxfqm6z0",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 74,
+   "quote": "Потом они проходили что-то про экономику, я не успел, пропустил, потом ещё.",
+   "summary": "Респондент бросил курс по обществу после пропуска нескольких тем и не стал смотреть записи.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 99,
+   "end": 173
+  },
+  {
+   "id": "cmxhf3rz100113cvupa8vruuu",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 78,
    "quote": "Ну, чтоб не стыдило. Это тупо, но реально помогает.",
-   "summary": "Респондент удалил приложение курса с телефона, чтобы не видеть напоминаний о пропущенных уроках.",
+   "summary": "Респондент удалил приложение курса, чтобы его не стыдили уведомления о непросмотренных уроках.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5007,12 +4663,38 @@
    "end": 50
   },
   {
-   "id": "cmxh8mwm7001sycvutjrwkoun",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100123cvua57g5ebs",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 46,
+   "quote": "Меня это прям заводит, когда есть живой человек.",
+   "summary": "Респондента заводит соревнование с живым знакомым, с которым они спорят на всё.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 132,
+   "end": 179
+  },
+  {
+   "id": "cmxhf3rz100133cvu6kql4z10",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 52,
+   "quote": "Получается, что я просто злюсь и всё.",
+   "summary": "Проигрыш другу на пробнике вызвал у респондента неделю злости и бездействия, а не рост занятий.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 113,
+   "end": 149
+  },
+  {
+   "id": "cmxhf3rz100143cvu1yam85iv",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 80,
    "quote": "А если «[ИМЯ] тебя обогнал», это, ну, не знаю, это жёстче. Но это работает.",
-   "summary": "Респондента скорее мотивирует напоминание об обгоне знакомым, чем напоминание о числе дней без занятий.",
+   "summary": "Респондент считает рабочим напоминанием сообщение о том, что знакомый его обогнал, а напоминания «ты не занимался» раздражают.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5020,12 +4702,12 @@
    "end": 127
   },
   {
-   "id": "cmxh8mwm7001tycvu6pwns7q2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100153cvudhsqkvzl",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 88,
    "quote": "Мне важно, что есть человек, перед которым неловко. Без неё я бы вообще ничего не делал.",
-   "summary": "Респонденту важно, чтобы был живой человек, перед которым неловко, и он считает, что без репетитора ничего бы не делал.",
+   "summary": "Респонденту важен живой человек (репетитор), перед которым неловко, и без него он, по его словам, не занимался бы.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5033,9 +4715,9 @@
    "end": 93
   },
   {
-   "id": "cmxh8mwm7001uycvuij2w67lx",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100163cvuu3kais3u",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 90,
    "quote": "По истории я вообще только ютуб смотрю, а решать почти не решаю. Ну, там один вариант в неделю.",
    "summary": "По истории без репетитора респондент в основном смотрит ютуб и решает не больше одного варианта в неделю, иногда ни одного.",
@@ -5046,25 +4728,12 @@
    "end": 131
   },
   {
-   "id": "cmxh8n1u1002eycvucj1ko2ti",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 61,
-   "quote": "Нормально. Интересно даже. Быстрее думаешь, не залипаешь.",
-   "summary": "Соревнование с одноклассником на скорость на переменах респонденту интересно, оно помогает думать быстрее.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 56
-  },
-  {
-   "id": "cmxh8mwm7001vycvucttandh1",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100173cvus3rdc8c9",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 92,
    "quote": "По обществу с того, что попадётся на «варианте дня». Там случайно. Ну и то, на что у меня настроение.",
-   "summary": "Тему для занятий по обществу респондент выбирает случайно: по «варианту дня» и по настроению.",
+   "summary": "Тему для занятий по обществу респондент выбирает случайно или по настроению.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5072,77 +4741,90 @@
    "end": 138
   },
   {
-   "id": "cmxh8mwm7001wycvu69t5xpil",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100183cvubsj3mk5f",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 94,
-   "quote": "Как бы, он есть в голове, что надо прорешать все блоки. Но в голове он, ну, очень расплывчатый.",
-   "summary": "Чёткого плана подготовки по обществу у респондента нет, есть только расплывчатое намерение прорешать все блоки.",
+   "quote": "он есть в голове, что надо прорешать все блоки. Но в голове он, ну, очень расплывчатый.",
+   "summary": "У респондента нет чёткого плана подготовки по обществу, только расплывчатое намерение прорешать все блоки.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 11,
+   "start": 19,
    "end": 105
   },
   {
-   "id": "cmxh8mwm7001xycvulkg7p8fl",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz100193cvukv04mivo",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 96,
-   "quote": "Мне бы это помогло, наверное. Потому что сейчас я просто решаю подряд.",
-   "summary": "Респонденту помог бы разбор, какая тема у него самая слабая, потому что сейчас он решает всё подряд.",
+   "quote": "Мне бы это помогло, наверное. Потому что сейчас я просто решаю подряд. Но если бы это ещё было не скучно.",
+   "summary": "Респонденту помогло бы выявление слабой темы, но формат должен быть не скучным, потому что сейчас он решает подряд.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
    "start": 18,
-   "end": 87
+   "end": 122
   },
   {
-   "id": "cmxh8mwm7001yycvu2x451liq",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 96,
-   "quote": "Если бы я пять вопросов решал как в квизе, то я бы решил. А если как в тетради, то нет.",
-   "summary": "Респондент готов решать задания в формате быстрого квиза, а формат тетради его не привлекает.",
-   "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 128,
-   "end": 214
-  },
-  {
-   "id": "cmxh8mwm7001zycvuhglqe5vr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1001a3cvutqn4orkk",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 98,
-   "quote": "Ну, что быстро, и что есть соперник, и ты видишь, что он тоже решает.",
-   "summary": "Респонденту нравится в квизе скорость, ограниченное время и видимый живой соперник.",
+   "quote": "Ну, что быстро, и что есть соперник, и ты видишь, что он тоже решает. И что у тебя есть время",
+   "summary": "Формат «как в квизе» для респондента означает быстроту, живого соперника и ограничение времени, из-за которого нельзя откладывать.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
    "start": 0,
-   "end": 68
+   "end": 93
   },
   {
-   "id": "cmxh8mwm70020ycvu199jibeu",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1001b3cvu1qzrbu9o",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 100,
+   "quote": "Но ночью не интересно, а в квизе интересно.",
+   "summary": "Респондент делает задания ночью под дедлайном, но ему это неинтересно, в отличие от формата квиза.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 45,
+   "end": 87
+  },
+  {
+   "id": "cmxhf3rz1001c3cvu3znaw8js",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 102,
-   "quote": "Ну, мы там в нём были вторые снизу. И я как-то перестал вообще, потому что понял, что всё равно не обгоню.",
-   "summary": "Когда класс оказался вторым снизу в рейтинге олимпиады, респондент перестал заниматься, решив, что всё равно не обгонит.",
+   "quote": "мы там в нём были вторые снизу. И я как-то перестал вообще, потому что понял, что всё равно не обгоню.",
+   "summary": "В девятом классе респондент перестал готовиться к олимпиаде по истории, увидев, что класс почти последний в рейтинге.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 94,
+   "start": 98,
    "end": 199
   },
   {
-   "id": "cmxh8mwm70021ycvukf6kqk65",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1001d3cvusnvfa2kq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
+   "turnIndex": 104,
+   "quote": "если я вижу, что я могу, то я стараюсь. А если нет, то я забиваю.",
+   "summary": "Респондент занимается, пока видит шанс на успех, а при череде неудач бросает, как в играх.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 26,
+   "end": 90
+  },
+  {
+   "id": "cmxhf3rz1001e3cvu7awsjeyk",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 108,
    "quote": "Мы иногда сидим с [ИМЯ] в дискорде, молча. Каждый делает своё.",
-   "summary": "Перед пробником респондент молча сидит с другом в дискорде, и каждый занимается своим.",
+   "summary": "Перед пробником респондент молча занимался в дискорде с приятелем, и по его словам, это помогало.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5150,12 +4832,12 @@
    "end": 71
   },
   {
-   "id": "cmxh8mwm70022ycvubou4iruw",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1001f3cvuvzlos4zd",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 112,
    "quote": "Что можно не показывать результат. Ты не проиграл. Ты просто сделал или не сделал, и никто не видит.",
-   "summary": "Респонденту нравится, что при совместных занятиях можно не показывать результат и не проиграть.",
+   "summary": "Респонденту нравится совместная учёба без соревнования, потому что результат не виден и нельзя проиграть.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5163,12 +4845,12 @@
    "end": 99
   },
   {
-   "id": "cmxh8mwm70023ycvu4fk2ajvo",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
+   "id": "cmxhf3rz1001g3cvuwmlc2lo0",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb8000701pubt7j1soz",
    "turnIndex": 116,
    "quote": "Я бы сам не платил. Мама платит.",
-   "summary": "За подготовку платит мама, сам респондент не платит.",
+   "summary": "Занятия с репетитором и другие платные сервисы оплачивает мама, сам респондент не платит.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5176,51 +4858,324 @@
    "end": 44
   },
   {
-   "id": "cmxh8mwm70024ycvuwas1kloh",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mio5000801o52u3pji5y",
-   "turnIndex": 120,
-   "quote": "Репетитора она выбрала сама, а вот остальное я. Ну, видите, я по обществу сам выбирал Решу ЕГЭ",
-   "summary": "Репетитора выбрала мама, а остальные ресурсы респондент выбирает сам, например бесплатную Решу ЕГЭ.",
+   "id": "cmxhf3s1p001i3cvua3jkdax2",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 15,
+   "quote": "зависла в телефоне, в тиктоке, и в семь пятнадцать я думаю, ну всё, уже опоздала",
+   "summary": "Респондентка собиралась на вебинар по параметрам, но отвлеклась на телефон, решила, что опоздала, и не пошла.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 78,
-   "end": 172
+   "start": 240,
+   "end": 320
   },
   {
-   "id": "cmxh8n1u10026ycvureg7smg8",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 7,
-   "quote": "решал Ященко. Первые части, три варианта.",
-   "summary": "За неделю респондент прорешал три первых части вариантов из сборника Ященко, занимаясь по полтора–два часа вечером.",
+   "id": "cmxhf3s1p001j3cvuihdytqwd",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 17,
+   "quote": "в личном кабинете у них там красный кружочек, непросмотрено двенадцать. Он такой красный и прямо кричит на меня.",
+   "summary": "Накопившиеся непросмотренные записи вебинаров вызывают у респондентки избегание, и она перестала заходить в личный кабинет.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 29,
+   "end": 140
+  },
+  {
+   "id": "cmxhf3s1p001k3cvubbtbgdxx",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 19,
+   "quote": "курс я купила в сентябре, годовой, ну, тоже родители, ну, там скидка была, ну я хотела",
+   "summary": "Годовой курс куплен в сентябре с участием родителей, респондентка сама хотела его, и до середины октября занималась регулярно.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 6,
-   "end": 46
+   "start": 3,
+   "end": 89
   },
   {
-   "id": "cmxh8n1u10027ycvuojr52qmv",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 13,
-   "quote": "По порядку. Первый вариант, второй, третий. Сейчас седьмой.",
-   "summary": "Респондент выбирает, что решать, просто идя по порядку вариантов, без учёта своих слабых мест.",
+   "id": "cmxhf3s1p001l3cvu3zaefmr1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 21,
+   "quote": "Мне стыдно, если честно. Это глупо звучит, да?",
+   "summary": "Респондентка испытывает стыд из-за пропусков, а автоматическое сообщение куратора усиливает его.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 45
+  },
+  {
+   "id": "cmxhf3s1p001m3cvu4bm9kfov",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 27,
+   "quote": "Я могу посмотреть решение, но я его не... ну я типа посмотрела, поняла, вроде всё логично, и закрыла.",
+   "summary": "Нерешённые задачи респондентка не прорабатывает, лишь просматривает решение, и поэтому трижды пропускала одно и то же задание.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 19,
+   "end": 119
+  },
+  {
+   "id": "cmxhf3s1p001n3cvu0s7tbazv",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": null,
+   "quote": "Типа я знаю, что я не очень в стереометрии и в параметрах. Но это на уровне ощущения.",
+   "summary": "Слабые темы респондентка определяет по ощущению, а не по данным.",
+   "type": "behavior",
+   "quoteStatus": "not_found",
+   "score": 0,
+   "start": null,
+   "end": null
+  },
+  {
+   "id": "cmxhf3s1p001o3cvutkvd3xjz",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 29,
+   "quote": "Это приятнее же. Ты решила, зелёная галочка, ты молодец.",
+   "summary": "Респондентка в основном решает то, что уже умеет, потому что это приятнее, а на пробнике результат оказывается ниже ожидаемого.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 33,
+   "end": 88
+  },
+  {
+   "id": "cmxhf3s1p001p3cvuzd4ebncl",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 39,
+   "quote": "на сдамгиа я сама себе хозяйка. Нет там никого, кто на меня смотрит. Открыла, решила, закрыла.",
+   "summary": "Самостоятельное решение на сайте с вариантами нравится респондентке тем, что за ней никто не наблюдает и ничего не копится.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 4,
+   "end": 97
+  },
+  {
+   "id": "cmxhf3s1p001q3cvu554nh50l",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 41,
+   "quote": "Надо чтобы было коротко и чтобы я что-то делала, а не слушала.",
+   "summary": "Респондентка хочет короткие занятия, около пятнадцати минут, с активной практикой вместо длинной лекции.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 191,
+   "end": 252
+  },
+  {
+   "id": "cmxhf3s1p001r3cvuwbsir5ol",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 45,
+   "quote": "Платил папа. Ну, они вместе с мамой. Я сказала, что хочу годовой, потому что скидка.",
+   "summary": "Курс оплатили родители, но формат и годовой тариф выбрала сама респондентка.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
    "start": 0,
-   "end": 58
+   "end": 83
   },
   {
-   "id": "cmxh8n1u10028ycvuitm7v0cq",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
+   "id": "cmxhf3s1p001s3cvuk6d0ov2u",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 49,
+   "quote": "расписание у них, а не у меня. Вебинары в семь, а у меня во вторник и четверг кружок до шести.",
+   "summary": "Фиксированное время вебинаров совпадает с кружком респондентки, и она не учла это при выборе.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 14,
+   "end": 107
+  },
+  {
+   "id": "cmxhf3s1p001t3cvudm3vndok",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 59,
+   "quote": "Я с [ИМЯ] сравниваюсь, наверное. Потому что у неё профиль такой же, мы вместе на пробник ходили",
+   "summary": "Респондентка сравнивает себя с одноклассницей с таким же профилем, а не с сильным олимпиадником.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 257,
+   "end": 352
+  },
+  {
+   "id": "cmxhf3s1p001u3cvubcaup3bx",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 61,
+   "quote": "А я такая: «о, круто». А у самой шестьдесят восемь. И я прям весь день с этим ходила.",
+   "summary": "Респондентка узнала, что одноклассница набрала на пробнике больше, и переживала это весь день.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 93,
+   "end": 177
+  },
+  {
+   "id": "cmxhf3s1p001v3cvu5wgdxfei",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 65,
+   "quote": "Если я там внизу, то мне будет неприятно, наверное. Я вообще не люблю проигрывать",
+   "summary": "Респондентка не любит проигрывать и ожидает неприятных чувств, если окажется внизу рейтинга.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 16,
+   "end": 97
+  },
+  {
+   "id": "cmxhf3s1p001w3cvuzn57226i",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 67,
+   "quote": "Если нет рейтинга, нет азарта. Но если есть рейтинг, то я смотрю, что я внизу, и мне плохо.",
+   "summary": "Респондентка считает, что без рейтинга пропадает азарт, а с рейтингом ей плохо из-за низкого места, и видит такой формат подходящим для уверенных.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 28,
+   "end": 118
+  },
+  {
+   "id": "cmxhf3s1p001x3cvuvdpez23u",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 73,
+   "quote": "Потому что сейчас я не знаю, с чего начать, и поэтому не начинаю.",
+   "summary": "Респондентка не начинает заниматься, потому что не знает, с каких тем начинать.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 142,
+   "end": 206
+  },
+  {
+   "id": "cmxhf3s1p001y3cvupe3hn12s",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 75,
+   "quote": "Есть Ященка тридцать шесть вариантов, лежит у меня на столе, я решила, наверное, четыре.",
+   "summary": "У респондентки есть сборник на 36 вариантов, из которого она решила около четырёх.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 87
+  },
+  {
+   "id": "cmxhf3s1p001z3cvuifzhot45",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 77,
+   "quote": "Не сказали, что именно слабо, ну, типа, там цветные полоски по темам, но они ничего не значат.",
+   "summary": "Входной тест онлайн-школы дал респондентке лишь общий уровень без понятного указания слабых тем, и она закрыла результат.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 115,
+   "end": 208
+  },
+  {
+   "id": "cmxhf3s1p00203cvu8lqxe3x6",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 81,
+   "quote": "Их просто так много уже, что я смотрю и мне даже начинать лень.",
+   "summary": "Накопившиеся двенадцать записей уроков отбивают у респондентки желание начинать, и она думает пропустить их.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 34,
+   "end": 96
+  },
+  {
+   "id": "cmxhf3s1p00213cvuhq4j6syr",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 87,
+   "quote": "Ну, если бы я сама платила, то вообще ничего бы не платила, наверное. Но я не плачу.",
+   "summary": "Курс оплачивает не респондентка, сама она платить бы не стала.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 20,
+   "end": 103
+  },
+  {
+   "id": "cmxhf3s1p00223cvu8b42db2a",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 93,
+   "quote": "Мы запускали таймер, одновременно открывали задачу и потом сверяли. И никто не соревновался, мы просто решали.",
+   "summary": "Респондентка дважды решала задачи по видеозвонку с подругой без соревнования и оценивает этот опыт положительно.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 8,
+   "end": 117
+  },
+  {
+   "id": "cmxhf3s1p00233cvuagx65v3i",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 95,
+   "quote": "А незнакомый, он видит только цифру. И он думает «ну вот, девятый, а я пятый».",
+   "summary": "Респондентка опасается, что незнакомый соперник будет судить о ней только по месту в рейтинге.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 25,
+   "end": 101
+  },
+  {
+   "id": "cmxhf3s1p00243cvucnil2c72",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 97,
+   "quote": "я вот хочу, чтобы мне просто сказали, что делать сегодня. Прям одну вещь. Не двадцать.",
+   "summary": "Респондентка хочет получать на день короткий подобранный набор заданий вместо самостоятельного поиска.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 147,
+   "end": 232
+  },
+  {
+   "id": "cmxhf3s1p00253cvu5w1by9pb",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3eb1000601pun6zehag1",
+   "turnIndex": 103,
+   "quote": "Чтобы было «давай попробуем ещё раз». Ну это детсадовское, но мне реально помогает.",
+   "summary": "Респондентке нужна мягкая подача ошибок без красных пометок «неверно».",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 35,
+   "end": 117
+  },
+  {
+   "id": "cmxhf3xdv00273cvu2oyip9d1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
    "turnIndex": 21,
    "quote": "Не получилось, полчаса посидел и закрыл.",
-   "summary": "Не справившись с заданием 13 по тригонометрии, респондент через полчаса закрыл сборник.",
+   "summary": "Респондент закрыл тринадцатое задание по тригонометрии после получаса безуспешных попыток и ушёл играть в шахматы до одиннадцати.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5228,64 +5183,25 @@
    "end": 117
   },
   {
-   "id": "cmxh8n1u10029ycvudmx637bp",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 23,
-   "quote": "в шахматы. На пять минут. Сидел до одиннадцати.",
-   "summary": "После неудачи респондент ушёл играть в шахматы и просидел до одиннадцати вечера.",
+   "id": "cmxhf3xdv00283cvut3821503",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 29,
+   "quote": "Стереометрия. Её я вообще пропускаю. И параметры.",
+   "summary": "Респондент systematically пропускает стереометрию и параметры и переходит к следующему варианту.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 6,
-   "end": 52
+   "start": 15,
+   "end": 63
   },
   {
-   "id": "cmxh8n1u1002aycvuyuuhfb7t",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 31,
-   "quote": "там сложно. Я смотрю на чертёж и закрываю.",
-   "summary": "Стереометрию и параметры респондент пропускает, потому что считает их сложными.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 6,
-   "end": 47
-  },
-  {
-   "id": "cmxh8n1u1002bycvup0zwc2j2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 35,
-   "quote": "Ну... догадываюсь. Стереометрия, параметры. Но точно не знаю.",
-   "summary": "О своих слабых темах респондент только догадывается и не знает наверняка.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 60
-  },
-  {
-   "id": "cmxh8n1u1002cycvueypbsubw",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 37,
-   "quote": "Никак. Смотрю ответ в конце. Совпало, хорошо.",
-   "summary": "Правильность решений респондент проверяет только сверкой с ответом в конце.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 0,
-   "end": 44
-  },
-  {
-   "id": "cmxh8n1u1002dycvu8fsren1u",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
+   "id": "cmxhf3xdv00293cvuemqpqfh4",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
    "turnIndex": 55,
    "quote": "Не понимаешь, ну и скучно. Сложно, поэтому и скучно.",
-   "summary": "Респондент бросил курс на Степике, когда не понял тему, и связывает скуку со сложностью.",
+   "summary": "Респондент бросил курс на Степике, когда не понял графы, и объясняет скуку тем, что задания сложные.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5293,25 +5209,116 @@
    "end": 76
   },
   {
-   "id": "cmxh8n1u1002gycvumkrrg7tl",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
-   "turnIndex": 73,
-   "quote": "рублей двести-двести пятьдесят. Больше уже у родителей просить.",
-   "summary": "Сам респондент готов платить за подготовку 200–250 рублей в месяц, а за более дорогое просит у родителей.",
+   "id": "cmxhf3xdv002a3cvu1nwwqgv1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 37,
+   "quote": "Никак. Смотрю ответ в конце. Совпало, хорошо.",
+   "summary": "Респондент проверяет себя только сверкой с ответом в конце и не отделяет случайные успехи от понятых тем.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 6,
+   "start": 0,
+   "end": 44
+  },
+  {
+   "id": "cmxhf3xdv002b3cvu8lxspvc1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 35,
+   "quote": "Ну... догадываюсь. Стереометрия, параметры. Но точно не знаю.",
+   "summary": "Слабые темы респондент определяет по догадке, точной диагностики у него нет.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 60
+  },
+  {
+   "id": "cmxhf3xdv002c3cvupqetzk61",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 83,
+   "quote": "Или, эээ, опять забью. Слабое оно неприятное.",
+   "summary": "Даже зная слабые темы точно, респондент допускает, что снова будет избегать их из-за неприятных ощущений.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 33,
+   "end": 77
+  },
+  {
+   "id": "cmxhf3xdv002d3cvu0ndgq4i2",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 61,
+   "quote": "Нормально. Интересно даже. Быстрее думаешь, не залипаешь.",
+   "summary": "Респондент иногда соревнуется с одноклассником на перемене в скорости решения и воспринимает это как интересное и бодрящее.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 56
+  },
+  {
+   "id": "cmxhf3xdv002e3cvuwqmnu8gq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 65,
+   "quote": "Тогда уже не хочу.",
+   "summary": "После сильного проигрыша однокласснику респондент теряет желание соревноваться.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 17
+  },
+  {
+   "id": "cmxhf3xdv002f3cvund9bh2el",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 67,
+   "quote": "Я не хочу, чтобы он знал, когда я проигрываю. Выигрывать пусть видят.",
+   "summary": "Респондент хочет, чтобы публично были видны только его победы, а не поражения.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 46,
+   "end": 114
+  },
+  {
+   "id": "cmxhf3xdv002g3cvu5gqf2ir4",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 73,
+   "quote": "Ну... рублей двести-двести пятьдесят. Больше уже у родителей просить.",
+   "summary": "Респондент сам готов платить около 200–250 рублей в месяц, а за большие суммы обращается к родителям.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
    "end": 68
   },
   {
-   "id": "cmxh8n1u1002hycvu7hgvyac0",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioe000a01o53ktnthd0",
+   "id": "cmxhf3xdv002h3cvux8ohu1fy",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
+   "turnIndex": 47,
+   "quote": "Нет. Денег у нас не так много.",
+   "summary": "Респондент не обсуждал с родителями дорогие курсы, считая, что у семьи ограничены деньги.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 0,
+   "end": 29
+  },
+  {
+   "id": "cmxhf3xdv002i3cvuaj63p89m",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebi000901pu43icrjo8",
    "turnIndex": 81,
    "quote": "Что слабое. Чтобы кто-то сказал, а не я догадывался.",
-   "summary": "Респондент хочет, чтобы ему указали его слабые темы.",
+   "summary": "Респондент хочет, чтобы кто-то извне назвал его слабые темы.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5319,51 +5326,25 @@
    "end": 51
   },
   {
-   "id": "cmxh8nhfe002kycvui5h1ag91",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 11,
-   "quote": "я сидела и понимала, что я не помню, как называется это вещество, которое там в 30-м задании",
-   "summary": "Респондентка, готовившаяся с лета по два часа в день, на школьном пробнике по химии набрала 38 баллов вместо ожидаемых 60 из-за блока и страха.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 132,
-   "end": 224
-  },
-  {
-   "id": "cmxh8nhfe002lycvutovygmcx",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 17,
-   "quote": "Посидела минут пять. Закрыла. И убрала в шкаф, на верхнюю полку.",
-   "summary": "После пробника респондентка попыталась позаниматься, но через пять минут закрыла сборник и спрятала его, теперь делает только школьную домашку.",
-   "type": "behavior",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 89,
-   "end": 152
-  },
-  {
-   "id": "cmxh8nhfe002mycvu99ev8h4a",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002l3cvu61p21ubm",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 25,
-   "quote": "Я вот реально минут двадцать сидела и смотрела. Потом сказала, что голова болит, и ушла.",
-   "summary": "Респондентка не смогла нажать «начать вариант» на платформе «реши ЕГЭ» и ушла, сославшись на головную боль.",
+   "quote": "И там сверху, ну, такая кнопка «начать вариант», и таймер. И я смотрю на кнопку и не могу нажать.",
+   "summary": "Респондентка не смогла начать вариант по биологии из-за кнопки старта и таймера и около двадцати минут просидела перед экраном.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 319,
-   "end": 406
+   "start": 221,
+   "end": 317
   },
   {
-   "id": "cmxh8nhfe002nycvufanmrhl1",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002m3cvu9x1gbb6t",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 27,
    "quote": "если я нажму, то я получу результат, и он будет плохой. И тогда я точно пойму, что всё.",
-   "summary": "Респондентка избегает решения вариантов, потому что боится плохого результата, пока не нажала, надежда сохраняется.",
+   "summary": "Респондентка избегает занятий, потому что боится плохого результата и не хочет получить подтверждение провала.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5371,25 +5352,12 @@
    "end": 178
   },
   {
-   "id": "cmxh8nhfe002oycvu6k22qze5",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 41,
-   "quote": "Лень, это когда ты хочешь, но тебе неохота. А у меня, я не хочу даже думать.",
-   "summary": "Респондентка не согласна, что причина в лени, и описывает своё состояние как нежелание даже думать о подготовке.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 23,
-   "end": 98
-  },
-  {
-   "id": "cmxh8nhfe002pycvuhrn57qap",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002n3cvu84nfq308",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 53,
    "quote": "Я бросила не потому, что сложно. Мне там наоборот понравилось. Но потом пробник, и я перестала.",
-   "summary": "Бесплатный марафон в сентябре респондентка бросила не из-за сложности или скуки, а после провального пробника.",
+   "summary": "Респондентка бросила бесплатный марафон не из-за сложности и не из-за скуки: после низкого балла на пробнике она перестала заниматься.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5397,12 +5365,25 @@
    "end": 160
   },
   {
-   "id": "cmxh8nhfe002qycvuhvtzxfhm",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002o3cvuej5lioad",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 17,
+   "quote": "Я только то, что в школе задают, делаю.",
+   "summary": "После пробника респондентка делает только школьные домашние задания, а самостоятельную подготовку к ЕГЭ прекратила.",
+   "type": "behavior",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 244,
+   "end": 282
+  },
+  {
+   "id": "cmxhf47nn002p3cvuwy8c0nlr",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 51,
    "quote": "Мама предлагала, летом. Я сказала, что сама. И сейчас думаю, вдруг надо было.",
-   "summary": "Мама предлагала репетитора, но респондентка отказалась, решив готовиться сама, и теперь сомневается в этом решении.",
+   "summary": "Мама предлагала репетитора, но респондентка сама отказалась и теперь сомневается в этом решении.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5410,12 +5391,12 @@
    "end": 81
   },
   {
-   "id": "cmxh8nhfe002rycvuerekjhqr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002q3cvumff8gok1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 57,
    "quote": "А сейчас я не хочу знать. Если я посмотрю список, там будет больше, чем я могу исправить.",
-   "summary": "Раньше респондентка вела список своих ошибок и работала по нему, теперь избегает его, боясь, что слабых мест слишком много.",
+   "summary": "Раньше респондентка вела список своих ошибок и знала слабые темы, а теперь избегает его, потому что боится увидеть слишком много ошибок.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5423,12 +5404,12 @@
    "end": 88
   },
   {
-   "id": "cmxh8nhfe002sycvu9zzhpxlh",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002r3cvuu6bssymo",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 59,
    "quote": "Но если там будет цифра, то нет. Я не хочу цифр. Вот прям совсем.",
-   "summary": "Показ слабых тем без оценок респондентка допускает, но любые цифры вызывают у неё тревожную реакцию.",
+   "summary": "Респондентка готова посмотреть на слабые темы, только если ей не покажут числовых оценок.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5436,12 +5417,12 @@
    "end": 85
   },
   {
-   "id": "cmxh8nhfe002tycvu8v91m0q8",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002s3cvul44vglzk",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 69,
    "quote": "Мне не хочется, чтобы меня утешали. Хочется, чтобы у меня было так же.",
-   "summary": "Подруга, с которой респондентка раньше соревновалась в скорости, набрала на пробнике больше, и из-за её утешения респондентка почти перестала общаться с ней.",
+   "summary": "Респондентка почти перестала общаться с подругой, с которой раньше соревновалась: подруга набрала 65 баллов и утешала её, а респондентке это было тяжело.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5449,12 +5430,12 @@
    "end": 73
   },
   {
-   "id": "cmxh8nhfe002uycvutc4cp2zb",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002t3cvubmbod2hn",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 75,
    "quote": "Пять минут, скорость и ещё соперник, это то, что у меня сейчас самое страшное.",
-   "summary": "Идею сервиса с поединком на скорость, рейтингом и лигой респондентка отвергла, сравнив её с пробником, только с соперником.",
+   "summary": "Идею дуэли на скорость с соперником респондентка отвергла: для неё это как пробник, только с человеком.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5462,25 +5443,51 @@
    "end": 112
   },
   {
-   "id": "cmxh8nhfe002vycvu4q6dkw7p",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 83,
-   "quote": "чтобы начать с малого. Ну, с одной задачи. Чтобы я её решила, и чтобы никто не знал.",
-   "summary": "Чтобы вернуться к подготовке, респондентке нужно начать с одной задачи без таймера и рейтинга, втайне от мамы и учителя, без наказания за пропуски.",
+   "id": "cmxhf47nn002u3cvufyleojbi",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 81,
+   "quote": "Тогда я бы вообще не открывала, потому что там она, и она видит.",
+   "summary": "Респондентка не стала бы пользоваться сервисом, если бы там была видна активность знакомой подруги.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 22,
+   "end": 85
+  },
+  {
+   "id": "cmxhf47nn002v3cvu4ch115xw",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 77,
+   "quote": "Ну, если никто не видит, и не надо побеждать, то можно. Но тогда не надо таймера.",
+   "summary": "Короткие задания без рейтинга, зрителей и таймера респондентка считает приемлемыми.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 14,
-   "end": 97
+   "start": 0,
+   "end": 80
   },
   {
-   "id": "cmxh8nhfe002wycvuxgg32whh",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002w3cvuaryw3nnj",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 85,
+   "quote": "Но чтобы не было «ты вчера решила одну, а сегодня ноль, у тебя серия прервалась». Я такое ненавижу.",
+   "summary": "Респондентка хочет возвращаться к занятиям постепенно, с одной задачи в день и втайне, без стриков и упрёков за пропуски.",
+   "type": "need",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 47,
+   "end": 145
+  },
+  {
+   "id": "cmxhf47nn002x3cvu9o6ne6h9",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 97,
    "quote": "Она предлагала репетитора летом, и я отказалась. Это же она бы платила, мне было неудобно. У нас не так много денег.",
-   "summary": "Респондентка отказалась от репетитора, предложенного мамой, потому что платить пришлось бы маме, а денег в семье немного.",
+   "summary": "Платить за подготовку готова мама, но респондентка отказалась от репетитора, потому что ей неловко из-за денег в семье.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5488,12 +5495,12 @@
    "end": 230
   },
   {
-   "id": "cmxh8nhfe002xycvu8z89cckc",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002y3cvum6hpahsf",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 97,
    "quote": "Сборники купили, три тысячи. Больше ничего.",
-   "summary": "Расходы семьи на подготовку ограничились сборниками за три тысячи, марафон был бесплатным, платит мама.",
+   "summary": "Подготовка респондентки почти бесплатная: марафон бесплатный, семья купила только сборники.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5501,25 +5508,12 @@
    "end": 113
   },
   {
-   "id": "cmxh8nhfe002yycvuotn0aao8",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 99,
-   "quote": "Не надо было. Надо было просить. Но я не умею просить.",
-   "summary": "Респондентка жалеет, что отказалась от помощи, и говорит, что не умеет просить о ней.",
-   "type": "pain",
-   "quoteStatus": "exact",
-   "score": 1,
-   "start": 35,
-   "end": 88
-  },
-  {
-   "id": "cmxh8nhfe002zycvu41hqgm5g",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn002z3cvualzqq71k",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 93,
    "quote": "Я прям вижу по её лицу, что она волнуется. И от этого мне ещё тяжелее, потому что я знаю, что я её подвожу.",
-   "summary": "Волнение мамы усиливает у респондентки чувство, что она подводит мать.",
+   "summary": "Беспокойство мамы усиливает у респондентки чувство вины и напряжение.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5527,12 +5521,12 @@
    "end": 177
   },
   {
-   "id": "cmxh8nhfe0030ycvurspx9yrm",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00303cvuubgifesa",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 91,
    "quote": "Потом ещё хуже, потому что видишь, сколько народу не справляется.",
-   "summary": "Общение в чате с такими же учениками приносит облегчение лишь на пять минут, после чего тревога растёт.",
+   "summary": "Общение в чате с такими же тревожными школьниками помогает ненадолго, а затем усиливает тревогу.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5540,12 +5534,12 @@
    "end": 129
   },
   {
-   "id": "cmxh8nhfe0031ycvuhuq7k4x5",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00313cvu9162vvsc",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 103,
    "quote": "Но засыпаю часа в два. Я не могу уснуть. Лежу и думаю про вот это всё.",
-   "summary": "Из-за мыслей о ЕГЭ респондентка засыпает около двух часов ночи, а по утрам у неё болит живот на нервной почве.",
+   "summary": "Из-за мыслей о ЕГЭ респондентка поздно засыпает и плохо спит.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
@@ -5553,12 +5547,25 @@
    "end": 219
   },
   {
-   "id": "cmxh8nhfe0032ycvubbldl5b8",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00323cvuaqzdz61r",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 105,
+   "quote": "И живот иногда болит, с утра. Врач сказал, что это нервное.",
+   "summary": "У респондентки есть физические симптомы стресса, врач назвал их нервными.",
+   "type": "pain",
+   "quoteStatus": "exact",
+   "score": 1,
+   "start": 65,
+   "end": 123
+  },
+  {
+   "id": "cmxhf47nn00333cvuxmf81b0b",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 111,
    "quote": "чтобы там не было оценок. Совсем. И чтобы не надо было ничего доказывать.",
-   "summary": "Для возвращения к подготовке респондентка хочет формат без оценок и без необходимости что-либо доказывать.",
+   "summary": "Для возвращения к подготовке респондентке нужен формат без оценок и без необходимости что-то доказывать.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5566,12 +5573,12 @@
    "end": 86
   },
   {
-   "id": "cmxh8nhfe0033ycvu0dvbklkr",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00343cvu12blbyg0",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 111,
    "quote": "Чтобы написали, ну, «вот что стоит повторить», и всё. И чтобы я решала, сколько на сегодня.",
-   "summary": "Респондентка хочет короткий список тем для повторения и право самой выбирать дневной объём заданий.",
+   "summary": "Респондентка хочет короткий список тем для повторения и право самой выбирать дневной объём.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
@@ -5579,25 +5586,25 @@
    "end": 178
   },
   {
-   "id": "cmxh8nhfe0034ycvuo1zp0wmn",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00353cvuyvbzxf55",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 113,
-   "quote": "Чем тише, тем лучше. Я не хочу, чтобы мне хлопали в ладоши, когда я решила одну задачу.",
-   "summary": "Респондентка не хочет игровой подачи и поощрений за решённые задачи.",
+   "quote": "Чем тише, тем лучше. Я не хочу, чтобы мне хлопали в ладоши, когда я решала одну задачу.",
+   "summary": "Респондентка не хочет игровой подачи и поощрений, ей нужен спокойный интерфейс.",
    "type": "need",
-   "quoteStatus": "exact",
-   "score": 1,
+   "quoteStatus": "fuzzy",
+   "score": 0.9878048780487805,
    "start": 5,
    "end": 91
   },
   {
-   "id": "cmxh8nhfe0035ycvukki3vpso",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00363cvu1u6uobmg",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 115,
    "quote": "Раньше я любила, когда было видно, что я лучше.",
-   "summary": "Раньше, когда у респондентки всё получалось, ей нравилось видеть своё превосходство над другими.",
+   "summary": "Раньше, при успешной учёбе, респондентку мотивировало видеть своё превосходство над другими, сейчас это не так.",
    "type": "behavior",
    "quoteStatus": "exact",
    "score": 1,
@@ -5605,118 +5612,118 @@
    "end": 71
   },
   {
-   "id": "cmxh8nhfe0036ycvunepnuwy4",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
+   "id": "cmxhf47nn00373cvuekrnp4t2",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
    "turnIndex": 123,
-   "quote": "чтобы это был выбор. Типа, «если хочешь, вот тут есть».",
-   "summary": "Респондентка хочет, чтобы подготовка предлагалась как добровольный выбор, без принуждения.",
+   "quote": "чтобы это был выбор. Типа, «если хочешь, вот тут есть». Ну и всё.",
+   "summary": "Респондентка хочет, чтобы подготовка предлагалась как свободный выбор, без давления и обязательств.",
    "type": "need",
    "quoteStatus": "exact",
    "score": 1,
    "start": 4,
-   "end": 57
+   "end": 68
   },
   {
-   "id": "cmxh8nhfe0037ycvuhs5l3jw2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "interviewId": "cmxh8mioi000b01o5mzoj36ty",
-   "turnIndex": 129,
-   "quote": "чтобы восьмое октября просто было обычным днём. Чтобы я написала пробник нормально.",
-   "summary": "Респондентка хотела бы изменить неудачный пробник 8 октября, который стал для неё переломным.",
+   "id": "cmxhf47nn00383cvu72hv2zfa",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "interviewId": "cmxhf3ebn000a01pu1ea0hic4",
+   "turnIndex": 99,
+   "quote": "Не надо было. Надо было просить. Но я не умею просить.",
+   "summary": "Респондентка жалеет, что отказалась от помощи, но ей трудно просить о ней.",
    "type": "pain",
    "quoteStatus": "exact",
    "score": 1,
-   "start": 6,
+   "start": 35,
    "end": 88
   }
  ],
  "themes": [
   {
-   "id": "cmxh8nqil0039ycvunkz9v0e6",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Не знают свои слабые темы и не понимают, с чего начать",
-   "description": "Школьники определяют слабые места на глаз, решают подряд или по порядку, диагностика не помогает; все хотят, чтобы кто-то указал слабые темы и их вес. Различие: одни просто догадываются, другая избегает знать из страха.",
+   "id": "cmxhf4iai003a3cvuacudhy46",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Платят и решают родители; школьники сами не платили бы или стесняются просить",
+   "description": "Оплату подготовки берут на себя родители (чаще мама), а школьник нередко инициирует или выбирает формат. Различия: одни сами предлагают и ждут согласия, другие отказываются от дорогого из-за нехватки денег в семье, родители хотят видеть результат.",
    "respondentCount": 5,
    "isSignal": false,
    "edited": false,
    "order": 0
   },
   {
-   "id": "cmxh8nqio003aycvuu9rsmo4r",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Скучные длинные форматы (вебинары, записи, однотипные курсы) отталкивают; хотят короткое и активное",
-   "description": "Онлайн-курсы бросают из-за скуки вебинаров, записей и однообразия, а не из-за сложности; просят занятия около 15 минут, квиз или одну задачу. Один респондент связывает скуку со сложностью.",
-   "respondentCount": 4,
+   "id": "cmxhf4iak003b3cvux21u4bmp",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Нет понятной диагностики слабых тем и плана, занимаются хаотично",
+   "description": "Школьники догадываются о слабых темах, решают подряд или то, что умеют, и не разбирают ошибки. Хотят, чтобы кто-то назвал слабые места и сказал, что делать сегодня.",
+   "respondentCount": 5,
    "isSignal": false,
    "edited": false,
    "order": 1
   },
   {
-   "id": "cmxh8nqiq003bycvudcof2bri",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Рейтинг и проигрыш отбивают желание, а совместные занятия без оценки нравятся",
-   "description": "Низкое место в рейтинге или поражение ведёт к потере мотивации, и результаты не хотят показывать. Зато совместное решение без соревнования или с соперником ради скорости многим нравится.",
-   "respondentCount": 4,
+   "id": "cmxhf4iam003c3cvunsm0bqfl",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Рейтинг и проигрыш демотивируют: после неудачи в сравнении перестают заниматься",
+   "description": "Сравнение с одноклассниками и низкое место вызывают злость, переживания или отказ от занятий. Некоторых соревнование заводит, но только с живым знакомым и пока есть шанс выиграть.",
+   "respondentCount": 5,
    "isSignal": false,
    "edited": false,
    "order": 2
   },
   {
-   "id": "cmxh8nqis003cycvumbig3ifc",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Платят и выбирают родители, но школьник влияет на выбор; родителям нужна прозрачность",
-   "description": "Платят родители, репетитора часто выбирают они, а формат или сервис нередко выбирает школьник. Родитель решает, если видит результат, и хочет отчёт, а школьник хочет контролировать, что показывать.",
+   "id": "cmxhf4ian003d3cvu25sx3cb1",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Онлайн-курс быстро наскучивает, а живой человек удерживает",
+   "description": "Видео и тесты, длинные вебинары и однообразные задания скучны, и школьники уходят на ютуб или бросают. Рядом с живым репетитором или партнёром неловко пропускать, поэтому занятия идут. Хотят коротких занятий с практикой.",
    "respondentCount": 4,
    "isSignal": false,
    "edited": false,
    "order": 3
   },
   {
-   "id": "cmxh8nqit003dycvube5q0ww3",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Накопившиеся пропуски вызывают стыд и избегание, а напоминания усиливают его",
-   "description": "Счётчики пропущенных записей, сообщения куратора и уведомления вызывают стыд и уход из продукта. Респонденты скрывают пропуски или удаляют приложение.",
-   "respondentCount": 2,
-   "isSignal": true,
+   "id": "cmxhf4iao003e3cvufv4lv19y",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Занятия вдвоём без соревнования и без показа результатов — комфортный формат",
+   "description": "Совместное решение с другом или подругой без рейтинга и публичных результатов воспринимается положительно. Часть респондентов любит живой азарт и спор или скоростное соревнование как в квизе.",
+   "respondentCount": 4,
+   "isSignal": false,
    "edited": false,
    "order": 4
   },
   {
-   "id": "cmxh8nqiv003eycvuzf98lhiv",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Живой человек рядом удерживает от пропусков лучше курсов",
-   "description": "Репетитор или другой человек, перед которым неловко, делает занятия обязательными и нескучными, а без него респонденты почти не занимаются.",
-   "respondentCount": 2,
-   "isSignal": true,
+   "id": "cmxhf4iap003f3cvuveda1gvb",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Накопленные пропуски, стыд и уведомления приводят к избеганию и уходу с курса",
+   "description": "Непросмотренные записи, красные счётчики и напоминания вызывают стыд и лень, из-за чего респонденты перестают заходить, удаляют приложение или бросают курс. Различия в триггере: пропущенные темы, фиксированное расписание, случайное опоздание.",
+   "respondentCount": 3,
+   "isSignal": false,
    "edited": false,
    "order": 5
   },
   {
-   "id": "cmxh8nqix003fycvuz937hdj5",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Сложная задача приводит к отказу и уходу в отвлечение",
-   "description": "Столкнувшись с трудным заданием или неудачей, школьники закрывают сборник и уходят в игры, шахматы, YouTube; к ошибкам не возвращаются и берут лёгкие задачи.",
+   "id": "cmxhf4iaq003g3cvuear5f64v",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Бросают сложное неприятное задание и уходят в другое занятие",
+   "description": "Столкнувшись с трудной темой, респонденты закрывают задачу и пропускают тему. Даже при знании слабых мест вероятно избегание из-за неприятных ощущений.",
    "respondentCount": 2,
    "isSignal": true,
    "edited": false,
    "order": 6
   },
   {
-   "id": "cmxh8nqj0003gycvurgn2fyud",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "Отказ от репетитора из-за денег семьи и неумения просить помощи",
-   "description": "Респондентки отказываются от дорогой помощи, жалея родителей, и потом сомневаются в этом.",
-   "respondentCount": 2,
+   "id": "cmxhf4iar003h3cvuzhz3kvk0",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Страх плохого результата парализует: респондентка избегает пробников, ошибок и цифр",
+   "description": "После низкого балла на пробнике респондентка перестала заниматься, боится увидеть результат и список ошибок. Это сопровождается тревогой, плохим сном, чувством вины перед мамой. Ей нужен тихий формат без оценок, таймеров, стриков и игровых поощрений.",
+   "respondentCount": 1,
    "isSignal": true,
    "edited": false,
    "order": 7
   },
   {
-   "id": "cmxh8nqj1003hycvudcu9tf40",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "title": "После провального пробника страх результата парализует подготовку",
-   "description": "Респондентка после провала избегает вариантов, ошибок и цифр, не может начать и тревожится. Ей нужны старт с малого, без оценок, без давления и игровых поощрений.",
+   "id": "cmxhf4ias003i3cvu0mmpdf23",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "title": "Родители хотят контроля и отчётов, а школьник воспринимает это как давление",
+   "description": "Мать хочет видеть время и темы занятий, личный прогресс и единое место подготовки, тревожится и склонна нанимать репетитора. Школьник отвергает ежедневные отчёты как контроль.",
    "respondentCount": 1,
    "isSignal": true,
    "edited": false,
@@ -5725,726 +5732,706 @@
  ],
  "themeObservations": [
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mv9n000eycvu2ck9hcbj"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3s1p001k3cvubbtbgdxx"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mvvh000uycvugud6aymw"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3s1p001r3cvuwbsir5ol"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mvvh0018ycvudirzq81m"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3s1p00213cvuhq4j6syr"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mvvh0019ycvuoiw32x8z"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3rz1000v3cvujwezb4w4"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mvvh001cycvus15hgmxa"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3rz1000u3cvuamkekwks"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001mycvuik592u6l"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3rz1001g3cvuwmlc2lo0"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001nycvu8afspggi"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral00083cvujuun35af"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001uycvuij2w67lx"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral00093cvu6tg22k88"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001vycvucttandh1"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral000l3cvueum0sh1m"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001wycvu69t5xpil"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral000m3cvu1wk7euay"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8mwm7001xycvulkg7p8fl"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3xdv002h3cvux8ohu1fy"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8n1u10026ycvureg7smg8"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3xdv002g3cvu5gqf2ir4"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8n1u10027ycvuojr52qmv"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf47nn002p3cvuwy8c0nlr"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8n1u1002bycvup0zwc2j2"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf47nn002x3cvu9o6ne6h9"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8n1u1002cycvueypbsubw"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf47nn002y3cvum6hpahsf"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8n1u1002hycvu7hgvyac0"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf47nn00383cvu72hv2zfa"
   },
   {
-   "themeId": "cmxh8nqil0039ycvunkz9v0e6",
-   "observationId": "cmxh8nhfe0033ycvu0dvbklkr"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral000b3cvue7mpo7hj"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n0004ycvuwel2cfb2"
+   "themeId": "cmxhf4iai003a3cvuacudhy46",
+   "observationId": "cmxhf3ral000n3cvusg7dql3f"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n0005ycvu53em2yrn"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p001m3cvu4bm9kfov"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n0007ycvun78hm5yi"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p001o3cvutkvd3xjz"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n0008ycvubewsugqf"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p001x3cvuvdpez23u"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n0009ycvuz8xvgw4d"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p001y3cvupe3hn12s"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mv9n000fycvu9kzravhr"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p001z3cvuifzhot45"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mvvh000yycvu9qmqzzo3"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3s1p00243cvucnil2c72"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mvvh000zycvuq8mofe0u"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3rz1000x3cvuya2gkicy"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mwm7001hycvuhk5z5z4m"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3rz1000y3cvuj29rajro"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mwm7001qycvuyor2mvok"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3rz100173cvus3rdc8c9"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8mwm7001yycvu2x451liq"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3rz100183cvubsj3mk5f"
   },
   {
-   "themeId": "cmxh8nqio003aycvuu9rsmo4r",
-   "observationId": "cmxh8n1u1002dycvu8fsren1u"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3rz100193cvukv04mivo"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mv9n000gycvuh3o6bm5i"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3ral000a3cvull9s6cpw"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mv9n000hycvuvjuhrsoj"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3xdv002b3cvu8lxspvc1"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mv9n000iycvudqiky5ib"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3xdv002a3cvu1nwwqgv1"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mvvh0014ycvu3y8or3ei"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3xdv002i3cvuaj63p89m"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mvvh0015ycvut4spv595"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3ral000q3cvuoyvbj9o1"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mvvh0016ycvu50ykkujr"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf47nn00343cvu12blbyg0"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mvvh0017ycvu0nhdimg4"
+   "themeId": "cmxhf4iak003b3cvux21u4bmp",
+   "observationId": "cmxhf3xdv00283cvut3821503"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mvvh001fycvu1enulk5h"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3s1p001t3cvudm3vndok"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm7001oycvuntd26jkz"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3s1p001u3cvubcaup3bx"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm7001pycvu0i2c6jfi"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3s1p001v3cvu5wgdxfei"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm7001zycvuhglqe5vr"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3s1p001w3cvuzn57226i"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm70020ycvu199jibeu"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3s1p00233cvuagx65v3i"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm70021ycvukf6kqk65"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3rz100133cvu6kql4z10"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8mwm70022ycvubou4iruw"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3rz1001c3cvu3znaw8js"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8n1u1002eycvucj1ko2ti"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3rz1001d3cvusnvfa2kq"
   },
   {
-   "themeId": "cmxh8nqiq003bycvudcof2bri",
-   "observationId": "cmxh8n1u1002fycvuf31kn1ih"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3ral000h3cvu8qqml52p"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000aycvu6uwwo0mo"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3xdv002e3cvuwqmnu8gq"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000bycvuzw9mnrtu"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3xdv002f3cvund9bh2el"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000cycvunn377dse"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf3ral000i3cvurxwou7tq"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000dycvuznnnkf9v"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf47nn002s3cvul44vglzk"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000kycvujvatgux9"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf47nn002u3cvufyleojbi"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000lycvuntia1y3v"
+   "themeId": "cmxhf4iam003c3cvunsm0bqfl",
+   "observationId": "cmxhf47nn00363cvu1u6uobmg"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000mycvukxw8e0ch"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3s1p001q3cvu554nh50l"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000nycvuv4ylfpmn"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3rz1000z3cvu4zkfl2mq"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000oycvu2aojb71h"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3rz100153cvudhsqkvzl"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000pycvuc4zwrsrx"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral00043cvuampv5nyd"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mv9n000rycvugtb1v4f2"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral00053cvulzuufs3o"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mvvh0010ycvueuyqhie2"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral00063cvun2o3hgjb"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mvvh0011ycvu7uqc6d0d"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral00073cvus3qsat4b"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mvvh001bycvu5hqntphu"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral000d3cvu07tn0nwm"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mwm7001lycvuu6awblgs"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral000o3cvu9w33g5i2"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mwm70023ycvu4fk2ajvo"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3ral000p3cvur6kfddft"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8mwm70024ycvuwas1kloh"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3xdv00293cvuemqpqfh4"
   },
   {
-   "themeId": "cmxh8nqis003cycvumbig3ifc",
-   "observationId": "cmxh8n1u1002gycvumkrrg7tl"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3rz100163cvuu3kais3u"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mvvh000wycvu8d3w08cl"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3rz1000t3cvuyxnh9p5a"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mvvh000xycvub01hh7pg"
+   "themeId": "cmxhf4ian003d3cvu25sx3cb1",
+   "observationId": "cmxhf3rz1001b3cvu1qzrbu9o"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mvvh001aycvup0ipimnk"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3s1p00223cvu8b42db2a"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mwm7001iycvuo4hih7gg"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3rz1001e3cvu7awsjeyk"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mwm7001jycvukxozm63f"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3rz1001f3cvuvzlos4zd"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mwm7001kycvus6vvewly"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3ral000e3cvuh7h2dpfg"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mwm7001rycvuxld2tszq"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3rz100123cvua57g5ebs"
   },
   {
-   "themeId": "cmxh8nqit003dycvube5q0ww3",
-   "observationId": "cmxh8mwm7001sycvutjrwkoun"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3rz1001a3cvutqn4orkk"
   },
   {
-   "themeId": "cmxh8nqiv003eycvuzf98lhiv",
-   "observationId": "cmxh8mv9n0006ycvunqw7vmll"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3xdv002d3cvu0ndgq4i2"
   },
   {
-   "themeId": "cmxh8nqiv003eycvuzf98lhiv",
-   "observationId": "cmxh8mv9n000qycvurh9dxl4z"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3ral000k3cvufaks6t18"
   },
   {
-   "themeId": "cmxh8nqiv003eycvuzf98lhiv",
-   "observationId": "cmxh8mwm7001tycvu6pwns7q2"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3s1p001p3cvuzd4ebncl"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8mvvh000tycvu7xuqkcoi"
+   "themeId": "cmxhf4iao003e3cvufv4lv19y",
+   "observationId": "cmxhf3s1p00253cvu5w1by9pb"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8mvvh000vycvu3a0x3xfi"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3s1p001i3cvua3jkdax2"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8mvvh0013ycvutbc5ec1x"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3s1p001j3cvuihdytqwd"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8mvvh001dycvujezpptz2"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3s1p001l3cvu3zaefmr1"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8mvvh001eycvux8o4xm5b"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3s1p001s3cvuk6d0ov2u"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8n1u10028ycvuitm7v0cq"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3s1p00203cvu8lqxe3x6"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8n1u10029ycvudmx637bp"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3rz100103cvukxfqm6z0"
   },
   {
-   "themeId": "cmxh8nqix003fycvuz937hdj5",
-   "observationId": "cmxh8n1u1002aycvuyuuhfb7t"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3rz100113cvupa8vruuu"
   },
   {
-   "themeId": "cmxh8nqj0003gycvurgn2fyud",
-   "observationId": "cmxh8mvvh0012ycvupce12fmb"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf3rz1000w3cvux9udv5qg"
   },
   {
-   "themeId": "cmxh8nqj0003gycvurgn2fyud",
-   "observationId": "cmxh8nhfe002qycvuhvtzxfhm"
+   "themeId": "cmxhf4iap003f3cvuveda1gvb",
+   "observationId": "cmxhf47nn002w3cvuaryw3nnj"
   },
   {
-   "themeId": "cmxh8nqj0003gycvurgn2fyud",
-   "observationId": "cmxh8nhfe002wycvuxgg32whh"
+   "themeId": "cmxhf4iaq003g3cvuear5f64v",
+   "observationId": "cmxhf3xdv00273cvu2oyip9d1"
   },
   {
-   "themeId": "cmxh8nqj0003gycvurgn2fyud",
-   "observationId": "cmxh8nhfe002xycvu8z89cckc"
+   "themeId": "cmxhf4iaq003g3cvuear5f64v",
+   "observationId": "cmxhf3xdv002c3cvupqetzk61"
   },
   {
-   "themeId": "cmxh8nqj0003gycvurgn2fyud",
-   "observationId": "cmxh8nhfe002yycvuotn0aao8"
+   "themeId": "cmxhf4iaq003g3cvuear5f64v",
+   "observationId": "cmxhf3ral000c3cvu2f7m5fh2"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002kycvui5h1ag91"
+   "themeId": "cmxhf4iaq003g3cvuear5f64v",
+   "observationId": "cmxhf3ral000g3cvuh6s325vn"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002lycvutovygmcx"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002o3cvuej5lioad"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002mycvu99ev8h4a"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002l3cvu61p21ubm"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002nycvufanmrhl1"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002m3cvu9x1gbb6t"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002oycvu6k22qze5"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002n3cvu84nfq308"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002pycvuhrn57qap"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002q3cvumff8gok1"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002rycvuerekjhqr"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002r3cvuu6bssymo"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002sycvu9zzhpxlh"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002t3cvubmbod2hn"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002tycvu8v91m0q8"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002v3cvu4ch115xw"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002uycvutc4cp2zb"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00303cvuubgifesa"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002vycvu4q6dkw7p"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn002z3cvualzqq71k"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe002zycvu41hqgm5g"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00313cvu9162vvsc"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0030ycvurspx9yrm"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00323cvuaqzdz61r"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0031ycvuhuq7k4x5"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00333cvuxmf81b0b"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0032ycvubbldl5b8"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00353cvuyvbzxf55"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0034ycvuo1zp0wmn"
+   "themeId": "cmxhf4iar003h3cvuzhz3kvk0",
+   "observationId": "cmxhf47nn00373cvuekrnp4t2"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0035ycvukki3vpso"
+   "themeId": "cmxhf4ias003i3cvu0mmpdf23",
+   "observationId": "cmxhf3ral000f3cvuq7ln7pt6"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0036ycvunepnuwy4"
+   "themeId": "cmxhf4ias003i3cvu0mmpdf23",
+   "observationId": "cmxhf3ral000j3cvulkzl42v1"
   },
   {
-   "themeId": "cmxh8nqj1003hycvudcu9tf40",
-   "observationId": "cmxh8nhfe0037ycvuhs5l3jw2"
+   "themeId": "cmxhf4ias003i3cvu0mmpdf23",
+   "observationId": "cmxhf3ral000r3cvu99a4so2t"
   }
  ],
  "hypothesisResults": [
   {
-   "id": "cmxh8o4cx003jycvukjyynx0p",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000101o5wsxn8n22",
+   "id": "cmxhf4pgb003k3cvu480u3u6c",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "hypothesisId": "cmxhf3e9n000101pusex4qig8",
    "verdict": "mixed",
-   "rationale": "У И2 и И3 бросание связано со скукой, а не со сложностью (o33, o50, o51, o57). У И4 скука вытекает из сложности (o79, o76, o74), а у И5 и И1 причины другие: страх провала, стыд и накопившиеся записи.",
+   "rationale": "Скука как причина названа в И2 (бросил курс из-за скучного формата), И3 (задание 27 «скучно», уход с вебинара, шахматы) и частично И1 (избегание накопившихся записей). Но в И4 скука следует из сложности, в И5 причина — страх плохого результата после пробника, а в И2 и И1 есть и пропуски/стыд.",
    "supportIds": [
-    "cmxh8mwm7001qycvuyor2mvok",
-    "cmxh8mv9n0004ycvuwel2cfb2",
-    "cmxh8mv9n0005ycvu53em2yrn",
-    "cmxh8mv9n0007ycvun78hm5yi",
-    "cmxh8mv9n0008ycvubewsugqf",
-    "cmxh8mvvh000yycvu9qmqzzo3"
+    "cmxhf3rz1000z3cvu4zkfl2mq",
+    "cmxhf3ral00043cvuampv5nyd",
+    "cmxhf3ral00053cvulzuufs3o",
+    "cmxhf3ral00073cvus3qsat4b",
+    "cmxhf3ral000g3cvuh6s325vn",
+    "cmxhf3s1p00203cvu8lqxe3x6"
    ],
    "refuteIds": [
-    "cmxh8n1u1002dycvu8fsren1u",
-    "cmxh8n1u10028ycvuitm7v0cq",
-    "cmxh8n1u1002aycvuyuuhfb7t",
-    "cmxh8nhfe002pycvuhrn57qap",
-    "cmxh8nhfe002oycvu6k22qze5",
-    "cmxh8mvvh000wycvu8d3w08cl",
-    "cmxh8mvvh000xycvub01hh7pg",
-    "cmxh8mvvh001aycvup0ipimnk"
+    "cmxhf3xdv00293cvuemqpqfh4",
+    "cmxhf47nn002n3cvu84nfq308",
+    "cmxhf3rz100103cvukxfqm6z0",
+    "cmxhf47nn002m3cvu9x1gbb6t"
    ]
   },
   {
-   "id": "cmxh8o4cy003kycvu5g26ma5v",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000201o5v5nw9nkp",
+   "id": "cmxhf4pgd003l3cvux12vu3og",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "hypothesisId": "cmxhf3e9n000201purx5bn8d0",
    "verdict": "mixed",
-   "rationale": "У И4, И2 и И3 живой соперник вызывает интерес (o80, o42, o35, o60). У И5, И1 и И3 (мать) соревнование пугает или демотивирует: после проигрыша И2 неделю не занимается (o31), у И5 это самое страшное (o94). Совместные занятия без соревнования нравятся И1 и И2 (o20, o44, o45).",
+   "rationale": "В И2 и И4 живой соперник бодрит и заводит (о30, о41, о78), И3 готов попробовать. Но в И2 проигрыш привёл к злости и бездействию, в И1 и И5 соревнование вызывает тревогу, а мать в И3 против. Многие предпочитают совместную учёбу без соревнования (И1, И2, И5), так что регулярность от соревнования не доказана.",
    "supportIds": [
-    "cmxh8n1u1002eycvucj1ko2ti",
-    "cmxh8mwm7001zycvuhglqe5vr",
-    "cmxh8mwm7001sycvutjrwkoun",
-    "cmxh8mv9n000hycvuvjuhrsoj"
+    "cmxhf3rz100123cvua57g5ebs",
+    "cmxhf3rz1001a3cvutqn4orkk",
+    "cmxhf3rz100143cvu1yam85iv",
+    "cmxhf3xdv002d3cvu0ndgq4i2",
+    "cmxhf3ral000k3cvufaks6t18",
+    "cmxhf3rz1001b3cvu1qzrbu9o"
    ],
    "refuteIds": [
-    "cmxh8mwm7001oycvuntd26jkz",
-    "cmxh8mv9n000gycvuh3o6bm5i",
-    "cmxh8nhfe002uycvutc4cp2zb",
-    "cmxh8mwm7001pycvu0i2c6jfi",
-    "cmxh8nhfe002tycvu8v91m0q8",
-    "cmxh8mvvh0017ycvu0nhdimg4",
-    "cmxh8mwm70022ycvubou4iruw"
+    "cmxhf3rz100133cvu6kql4z10",
+    "cmxhf3xdv002e3cvuwqmnu8gq",
+    "cmxhf47nn002t3cvubmbod2hn",
+    "cmxhf3ral000i3cvurxwou7tq",
+    "cmxhf3s1p00223cvu8b42db2a",
+    "cmxhf3rz1001f3cvuvzlos4zd",
+    "cmxhf47nn002v3cvu4ch115xw"
    ]
   },
   {
-   "id": "cmxh8o4cy003lycvu90pycqyh",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000301o50t8iospz",
-   "verdict": "mixed",
-   "rationale": "У И1 и И3 школьник сам выбирает сервис или формат, а родитель платит (o9, o10, o48, o65). У И2 и И3 (мать) выбор остаётся за родителем: он выбирает репетитора и принимает решение о расходах (o28, o54, o55, o66). Выбор школьника ограничен бесплатными ресурсами и онлайн-форматом, а репетитора выбирают родители.",
-   "supportIds": [
-    "cmxh8mvvh0010ycvueuyqhie2",
-    "cmxh8mvvh0011ycvu7uqc6d0d",
-    "cmxh8mv9n000aycvu6uwwo0mo",
-    "cmxh8mv9n000lycvuntia1y3v",
-    "cmxh8mwm70024ycvuwas1kloh"
-   ],
-   "refuteIds": [
-    "cmxh8mwm7001lycvuu6awblgs",
-    "cmxh8mv9n000cycvunn377dse",
-    "cmxh8mv9n000bycvuzw9mnrtu",
-    "cmxh8mv9n000mycvukxw8e0ch"
-   ]
-  },
-  {
-   "id": "cmxh8o4cz003mycvu5bdgcmjn",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000401o5b9rhny36",
+   "id": "cmxhf4pge003m3cvus6vzq3vt",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "hypothesisId": "cmxhf3e9n000301pujr4mgezd",
    "verdict": "supported",
-   "rationale": "Все пятеро респондентов не знают или лишь смутно догадываются о слабых темах. Они решают по порядку, подряд или то, что приятнее (o5, o73, o38, o41), и просят подсказать слабые темы (o83, o14). Исключения: И3 знает слабые темы, но не их вес в баллах (o53), а И5 избегает списка ошибок из страха (o91).",
+   "rationale": "Во всех пяти интервью платит семья: И1 (папа с мамой), И2 (мама), И3 (мать), И5 (мама готова платить). В И4 сам готов платить только 200–250 ₽, остальное просит у родителей. Школьники часто инициируют выбор (И1, И3), но платят родители.",
    "supportIds": [
-    "cmxh8mvvh000uycvugud6aymw",
-    "cmxh8mvvh000tycvu7xuqkcoi",
-    "cmxh8mvvh0018ycvudirzq81m",
-    "cmxh8mvvh0019ycvuoiw32x8z",
-    "cmxh8mwm7001nycvu8afspggi",
-    "cmxh8mwm7001vycvucttandh1",
-    "cmxh8mwm7001xycvulkg7p8fl",
-    "cmxh8n1u10027ycvuojr52qmv",
-    "cmxh8n1u1002bycvup0zwc2j2",
-    "cmxh8n1u1002hycvu7hgvyac0",
-    "cmxh8mwm7001mycvuik592u6l"
-   ],
-   "refuteIds": [
-    "cmxh8mv9n000eycvu2ck9hcbj",
-    "cmxh8nhfe002rycvuerekjhqr"
-   ]
-  },
-  {
-   "id": "cmxh8o4cz003nycvu7fbpzo7s",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000501o5r45jf0e8",
-   "verdict": "supported",
-   "rationale": "Во всех интервью платят родители, прямых возражений нет. И1, И2, И4 и И5 прямо называют плательщиками родителей или маму (o9, o46, o99, o98), И3 говорит так же (o55, o66). И4 готов платить сам только 200–250 рублей в месяц (o82).",
-   "supportIds": [
-    "cmxh8mvvh0010ycvueuyqhie2",
-    "cmxh8mvvh001bycvu5hqntphu",
-    "cmxh8mwm7001lycvuu6awblgs",
-    "cmxh8mwm70023ycvu4fk2ajvo",
-    "cmxh8nhfe002xycvu8z89cckc",
-    "cmxh8nhfe002wycvuxgg32whh",
-    "cmxh8mv9n000lycvuntia1y3v",
-    "cmxh8mv9n000mycvukxw8e0ch",
-    "cmxh8mv9n000bycvuzw9mnrtu"
+    "cmxhf3s1p001r3cvuwbsir5ol",
+    "cmxhf3s1p00213cvuhq4j6syr",
+    "cmxhf3rz1000v3cvujwezb4w4",
+    "cmxhf3rz1001g3cvuwmlc2lo0",
+    "cmxhf3ral00083cvujuun35af",
+    "cmxhf3ral00093cvu6tg22k88",
+    "cmxhf3ral000m3cvu1wk7euay",
+    "cmxhf3ral000l3cvueum0sh1m",
+    "cmxhf3xdv002g3cvu5gqf2ir4",
+    "cmxhf47nn002x3cvu9o6ne6h9"
    ],
    "refuteIds": []
   },
   {
-   "id": "cmxh8o4cz003oycvukx4hn6vq",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "hypothesisId": "cmxh8mimo000601o56h9msn8j",
-   "verdict": "refuted",
-   "rationale": "Публичный рейтинг чаще демотивирует. И2 перестал заниматься, когда класс оказался внизу (o43), И3 и И1 теряют желание, если они внизу (o62, o13), а И5 рейтинг пугает (o94). Мотивацию он давал только в прошлом у И5 (o105), и И1 отмечает, что азарт без рейтинга пропадает (o13).",
+   "id": "cmxhf4pgf003n3cvuc8thcs41",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "hypothesisId": "cmxhf3e9n000401pujh96f2rg",
+   "verdict": "mixed",
+   "rationale": "В И1, И2 и И4 слабые темы известны лишь приблизительно, школьники решают по настроению или подряд и не могут их назвать (И1 решает приятное). В И3 слабые темы знает, но не знает их веса в баллах, а в И5 раньше знала, но сейчас избегает. Решение уже умеемого прямо подтверждено только в И1, а И4 системно избегает слабого.",
    "supportIds": [
-    "cmxh8mvvh0015ycvut4spv595",
-    "cmxh8nhfe0035ycvukki3vpso"
+    "cmxhf3s1p001o3cvutkvd3xjz",
+    "cmxhf3s1p001x3cvuvdpez23u",
+    "cmxhf3s1p001z3cvuifzhot45",
+    "cmxhf3rz1000y3cvuj29rajro",
+    "cmxhf3rz100173cvus3rdc8c9",
+    "cmxhf3rz100193cvukv04mivo",
+    "cmxhf3xdv002b3cvu8lxspvc1",
+    "cmxhf3xdv002i3cvuaj63p89m",
+    "cmxhf3xdv002a3cvu1nwwqgv1"
    ],
    "refuteIds": [
-    "cmxh8mwm70020ycvu199jibeu",
-    "cmxh8mv9n000iycvudqiky5ib",
-    "cmxh8mvvh0016ycvu50ykkujr",
-    "cmxh8nhfe002uycvutc4cp2zb",
-    "cmxh8nhfe0030ycvurspx9yrm",
-    "cmxh8nhfe002tycvu8v91m0q8"
+    "cmxhf3ral000a3cvull9s6cpw",
+    "cmxhf3xdv00283cvut3821503",
+    "cmxhf3xdv002c3cvupqetzk61",
+    "cmxhf47nn002q3cvumff8gok1"
+   ]
+  },
+  {
+   "id": "cmxhf4pgg003o3cvutmy7ti70",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "hypothesisId": "cmxhf3e9n000501pu1l6v7t30",
+   "verdict": "refuted",
+   "rationale": "Публичный рейтинг среди незнакомых мотивирует мало: И1 боится оценки по цифре и места внизу, И2 бросил подготовку, увидев низкий рейтинг класса, И3 не хочет быть внизу, И4 не хочет показывать проигрыши, а И5 отвергает рейтинг. Исключение — И1, которой рейтинг даёт азарт, но только для уверенных.",
+   "supportIds": [
+    "cmxhf3s1p001w3cvuzn57226i"
+   ],
+   "refuteIds": [
+    "cmxhf3s1p001v3cvu5wgdxfei",
+    "cmxhf3s1p00233cvuagx65v3i",
+    "cmxhf3rz1001c3cvu3znaw8js",
+    "cmxhf3ral000h3cvu8qqml52p",
+    "cmxhf3xdv002f3cvund9bh2el",
+    "cmxhf47nn002v3cvu4ch115xw",
+    "cmxhf47nn002u3cvufyleojbi",
+    "cmxhf3ral000j3cvulkzl42v1"
    ]
   }
  ],
  "llmCalls": [
   {
-   "id": "cmxh8motm0000ycvuzn8no4s0",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8miob000901o5g51ub72s:0",
+   "id": "cmxhf3kd100003cvuod2n98vw",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3ebe000801pus20al2eb:0",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "fe3e96a9853b13df416ffa49f284334efc1308f9ea5bb94585cf0c607eda6276",
+   "inputHash": "8b035c920d69ce82cc909dc2831c136131127de1f34a771d520cd4f07d702a8b",
    "ok": true,
    "error": null,
-   "inputTokens": 8163,
-   "outputTokens": 1290,
-   "costUsd": 0.045548,
-   "durationMs": 8677,
-   "createdAt": "2026-12-10T07:30:47.723Z"
+   "inputTokens": 8132,
+   "outputTokens": 1206,
+   "costUsd": 0.044584,
+   "durationMs": 8785,
+   "createdAt": "2026-12-10T10:31:52.789Z"
   },
   {
-   "id": "cmxh8mp960001ycvugw9i4n1r",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8miny000701o5x360fiur:0",
+   "id": "cmxhf3kkj00013cvufetms1za",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3eb8000701pubt7j1soz:0",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "7d48df17494f6bcc117ccae13af4942a9907ddaddcf74018ecd2470c169c92bc",
+   "inputHash": "1fc13fa02108de609c4905a09f30b207059732684cbc9706e1cdf3446dbd1a75",
    "ok": true,
    "error": null,
-   "inputTokens": 7093,
-   "outputTokens": 1232,
-   "costUsd": 0.040688,
-   "durationMs": 9241,
-   "createdAt": "2026-12-10T07:30:48.282Z"
+   "inputTokens": 7485,
+   "outputTokens": 1249,
+   "costUsd": 0.042426,
+   "durationMs": 9063,
+   "createdAt": "2026-12-10T10:31:53.059Z"
   },
   {
-   "id": "cmxh8mpuh0002ycvuszfcw85g",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8mio5000801o52u3pji5y:0",
+   "id": "cmxhf3kx200023cvui5phpy7q",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3eb1000601pun6zehag1:0",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "08d7bd70ba78cae465da4fccb1964c4707fbe0fc66a65055a36001dad804143a",
+   "inputHash": "aa0574bc60de87f1687475cc7aa7a36e43e59523cc6d621ed034c2f9d227d929",
    "ok": true,
    "error": null,
-   "inputTokens": 7516,
-   "outputTokens": 1383,
-   "costUsd": 0.04389,
-   "durationMs": 10010,
-   "createdAt": "2026-12-10T07:30:49.049Z"
+   "inputTokens": 7062,
+   "outputTokens": 1318,
+   "costUsd": 0.041424,
+   "durationMs": 9511,
+   "createdAt": "2026-12-10T10:31:53.510Z"
   },
   {
-   "id": "cmxh8mv970003ycvui9quz6qb",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8miob000901o5g51ub72s:1",
+   "id": "cmxhf3r9x00033cvuj7ysi9hv",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3ebe000801pus20al2eb:1",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "09b6c99ef92928af1ab9b854bcb2b06da149da840755133de609cf094b9ec0d7",
+   "inputHash": "8027d50789e04708d69524679f28f0b10ff1550d317106d7003e8ef1e7bca68b",
    "ok": true,
    "error": null,
-   "inputTokens": 5298,
-   "outputTokens": 1125,
-   "costUsd": 0.028265,
-   "durationMs": 8326,
-   "createdAt": "2026-12-10T07:30:56.059Z"
+   "inputTokens": 5267,
+   "outputTokens": 1244,
+   "costUsd": 0.029331000000000003,
+   "durationMs": 8949,
+   "createdAt": "2026-12-10T10:32:01.749Z"
   },
   {
-   "id": "cmxh8mvv6000sycvu1vfmzj7a",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8miny000701o5x360fiur:1",
+   "id": "cmxhf3ryo000s3cvubsd96rnh",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3eb8000701pubt7j1soz:1",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "465855f36333780f82fd290c5445834b4cc0b758d41a5352a37228fe6337a301",
+   "inputHash": "16660b05216143d3733405906e760490aaf4325b5b7faab83b364eeda244901a",
    "ok": true,
    "error": null,
-   "inputTokens": 5537,
-   "outputTokens": 1135,
-   "costUsd": 0.029321,
-   "durationMs": 8550,
-   "createdAt": "2026-12-10T07:30:56.850Z"
+   "inputTokens": 4693,
+   "outputTokens": 1360,
+   "costUsd": 0.028195,
+   "durationMs": 9578,
+   "createdAt": "2026-12-10T10:32:02.640Z"
   },
   {
-   "id": "cmxh8mwlv001gycvu43eb8z1s",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8mio5000801o52u3pji5y:1",
+   "id": "cmxhf3s1j001h3cvu2o0u3dfq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3eb1000601pun6zehag1:1",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "d12b062c3d2e840f398483154ef0418c1c60f6ff54353b7fbcce7e2d5b643848",
+   "inputHash": "6433959331416556bf349ad5592b5f878c17c9091fbd627168765b228b0dc8d0",
    "ok": true,
    "error": null,
-   "inputTokens": 4724,
-   "outputTokens": 1256,
-   "costUsd": 0.027278999999999998,
-   "durationMs": 8752,
-   "createdAt": "2026-12-10T07:30:57.811Z"
+   "inputTokens": 5506,
+   "outputTokens": 1254,
+   "costUsd": 0.030386999999999997,
+   "durationMs": 9217,
+   "createdAt": "2026-12-10T10:32:02.743Z"
   },
   {
-   "id": "cmxh8n1tq0025ycvudexzcks2",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8mioe000a01o53ktnthd0:0",
-   "provider": "claude-cli",
-   "model": "sonnet",
-   "inputHash": "ceecf08999bb8a0bbfe3cff81196bcb1a75e6d9da6a03396a01634759f903f9a",
-   "ok": true,
-   "error": null,
-   "inputTokens": 5028,
-   "outputTokens": 1080,
-   "costUsd": 0.026735000000000002,
-   "durationMs": 8491,
-   "createdAt": "2026-12-10T07:31:04.574Z"
-  },
-  {
-   "id": "cmxh8nany002iycvu1vih671j",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8mioi000b01o5mzoj36ty:0",
-   "provider": "claude-cli",
-   "model": "sonnet",
-   "inputHash": "42df95033f8208b52bfdf0ca6a243c42aeaabce6f2abc21481cadeb856b134e1",
-   "ok": true,
-   "error": null,
-   "inputTokens": 21158,
-   "outputTokens": 2716,
-   "costUsd": 0.07804900000000001,
-   "durationMs": 19162,
-   "createdAt": "2026-12-10T07:31:16.030Z"
-  },
-  {
-   "id": "cmxh8nhez002jycvuvkev9grb",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
-   "step": "extract:cmxh8mioi000b01o5mzoj36ty:1",
-   "provider": "claude-cli",
-   "model": "sonnet",
-   "inputHash": "13f9475fc316922eba9c3cb44d38cbc2d63b219b8234931b7979a756f63abe16",
-   "ok": true,
-   "error": null,
-   "inputTokens": 4325,
-   "outputTokens": 1203,
-   "costUsd": 0.025153000000000002,
-   "durationMs": 8731,
-   "createdAt": "2026-12-10T07:31:24.779Z"
-  },
-  {
-   "id": "cmxh8nqhs0038ycvuv8igr95l",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
+   "id": "cmxhf4i9s00393cvuuieaz7pm",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
    "step": "themes",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "a26644d7a1d6f8c5ce97ddcf7f4cce34a16cd1013baf55e0bbb7aafb4bb61cf5",
+   "inputHash": "e2ee610e3521b56b6856a7c41143117f27a40a016a78dc8de4865cb23613e905",
    "ok": true,
    "error": null,
-   "inputTokens": 11076,
-   "outputTokens": 1387,
-   "costUsd": 0.05817,
-   "durationMs": 11731,
-   "createdAt": "2026-12-10T07:31:36.544Z"
+   "inputTokens": 11138,
+   "outputTokens": 1517,
+   "costUsd": 0.059718,
+   "durationMs": 13738,
+   "createdAt": "2026-12-10T10:32:36.736Z"
   },
   {
-   "id": "cmxh8o4cm003iycvujv2rk8lo",
-   "runId": "cmxh8mip1000c01o5nl86d0bx",
+   "id": "cmxhf4pfu003j3cvujbqtzgtl",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
    "step": "hypotheses",
    "provider": "claude-cli",
    "model": "sonnet",
-   "inputHash": "767bbb9fcbd58a097a8b49b3c5ea3a0977a004f4fd098788bec0b9fecf5296a2",
+   "inputHash": "6ce2247e1a5e0fe8bc6e8c11c35dd7e8552ef498ba1523593a8bfd2ed956fb03",
    "ok": true,
    "error": null,
-   "inputTokens": 11276,
-   "outputTokens": 2237,
-   "costUsd": 0.06747,
-   "durationMs": 17904,
-   "createdAt": "2026-12-10T07:31:54.502Z"
+   "inputTokens": 11336,
+   "outputTokens": 1067,
+   "costUsd": 0.056010000000000004,
+   "durationMs": 9239,
+   "createdAt": "2026-12-10T10:32:46.026Z"
+  },
+  {
+   "id": "cmxhf3xdm00263cvuw5kflejq",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3ebi000901pu43icrjo8:0",
+   "provider": "claude-cli",
+   "model": "sonnet",
+   "inputHash": "f370961cd79cb013145eadbe7740866436fc859751a1a47be0252bac6eed92e3",
+   "ok": true,
+   "error": null,
+   "inputTokens": 4997,
+   "outputTokens": 1088,
+   "costUsd": 0.026691,
+   "durationMs": 7876,
+   "createdAt": "2026-12-10T10:32:09.658Z"
+  },
+  {
+   "id": "cmxhf40t4002j3cvu0ezbsp30",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3ebn000a01pu1ea0hic4:0",
+   "provider": "claude-cli",
+   "model": "sonnet",
+   "inputHash": "74a344767b320cc350e3cf370461a5a0a7756c63c394ab6161022f839427fd3e",
+   "ok": true,
+   "error": null,
+   "inputTokens": 7551,
+   "outputTokens": 1294,
+   "costUsd": 0.038967,
+   "durationMs": 11444,
+   "createdAt": "2026-12-10T10:32:14.104Z"
+  },
+  {
+   "id": "cmxhf47my002k3cvuc8cxgors",
+   "runId": "cmxhf3ecf000b01pu4oo3kctf",
+   "step": "extract:cmxhf3ebn000a01pu1ea0hic4:1",
+   "provider": "claude-cli",
+   "model": "sonnet",
+   "inputHash": "5c8173d00e7603ad023a42b6f293d7b9ee51269597405d3cd862fd33b4e08cb7",
+   "ok": true,
+   "error": null,
+   "inputTokens": 4294,
+   "outputTokens": 1177,
+   "costUsd": 0.024769,
+   "durationMs": 8843,
+   "createdAt": "2026-12-10T10:32:22.954Z"
   }
  ]
 }

@@ -1,4 +1,4 @@
-import type { ObsType, ObservationView, QuoteStatus, RunReport, RunStatus, StepStatus, Verdict } from '~/composables/api';
+import type { HypothesisView, ObsType, ObservationView, QuoteStatus, RunReport, RunStatus, StepStatus, Verdict } from '~/composables/api';
 
 export function timecode(sec: number | null | undefined): string {
   if (sec === null || sec === undefined) return '';
@@ -85,29 +85,64 @@ export const quoteRef = (o: ObservationView) =>
 
 /** Отчёт в Markdown: команда вставит его в Confluence, Notion или issue. */
 export function reportMarkdown(r: RunReport): string {
-  // Пустая строка после каждой цитаты, иначе соседние > слипаются в один абзац
-  const q = (o: ObservationView) => [`> «${o.quote}» — ${quoteRef(o)}${o.interview ? `, ${o.interview.filename}` : ''}`, ''];
+  // Интервью по номерам: файл и заголовок берём из шагов и цитат, список печатаем один раз
+  const ivs = new Map<number, { filename: string; title: string | null }>();
+  for (const s of r.steps) if (s.interview) ivs.set(s.interview.n, { filename: s.interview.filename, title: null });
+  const all = [...r.hypotheses.flatMap((h) => [...h.support, ...h.refute]), ...r.themes.flatMap((t) => t.observations), ...r.unthemed];
+  for (const o of all) if (o.interview) ivs.set(o.interview.n, { filename: o.interview.filename, title: o.interview.title });
+  const nums = [...ivs.keys()].sort((a, b) => a - b);
+  const side = (h: HypothesisView, n: number) => {
+    const f = h.support.some((o) => o.interview?.n === n);
+    const a = h.refute.some((o) => o.interview?.n === n);
+    return f && a ? '±' : f ? '+' : a ? '−' : '·';
+  };
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  const pipe = (t: string) => t.replace(/\|/g, '\\|');
+  const unq = (h: HypothesisView) => (h.unquoted ?? []).map((n) => `И${n}`).join(', ');
+  // Только «И2 · 15:28»: имя файла — в списке интервью выше
+  const q = (o: ObservationView) => [`> «${o.quote}» — ${quoteRef(o)}`, ''];
+
   const out: string[] = [`# ${r.study.title}`, ''];
   if (r.study.goal) out.push(`**Цель:** ${r.study.goal}`, '');
   out.push(
-    `Прогон ${dateTime(r.createdAt)}, ${r.model}. Цитат проверено по расшифровкам: ${r.stats.exact + r.stats.fuzzy}, отброшено: ${r.stats.rejected}.`,
+    `Разбор ${dateTime(r.createdAt)}, ${r.model}. Цитат проверено по расшифровкам: ${r.stats.exact + r.stats.fuzzy}, отброшено: ${r.stats.rejected}.`,
     '',
   );
+  if (nums.length) {
+    out.push('**Интервью:**', '');
+    for (const n of nums) {
+      const iv = ivs.get(n)!;
+      out.push(`- И${n} — ${iv.filename}${iv.title ? `, ${iv.title}` : ''}`);
+    }
+    out.push('');
+  }
   if (r.hypotheses.length) {
     out.push('## Гипотезы', '');
+    out.push(`| Гипотеза | ${nums.map((n) => `И${n}`).join(' | ')} | Вердикт |`, `| --- |${nums.map(() => ' :-: |').join('')} --- |`);
     for (const h of r.hypotheses) {
-      out.push(`### ${h.code}. ${h.text}`, '', `**${VERDICT[h.verdict].text}.** ${h.rationale}`, '');
+      const flags = `${h.count.mismatch ? ' ≠' : ''}${h.unquoted?.length ? ` (${unq(h)} без цитат)` : ''}`;
+      out.push(`| ${h.code}. ${pipe(h.text)} | ${nums.map((n) => side(h, n)).join(' | ')} | ${VERDICT_BADGE[h.verdict]}${flags} |`);
+    }
+    out.push(
+      '',
+      '+ цитата «за», − «против», ± и то и другое, · цитат нет. Вердикт ставит модель; код считает интервью с цитатами: «подтверждается» — если «за» больше половины и вдвое больше, чем «против». ≠ — вердикт не сходится с этим счётом.',
+      '',
+    );
+    for (const h of r.hypotheses) {
+      out.push(`### ${h.code}. ${h.text}`, '', `**${VERDICT_BADGE[h.verdict]}.** ${h.rationale}`, '');
       const c = h.count;
-      out.push(`За — ${c.forN} из ${c.total} интервью, против — ${c.againstN}${c.mismatch ? '. Вердикт модели расходится со счётом по цитатам.' : '.'}`, '');
+      out.push(`За — ${c.forN} из ${c.total} ${plural(c.total, ['интервью', 'интервью', 'интервью'])}, против — ${c.againstN}${c.mismatch ? '. ≠ Вердикт модели не сходится со счётом по цитатам.' : '.'}`, '');
+      if (h.unquoted?.length) out.push(`≠ Модель упоминает ${unq(h)}, но цитат оттуда по этой гипотезе нет — довод не проверить по отчёту.`, '');
       if (h.support.length) out.push('За:', '', ...h.support.flatMap(q));
       if (h.refute.length) out.push('Против:', '', ...h.refute.flatMap(q));
     }
   }
   out.push('## Темы', '');
   for (const t of r.themes) {
-    const who = `${t.respondentCount} ${plural(t.respondentCount, ['интервью', 'интервью', 'интервью'])}${t.isSignal ? ', сигнал' : ''}`;
+    const who = `${t.respondentCount} из ${nums.length} ${plural(nums.length, ['интервью', 'интервью', 'интервью'])}${t.isSignal ? ', сигнал' : ''}`;
     out.push(`### ${t.title} (${who})`, '', t.description, '', ...t.observations.flatMap(q));
   }
+  if (typeof window !== 'undefined') out.push('---', '', `Отчёт: ${window.location.href}`, '');
   return out.join('\n');
 }
 

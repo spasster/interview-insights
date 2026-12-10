@@ -18,6 +18,6 @@ const shown = computed(() => (open.value ? list.value : list.value.slice(0, SHOW
 </template>
 
 <style scoped>
-.more { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--ink-2); padding: 4px 0; }
+.more { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--ink-2); padding: 0; min-height: 32px; display: inline-flex; align-items: center; }
 .more:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 </style>

@@ -1,10 +1,17 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { prepareInterview } from '../core/prepare.js';
 import { InputError, type Turn } from '../core/types.js';
 import { PrismaService } from '../prisma.service.js';
 import type { CreateStudyDto } from './dto.js';
 
 export const MAX_INTERVIEWS = 10;
+
+export const DEMO_READONLY = 'Пример только для просмотра: создайте своё исследование и загрузите расшифровки.';
+
+/** Демо видят все по ссылке: менять его нельзя, иначе следующий проверяющий откроет сломанный пример. */
+export function assertNotDemo(study: { isDemo: boolean } | null) {
+  if (study?.isDemo) throw new ForbiddenException(DEMO_READONLY);
+}
 
 export interface UploadResult {
   filename: string;
@@ -56,6 +63,7 @@ export class StudiesService {
   }
 
   async remove(id: string) {
+    assertNotDemo(await this.db.study.findUnique({ where: { id }, select: { isDemo: true } }));
     await this.db.study.delete({ where: { id } }).catch(() => {
       throw new NotFoundException('Исследование не найдено');
     });
@@ -65,8 +73,9 @@ export class StudiesService {
   async upload(studyId: string, files: Express.Multer.File[]): Promise<UploadResult[]> {
     if (!files?.length) throw new BadRequestException('Не выбрано ни одного файла');
     const existing = await this.db.interview.count({ where: { studyId } });
-    const study = await this.db.study.findUnique({ where: { id: studyId }, select: { id: true } });
+    const study = await this.db.study.findUnique({ where: { id: studyId }, select: { id: true, isDemo: true } });
     if (!study) throw new NotFoundException('Исследование не найдено');
+    assertNotDemo(study);
 
     const results: UploadResult[] = [];
     let slots = MAX_INTERVIEWS - existing;
@@ -105,14 +114,22 @@ export class StudiesService {
     return i;
   }
 
+  private async interviewOfEditableStudy(id: string) {
+    const i = await this.db.interview.findUnique({ where: { id }, include: { study: { select: { isDemo: true } } } });
+    if (!i) throw new NotFoundException('Интервью не найдено');
+    assertNotDemo(i.study);
+    return i;
+  }
+
   async setInterviewer(id: string, interviewer: string) {
-    const i = await this.getInterview(id);
+    const i = await this.interviewOfEditableStudy(id);
     const speakers = new Set((i.turns as unknown as Turn[]).map((t) => t.speaker));
     if (!speakers.has(interviewer)) throw new BadRequestException(`В интервью нет спикера «${interviewer}»`);
     return this.db.interview.update({ where: { id }, data: { interviewer }, select: { id: true, interviewer: true } });
   }
 
   async removeInterview(id: string) {
+    await this.interviewOfEditableStudy(id);
     await this.db.interview.delete({ where: { id } }).catch(() => {
       throw new NotFoundException('Интервью не найдено');
     });

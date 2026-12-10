@@ -3,11 +3,12 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import type { Queue } from 'bullmq';
 import { timingSafeEqual } from 'node:crypto';
 import type { Turn } from '../core/types.js';
-import { countVerdict, stripRefs } from '../core/verdict.js';
+import { countVerdict, stripRefs, unquotedMentions } from '../core/verdict.js';
 import { env } from '../env.js';
 import { createProvider } from '../llm/factory.js';
 import { Pipeline } from '../pipeline/pipeline.js';
 import { PrismaService } from '../prisma.service.js';
+import { assertNotDemo } from '../studies/studies.service.js';
 import { RUNS_QUEUE } from '../queue.js';
 
 const JOB_OPTS = { attempts: 2, backoff: { type: 'exponential', delay: 10_000 }, removeOnComplete: 100, removeOnFail: 100 };
@@ -48,6 +49,7 @@ export class RunsService {
     this.checkPassword(password);
     const study = await this.db.study.findUnique({ where: { id: studyId }, include: { _count: { select: { interviews: true } } } });
     if (!study) throw new NotFoundException('Исследование не найдено');
+    assertNotDemo(study);
     if (study._count.interviews === 0) throw new BadRequestException('Сначала загрузите хотя бы одну расшифровку');
     const active = await this.db.run.findFirst({ where: { studyId, status: { in: ['queued', 'running'] } } });
     if (active) throw new ConflictException({ message: 'Прогон уже идёт', runId: active.id });
@@ -72,7 +74,7 @@ export class RunsService {
       where: { id: runId },
       include: {
         steps: { orderBy: { order: 'asc' } },
-        study: { select: { id: true, title: true, goal: true } },
+        study: { select: { id: true, title: true, goal: true, isDemo: true } },
         themes: { orderBy: { order: 'asc' }, include: { observations: { select: { observationId: true } } } },
         hypotheses: { include: { hypothesis: true } },
       },
@@ -142,6 +144,11 @@ export class RunsService {
             verdict: h.verdict,
             rationale: stripRefs(h.rationale),
             count: countVerdict(h.verdict, support, refute, interviews.length),
+            /** Интервью из обоснования, у которых нет цитат по этой гипотезе. */
+            unquoted: unquotedMentions(
+              h.rationale,
+              [...support, ...refute].map((o) => interviewInfo.get(o.interviewId)?.n ?? 0),
+            ),
             support: support.map(view),
             refute: refute.map(view),
           };

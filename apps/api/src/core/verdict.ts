@@ -34,4 +34,14 @@ export function countVerdict(
 }
 
 /** Модель ссылается на наблюдения внутренними id «(o5, o73)» — читателю отчёта они ничего не говорят. */
-export const stripRefs = (text: string) => text.replace(/\s*\((?:\s*o\d+\s*,?)+\)/g, '');
+export const stripRefs = (text: string) => text.replace(/\s*\((?:\s*[oо]\d+\s*,?)+\)/g, '') // модель пишет id и латинской, и кириллической «о»;
+
+/**
+ * Номера интервью, которые модель упомянула в обосновании («И4 готов платить…»), но цитат оттуда к гипотезе не привела.
+ * Такой довод нельзя проверить по отчёту — показываем его так же, как расхождение со счётом.
+ */
+export function unquotedMentions(rationale: string, quotedNs: number[]): number[] {
+  const quoted = new Set(quotedNs);
+  const mentioned = [...rationale.matchAll(/(?<![\p{L}\d])И(\d{1,2})(?!\d)/gu)].map((m) => Number(m[1]));
+  return [...new Set(mentioned)].filter((n) => !quoted.has(n)).sort((a, b) => a - b);
+}

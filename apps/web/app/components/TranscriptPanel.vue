@@ -74,7 +74,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 .pane { border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; background: var(--card); }
 .pane-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--line); }
 .ivtabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-.ivtabs button { font: 500 12px var(--mono); padding: 5px 7px; border-radius: 3px; color: var(--ink-3); white-space: nowrap; }
+.ivtabs button { font: 500 12px var(--mono); padding: 0 8px; min-height: 32px; min-width: 32px; border-radius: 3px; color: var(--ink-3); white-space: nowrap; }
 .ivtabs button:hover { background: var(--hover); color: var(--ink); }
 .ivtabs button.on { background: var(--ink); color: var(--bg); }
 .pane-info { padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 const route = useRoute();
 const id = route.params.id as string;
-const { data: run, error, status, refresh } = await useAsyncData(`run-${id}`, () => api<RunReport>(`/runs/${id}`));
+// lazy: страница рисуется сразу, пока данные едут — скелетон
+const { data: run, error, status, refresh } = useAsyncData(`run-${id}`, () => api<RunReport>(`/runs/${id}`), { lazy: true });
+// В отчёте нет признака демо — берём из списка исследований, который грузит сайдбар
+const isDemo = computed(() => !!run.value?.study.isDemo);
 
 // Открытое исследование для сайдбара
 const activeStudy = useState<string | null>('activeStudy');
@@ -68,6 +71,7 @@ const side = (h: HypothesisView, n: number) => {
 };
 const ivList = (obs: ObservationView[]) => [...new Set(obs.map((o) => o.interview?.n).filter((n): n is number => !!n))].sort((a, b) => a - b);
 const themeHas = (t: Theme, n: number) => (t.observations.some((o) => o.interview?.n === n) ? 'has' : 'none');
+const unq = (h: HypothesisView) => h.unquoted.map((n) => `И${n}`).join(', ');
 const ivWord = (n: number) => plural(n, ['интервью', 'интервью', 'интервью']);
 const qUnit = (n: number) => plural(n, ['цитата', 'цитаты', 'цитат']);
 
@@ -78,9 +82,15 @@ const lede = computed(() => {
   const parts: string[] = [];
   if (r.hypotheses.length) {
     const by = (v: Verdict) => r.hypotheses.filter((h) => h.verdict === v).length;
+    const LEDE: Record<Verdict, [string, string, string]> = {
+      supported: ['подтверждается', 'подтверждаются', 'подтверждаются'],
+      refuted: ['опровергается', 'опровергаются', 'опровергаются'],
+      mixed: ['неоднозначна', 'неоднозначны', 'неоднозначны'],
+      no_data: ['— мало данных', '— мало данных', '— мало данных'],
+    };
     const list = (['supported', 'refuted', 'mixed', 'no_data'] as Verdict[])
       .filter((v) => by(v))
-      .map((v) => `${by(v)} ${VERDICT[v].text}`);
+      .map((v) => `${by(v)} ${plural(by(v), LEDE[v])}`);
     parts.push(`Из ${r.hypotheses.length} ${plural(r.hypotheses.length, ['гипотезы', 'гипотез', 'гипотез'])}: ${list.join(', ')}.`);
     const mis = r.hypotheses.filter((h) => h.count.mismatch).length;
     if (mis) parts.push(`У ${mis} из них вердикт модели не сходится со счётом по цитатам, это отмечено.`);
@@ -88,7 +98,7 @@ const lede = computed(() => {
   const top = [...r.themes].sort((a, b) => b.respondentCount - a.respondentCount)[0];
   if (top) parts.push(`Самая широкая тема: «${top.title}» (${top.respondentCount} из ${interviewTotal.value} ${ivWord(interviewTotal.value)}).`);
   const sig = r.themes.filter((t) => t.isSignal).length;
-  if (sig) parts.push(`${sig} ${plural(sig, ['тема', 'темы', 'тем'])} — сигнал: звучит меньше чем у трёх респондентов.`);
+  if (sig) parts.push(`${sig} ${plural(sig, ['тема', 'темы', 'тем'])} — ${plural(sig, ['сигнал', 'сигналы', 'сигналы'])}: ${plural(sig, ['встречается', 'встречаются', 'встречаются'])} только в 1–2 интервью.`);
   return parts.join(' ');
 });
 
@@ -103,29 +113,51 @@ const sections = computed(() => [
   { id: 's-sum', text: 'Сводка', n: '' },
   { id: 's-themes', text: 'Темы', n: run.value?.themes.length ?? 0, show: true },
   { id: 's-rej', text: 'Отброшено', n: run.value?.rejected.length ?? 0, show: !!run.value?.rejected.length },
-  { id: 's-un', text: 'Не вошло', n: run.value?.unthemed.length ?? 0, show: !!run.value?.unthemed.length },
+  { id: 's-un', text: 'Без темы', n: run.value?.unthemed.length ?? 0, show: !!run.value?.unthemed.length },
 ].filter((s) => s.show !== false));
 const current = ref('s-sum');
+const scrollEl = ref<HTMLElement>();
+// После клика по вкладке scroll-spy молчит, пока идёт плавная прокрутка: иначе подсветка прыгает через соседние разделы
+let lockUntil = 0;
 function go(sec: string) {
+  current.value = sec;
+  lockUntil = Date.now() + 900;
   nextTick(() => document.getElementById(sec)?.scrollIntoView({ block: 'start' }));
 }
 let io: IntersectionObserver | undefined;
 function observeSections() {
   io?.disconnect();
   io = new IntersectionObserver(
-    (es) => es.forEach((e) => e.isIntersecting && (current.value = e.target.id)),
+    (es) => es.forEach((e) => e.isIntersecting && Date.now() > lockUntil && !atBottom() && (current.value = e.target.id)),
     { rootMargin: '-10% 0px -80% 0px' },
   );
   sections.value.forEach((s) => { const el = document.getElementById(s.id); if (el) io!.observe(el); });
 }
+// Последний раздел короткий и может не дойти до верха экрана: при достижении низа страницы подсвечиваем его
+function atBottom() {
+  const el = scrollEl.value;
+  const box = el && el.scrollHeight > el.clientHeight + 1 ? el : document.documentElement;
+  return box.scrollTop > 0 && box.scrollTop + box.clientHeight >= box.scrollHeight - 4;
+}
+function onScroll() {
+  if (Date.now() > lockUntil && sections.value.length && atBottom()) current.value = sections.value.at(-1)!.id;
+}
 const ready = ref(false);
-onMounted(() => (ready.value = true));
+onMounted(() => {
+  ready.value = true;
+  scrollEl.value?.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+});
 watch([hasReport, ready], async ([has, rd]) => {
   if (!has || !rd) return;
   await nextTick();
   observeSections();
 }, { immediate: true });
-onUnmounted(() => io?.disconnect());
+onUnmounted(() => {
+  io?.disconnect();
+  scrollEl.value?.removeEventListener('scroll', onScroll);
+  window.removeEventListener('scroll', onScroll);
+});
 
 // Цитата → расшифровка рядом с отчётом. Закрыта, пока не кликнули по цитате.
 const opened = ref<ObservationView | null>(null);
@@ -150,16 +182,16 @@ function exportMd() {
   <div class="runview" :class="{ 'pane-on': opened }">
     <div class="view">
       <AppBar :crumbs="[{ text: run?.study.title ?? '…', to: run ? `/studies/${run.study.id}` : undefined }, { text: hasReport ? 'Отчёт' : 'Разбор' }]">
-        <NuxtLink v-if="run && !active" :to="`/studies/${run.study.id}`" class="btn hide-m">Новый разбор</NuxtLink>
+        <NuxtLink v-if="run && !active && !isDemo" :to="`/studies/${run.study.id}`" class="btn hide-m">Новый разбор</NuxtLink>
         <button v-if="hasReport" class="btn primary" @click="exportMd">Экспорт .md</button>
       </AppBar>
       <nav v-if="hasReport" class="tabs" aria-label="Разделы отчёта">
         <a v-for="s in sections" :key="s.id" :href="`#${s.id}`" :class="{ on: current === s.id }" @click.prevent="go(s.id)">{{ s.text }}<span v-if="s.n !== ''" class="c">{{ s.n }}</span></a>
       </nav>
 
-      <div class="scroll">
+      <div ref="scrollEl" class="scroll">
         <main class="content">
-          <div v-if="status === 'pending' && !run" class="stack">
+          <div v-if="!run && !error" class="stack">
             <div class="skeleton" style="width: 45%; height: 32px" />
             <div v-for="i in 5" :key="i" class="skeleton" :style="{ width: `${85 - i * 9}%` }" />
           </div>
@@ -167,7 +199,7 @@ function exportMd() {
           <div v-else-if="error && !run" class="notice bad stack" style="--gap: 10px">
             <p>{{ errorText(error) }}</p>
             <div class="row">
-              <button class="btn small" @click="refresh()">Повторить</button>
+              <button v-if="!isNotFound(error)" class="btn small" @click="refresh()">Повторить</button>
               <NuxtLink to="/" class="btn small">К списку</NuxtLink>
             </div>
           </div>
@@ -226,31 +258,36 @@ function exportMd() {
                         <tr>
                           <th /><th>Гипотеза</th>
                           <th v-for="n in nums" :key="n" class="iv" :title="titles[n]">И{{ n }}</th>
-                          <th style="padding-left: 16px">Вердикт модели</th>
+                          <th class="v">Вердикт модели</th>
                         </tr>
                       </thead>
                       <tbody>
                         <template v-for="h in run.hypotheses" :key="h.code">
-                          <tr :id="`hyp-${h.code}`" class="h-row" :class="{ open: hypOpen(h) }" tabindex="0" :aria-expanded="hypOpen(h)" @click="toggleHyp(h)" @keydown.enter.self="toggleHyp(h)" @keydown.space.self.prevent="toggleHyp(h)">
+                          <tr :id="`hyp-${h.code}`" class="h-row" :class="{ open: hypOpen(h) }" tabindex="0" :aria-expanded="hypOpen(h)" @click="toggleHyp(h)" @keydown.enter.self.prevent="toggleHyp(h)" @keydown.space.self.prevent="toggleHyp(h)">
                             <td class="code">{{ h.code }}</td>
                             <td class="txt">{{ h.text }}</td>
                             <td v-for="n in nums" :key="n" class="iv"><IvCells :nums="[n]" :fn="(k) => side(h, k)" :titles="titles" /></td>
                             <td class="v">
                               <span class="badge" :class="`b-${h.verdict}`">{{ VERDICT_BADGE[h.verdict] }}</span>
                               <span v-if="h.count.mismatch" class="sub neq" title="Вердикт поставила модель, а счёт посчитан кодом по цитатам. Они не сходятся — перепроверьте вручную">≠ не сходится со счётом</span>
+                              <span v-if="h.unquoted?.length" class="sub neq" :title="`Модель упоминает ${unq(h)} в обосновании, но цитат оттуда по этой гипотезе нет`">≠ {{ unq(h) }} без цитат</span>
                             </td>
                           </tr>
                           <tr v-if="hypOpen(h)" class="h-det">
                             <td :colspan="nums.length + 3">
                               <div class="count">
                                 <span>За — <b>{{ h.count.forN }} {{ ivWord(h.count.forN) }} из {{ h.count.total }}</b>, против — <b>{{ h.count.againstN }}</b></span>
-                                <span class="mono">счёт кода</span>
+                                <span class="mono">посчитано по цитатам</span>
                               </div>
                               <div v-if="h.count.mismatch" class="callout">
                                 <span class="neq">≠</span>
                                 <span><b>Вердикт расходится со счётом.</b> Модель: «{{ VERDICT[h.verdict].text }}», а по цитатам за — {{ h.count.forN }} из {{ h.count.total }} {{ ivWord(h.count.total) }}, против — {{ h.count.againstN }}. Проверьте цитаты «за» и «против».</span>
                               </div>
-                              <p class="why">{{ h.rationale }}</p>
+                              <div v-if="h.unquoted?.length" class="callout">
+                <span class="neq">≠</span>
+                <span>Модель упоминает {{ unq(h) }}, но цитат оттуда по этой гипотезе нет — довод не проверить по отчёту.</span>
+              </div>
+              <p class="why">{{ h.rationale }}</p>
                               <div class="cols">
                                 <div>
                                   <div class="col-h"><span class="badge b-supported">За</span><span class="mono">{{ h.support.length }} {{ qUnit(h.support.length) }}<template v-if="h.support.length"> · И{{ ivList(h.support).join(', И') }}</template></span></div>
@@ -269,6 +306,7 @@ function exportMd() {
                   </div>
                   <div class="legend">
                     <span><span class="mk-c for">+</span>за</span><span><span class="mk-c against">−</span>против</span><span><span class="mk-c both">±</span>и за, и против</span><span><span class="mk-c none">·</span>не говорили</span>
+                    <p class="rule">Вердикт ставит модель. Код считает интервью с цитатами «за» и «против»: подтверждается — если «за» больше половины и вдвое больше, чем «против». Не сходится — стоит ≠.</p>
                   </div>
                 </div>
               </div>
@@ -288,11 +326,11 @@ function exportMd() {
                 <div v-else class="frame">
                   <table class="tt">
                     <template v-for="(t, i) in run.themes" :key="t.id">
-                      <tr class="th-row" @click="themeState[t.id] = !themeOpen(t, i)">
+                      <tr class="th-row" tabindex="0" :aria-expanded="themeOpen(t, i)" @click="themeState[t.id] = !themeOpen(t, i)" @keydown.enter.self.prevent="themeState[t.id] = !themeOpen(t, i)" @keydown.space.self.prevent="themeState[t.id] = !themeOpen(t, i)">
                         <td class="no">{{ String(i + 1).padStart(2, '0') }}</td>
-                        <td><span class="tl">{{ t.title }}</span><span v-if="t.isSignal" class="sig" title="Встречается меньше чем у трёх респондентов: стоит проверить на следующих интервью">сигнал</span></td>
+                        <td><span class="tl">{{ t.title }}</span><span v-if="t.isSignal" class="sig" title="Встречается в 1–2 интервью: стоит проверить на следующих">сигнал</span></td>
                         <td class="cv"><IvCells :nums="nums" :fn="(n) => themeHas(t, n)" :titles="titles" /></td>
-                        <td class="nq">{{ t.respondentCount }}/{{ interviewTotal }} · {{ t.observations.length }}</td>
+                        <td class="nq"><span>{{ t.respondentCount }} из {{ interviewTotal }} {{ ivWord(interviewTotal) }}</span><span class="meta">{{ t.observations.length }} {{ qUnit(t.observations.length) }}</span></td>
                       </tr>
                       <tr v-if="themeOpen(t, i)" class="det">
                         <td colspan="4">
@@ -319,7 +357,7 @@ function exportMd() {
               </div>
 
               <div v-if="run.unthemed.length" id="s-un" class="block">
-                <div class="block-h"><h2>Не вошло в темы</h2><span class="mono">{{ run.unthemed.length }}</span></div>
+                <div class="block-h"><h2>Без темы</h2><span class="mono">{{ run.unthemed.length }} · проверенные цитаты, которые модель не отнесла ни к одной теме</span></div>
                 <div class="frame" style="padding: 4px 12px">
                   <QuoteItem v-for="o in run.unthemed" :key="o.id" :o="o" :active="opened?.id === o.id" @open="opened = $event" />
                 </div>
@@ -340,7 +378,11 @@ function exportMd() {
   .runview { display: grid; grid-template-columns: minmax(0, 1fr); height: 100%; min-height: 0; min-width: 0; }
   .runview.pane-on { grid-template-columns: minmax(0, 1fr) 420px; }
 }
-@media (max-width: 1240px) { .runview { display: block; } }
+/* 861–1240: панель расшифровки поверх страницы, но каркас тот же — скролл внутри .scroll, шапка и вкладки на месте */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .runview { display: grid; grid-template-columns: minmax(0, 1fr); height: 100%; min-height: 0; min-width: 0; }
+}
+@media (max-width: 860px) { .runview { display: block; } }
 .hide-m { }
 .tabs { display: flex; gap: 2px; height: 40px; flex: none; align-items: stretch; padding: 0 20px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; background: var(--bg); }
 .tabs a { display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--ink-2); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
@@ -356,7 +398,7 @@ function exportMd() {
 .lede { margin-top: 18px; max-width: 75ch; font-size: 15px; line-height: 1.55; }
 .fails { margin: 0; padding-left: 18px; }
 .steps-d { margin-top: 14px; }
-.steps-d summary { cursor: pointer; }
+.steps-d summary { cursor: pointer; padding: 7px 0; }
 .steps-d summary:hover { color: var(--ink); }
 
 /* Матрица гипотеза × интервью */
@@ -364,17 +406,19 @@ function exportMd() {
 .mx { width: 100%; border-collapse: collapse; }
 .mx th { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
 .mx th.iv, .mx td.iv { text-align: center; width: 30px; padding-left: 0; padding-right: 0; }
-.mx td.v { width: 170px; padding-left: 16px; }
+.mx th.v, .mx td.v { width: 210px; min-width: 210px; padding-left: 12px; }
 .mx .sub { display: block; font: 12px var(--mono); color: var(--ink-3); margin-top: 3px; }
+.mx .sub.neq { color: var(--warn); }
 .mx td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .mx tr:last-child td { border-bottom: 0; }
-.mx tbody tr { cursor: pointer; } .mx tbody tr:hover td { background: var(--hover); }
+.mx tr.h-row { cursor: pointer; } .mx tr.h-row:hover td { background: var(--hover); }
 .mx .code { font: 500 12px var(--mono); color: var(--ink-3); width: 40px; }
 .mx td.iv :deep(.mk-c) { width: 22px; height: 22px; font-size: 13px; }
 .neq { font: 12px var(--mono); color: var(--warn); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 12px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--ink-3); background: var(--bg); }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend .mk-c { width: 18px; height: 18px; font-size: 11px; }
+.legend .rule { flex: 0 0 100%; margin: 2px 0 0; font: 12.5px/1.5 var(--sans); color: var(--ink-2); max-width: 90ch; }
 
 /* Гипотезы: раскрытие под строкой таблицы */
 .mx tr.h-row:focus-visible { outline: 2px solid var(--sel); outline-offset: -2px; }
@@ -393,13 +437,15 @@ function exportMd() {
 .tt { width: 100%; border-collapse: collapse; }
 .tt td { border-bottom: 1px solid var(--line); padding: 12px; vertical-align: top; }
 .tt tr.th-row { cursor: pointer; } .tt tr.th-row:hover td { background: var(--hover); }
+.tt tr.th-row:focus-visible { outline: 2px solid var(--sel); outline-offset: -2px; }
 .tt .no { font: 12px/1.9 var(--mono); color: var(--ink-3); width: 36px; }
 .tt .tl { font-weight: 550; line-height: 1.4; }
 .tt .cv { width: 1%; white-space: nowrap; }
 .tt .cv :deep(.mk-c) { width: 16px; height: 16px; border-radius: 2px; font-size: 0; }
 .tt .cv :deep(.mk-c.none) { box-shadow: inset 0 0 0 1px var(--line-2); }
-.tt .nq { font: 12px/1.9 var(--mono); color: var(--ink-2); width: 74px; text-align: right; white-space: nowrap; }
-.sig { font: 500 11px/1 var(--mono); color: var(--sel); border: 1px solid var(--sel); border-radius: 3px; padding: 3px 6px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
+.tt .nq { font: 12px/1.5 var(--mono); color: var(--ink-2); width: 130px; text-align: right; white-space: nowrap; padding-top: 14px; }
+.tt .nq > span { display: block; }
+.sig { font: 500 11px/1 var(--mono); color: var(--warn); background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); border-radius: 3px; padding: 3px 6px; margin-left: 8px; vertical-align: 1px; white-space: nowrap; }
 .tt tr.det td { padding: 0 12px 16px 48px; }
 .tt tr.det .desc { color: var(--ink-2); max-width: 75ch; margin-bottom: 8px; }
 .tt tr:last-child td { border-bottom: 0; }
@@ -424,7 +470,7 @@ function exportMd() {
   .mx td.code { display: none; }
   .mx td.txt { flex: 0 0 100%; margin-bottom: 8px; }
   .mx td.iv { width: auto; }
-  .mx td.v { width: auto; margin-left: auto; text-align: right; padding-left: 0; }
+  .mx td.v { width: auto; min-width: 0; margin-left: auto; text-align: right; padding-left: 0; }
   .mx tr.h-det { display: block; padding: 0 12px 14px; }
   .mx tr.h-det td { display: block; padding: 0; }
 }

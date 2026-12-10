@@ -52,13 +52,15 @@ export interface HypothesisView {
   code: string; text: string; verdict: Verdict; rationale: string;
   /** Счёт по цитатам считает код; mismatch — вердикт модели с ним не сходится. */
   count: { forN: number; againstN: number; total: number; mismatch: boolean };
+  /** Номера интервью, которые модель упомянула в обосновании, но цитат оттуда к гипотезе нет. */
+  unquoted: number[];
   support: ObservationView[]; refute: ObservationView[];
 }
 
 export interface RunReport {
   id: string; status: RunStatus; provider: string; model: string; error: string | null;
   createdAt: string; finishedAt: string | null;
-  study: { id: string; title: string; goal: string | null };
+  study: { id: string; title: string; goal: string | null; isDemo: boolean };
   steps: RunStep[]; themes: Theme[]; hypotheses: HypothesisView[];
   unthemed: ObservationView[]; rejected: ObservationView[];
   stats: {
@@ -72,11 +74,36 @@ export function errorText(e: unknown): string {
   const err = e as { data?: { message?: unknown }; statusCode?: number; message?: string };
   // 502–504 отдаёт прокси, когда API не поднят: его текст «Bad Gateway» человеку ничего не скажет
   if (!err?.statusCode || [502, 503, 504].includes(err.statusCode)) return 'Сервер не отвечает. Проверьте, что API запущен, и попробуйте ещё раз.';
+  if (err.statusCode >= 500) return 'Ошибка на сервере. Попробуйте ещё раз через минуту.';
   const m = err?.data?.message;
-  if (typeof m === 'string') return m;
+  if (typeof m === 'string') return m.replace(/^Прогон/, 'Разбор');
   if (Array.isArray(m)) return m.join('; ');
   return err?.message ?? 'Что-то пошло не так';
 }
+
+export const isNotFound = (e: unknown) => (e as { statusCode?: number } | null)?.statusCode === 404;
+
+// Исследования, созданные в этом браузере. Это не защита, а чтобы проверяющие на общем стенде не видели чужие
+// исследования: сервер отдаёт всё подряд, список просто фильтруется по id из localStorage.
+const MY_KEY = 'my-studies';
+export const myStudies = {
+  get: (): string[] => {
+    if (!import.meta.client) return [];
+    try { return JSON.parse(localStorage.getItem(MY_KEY) ?? '[]') as string[]; } catch { return []; }
+  },
+  add: (id: string) => {
+    try { localStorage.setItem(MY_KEY, JSON.stringify([...new Set([...myStudies.get(), id])])); } catch { /* приватный режим */ }
+  },
+  remove: (id: string) => {
+    try { localStorage.setItem(MY_KEY, JSON.stringify(myStudies.get().filter((x) => x !== id))); } catch { /* приватный режим */ }
+  },
+};
+
+/** Демо и исследования из этого браузера. */
+export const visibleStudies = (list: StudyListItem[] | null | undefined) => {
+  const mine = myStudies.get();
+  return list?.filter((s) => s.isDemo || mine.includes(s.id));
+};
 
 export const api = <T>(path: string, opts: Parameters<typeof $fetch>[1] = {}) => $fetch<T>(`/api${path}`, opts as never);
 

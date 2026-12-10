@@ -26,6 +26,7 @@ async function submit() {
       method: 'POST',
       body: { title: title.value, goal: goal.value || undefined, hypotheses: hypotheses.value },
     });
+    myStudies.add(s.id);
     await navigateTo(`/studies/${s.id}`);
   } catch (e) {
     error.value = errorText(e);
@@ -44,8 +45,8 @@ async function submit() {
         <form class="block stack" style="--gap: 22px" @submit.prevent="submit">
           <div>
             <label for="title">Название</label>
-            <input id="title" v-model="title" type="text" placeholder="Например: онбординг в мобильном банке" maxlength="200" />
-            <p v-if="titleError" class="field-error">{{ titleError }}</p>
+            <input id="title" v-model="title" type="text" placeholder="Например: онбординг в мобильном банке" maxlength="200" :aria-invalid="!!titleError" :aria-describedby="titleError ? 'title-err' : undefined" :class="{ invalid: titleError }" />
+            <p v-if="titleError" id="title-err" class="field-error">{{ titleError }}</p>
           </div>
 
           <div>
@@ -56,7 +57,7 @@ async function submit() {
 
           <div>
             <label for="hyp">Гипотезы <span class="meta">— по одной на строку, до 10</span></label>
-            <textarea id="hyp" v-model="hypothesesText" rows="5" placeholder="Школьники бросают подготовку из-за скуки, а не из-за сложности&#10;Решение о платном курсе принимают родители" />
+            <textarea id="hyp" v-model="hypothesesText" rows="5" placeholder="Например: школьники бросают подготовку из-за скуки, а не из-за сложности&#10;Решение о платном курсе принимают родители" />
             <p class="hint">
               По каждой гипотезе будет вердикт и цитаты «за» и «против».
               <template v-if="hypotheses.length">Распознано: {{ hypotheses.length }}.</template>

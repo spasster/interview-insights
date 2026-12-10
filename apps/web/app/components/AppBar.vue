@@ -29,5 +29,9 @@ defineProps<{ crumbs: { text: string; to?: string }[] }>();
 @media (max-width: 860px) {
   .bar { position: sticky; top: 0; z-index: 10; padding: 0 16px; }
   .mob-theme { display: grid; }
+  /* Крошка не сжимается в ноль: на узком экране это «← Назад» */
+  .crumb-link { flex: none; font-size: 0; padding: 8px 0; }
+  .crumb-link::before { content: '← Назад'; font-size: 14px; }
+  .crumb-link + .mono { display: none; }
 }
 </style>

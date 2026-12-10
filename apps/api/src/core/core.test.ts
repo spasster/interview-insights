@@ -8,7 +8,7 @@ import { prepareInterview } from './prepare.js';
 import { guessInterviewer } from './speakers.js';
 import { normalize, verifyQuote } from './quotes.js';
 import { InputError, type Turn } from './types.js';
-import { countVerdict, stripRefs } from './verdict.js';
+import { countVerdict, stripRefs, unquotedMentions } from './verdict.js';
 
 const DEMO = join(import.meta.dirname, '../../../../demo/disco-ege/interviews');
 const demoFiles = readdirSync(DEMO).filter((f) => f.endsWith('.txt'));
@@ -213,7 +213,19 @@ describe('stripRefs', () => {
   it('убирает внутренние id наблюдений из текста модели', () => {
     expect(stripRefs('решают подряд (o5, o73, o38), и просят (o83). Исключения: И3 (o53).')).toBe('решают подряд, и просят. Исключения: И3.');
   });
+  it('ловит id с кириллической «о»', () => {
+    expect(stripRefs('живой соперник бодрит (о30, о41, о78), И3 готов')).toBe('живой соперник бодрит, И3 готов');
+  });
   it('не трогает обычные скобки', () => {
     expect(stripRefs('родители (мама) платят (до 250 руб.)')).toBe('родители (мама) платят (до 250 руб.)');
+  });
+});
+
+describe('unquotedMentions', () => {
+  it('находит интервью, упомянутые в обосновании без цитат', () => {
+    expect(unquotedMentions('И1, И2 и И5 называют маму. И4 готов платить сам, И2 тоже.', [1, 2, 5])).toEqual([4]);
+  });
+  it('не путает И10 с И1 и не ловит «И» внутри слова', () => {
+    expect(unquotedMentions('У И10 так. ВИ3 — не ссылка.', [1])).toEqual([10]);
   });
 });

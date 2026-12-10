@@ -59,6 +59,11 @@ function drop(e: DragEvent) {
     <label
       class="zone"
       :class="{ over, disabled: slots <= 0 }"
+      role="button"
+      :tabindex="slots <= 0 ? -1 : 0"
+      :aria-disabled="slots <= 0"
+      @keydown.enter.self.prevent="input?.click()"
+      @keydown.space.self.prevent="input?.click()"
       @dragover.prevent="over = true"
       @dragleave="over = false"
       @drop.prevent="drop"
@@ -90,6 +95,7 @@ function drop(e: DragEvent) {
   cursor: pointer; font-weight: 400; background: var(--card); color: var(--ink-2);
 }
 .zone strong { color: var(--ink); font-weight: 600; }
+.zone:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; border-color: var(--sel); }
 .zone:hover, .zone.over { border-color: var(--sel); background: var(--sel-soft); }
 .zone.disabled { cursor: not-allowed; color: var(--ink-3); }
 .files { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }

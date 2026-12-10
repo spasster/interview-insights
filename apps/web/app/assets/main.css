@@ -2,16 +2,16 @@
    Цвет только у статусов и у выбранного. Тема: по системе, явный выбор — атрибут data-theme на <html>. */
 :root {
   --bg: #fcfbf8; --side: #f3f1ec; --card: #ffffff; --hover: rgba(40, 30, 10, .045);
-  --ink: #1b1a17; --ink-2: #5d5a52; --ink-3: #8d897f; --line: #e6e2d9; --line-2: #d3cec2;
+  --ink: #1b1a17; --ink-2: #5d5a52; --ink-3: #6b675e; --line: #e6e2d9; --line-2: #d3cec2;
   --btn: #1b1a17; --btn-ink: #fcfbf8; --sel: #b8502b; --sel-soft: #f6e6dc;
-  --ok: #2f7643; --ok-soft: #e3efe3; --bad: #b2392a; --bad-soft: #f6e2dd; --warn: #9c650b; --warn-soft: #f5ead2; --mark: #f3d892;
+  --ok: #2f7643; --ok-soft: #e3efe3; --bad: #b2392a; --bad-soft: #f6e2dd; --warn: #875708; --warn-soft: #f5ead2; --mark: #f3d892;
   --sans: 'Golos Text Variable', 'Golos Text', system-ui, sans-serif; --mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --bg: #181715; --side: #121110; --card: #201f1c; --hover: rgba(255, 245, 225, .05);
-    --ink: #edeae3; --ink-2: #aaa59a; --ink-3: #79746a; --line: #2d2b27; --line-2: #403d37;
+    --ink: #edeae3; --ink-2: #aaa59a; --ink-3: #9a958a; --line: #2d2b27; --line-2: #403d37;
     --btn: #edeae3; --btn-ink: #181715; --sel: #e48a62; --sel-soft: #3a2a21;
     --ok: #8cc79a; --ok-soft: #1f3124; --bad: #ee8e7c; --bad-soft: #3b2420; --warn: #e3b562; --warn-soft: #362c18; --mark: #5f4a1c;
     color-scheme: dark;
@@ -19,7 +19,7 @@
 }
 :root[data-theme='dark'] {
   --bg: #181715; --side: #121110; --card: #201f1c; --hover: rgba(255, 245, 225, .05);
-  --ink: #edeae3; --ink-2: #aaa59a; --ink-3: #79746a; --line: #2d2b27; --line-2: #403d37;
+  --ink: #edeae3; --ink-2: #aaa59a; --ink-3: #9a958a; --line: #2d2b27; --line-2: #403d37;
   --btn: #edeae3; --btn-ink: #181715; --sel: #e48a62; --sel-soft: #3a2a21;
   --ok: #8cc79a; --ok-soft: #1f3124; --bad: #ee8e7c; --bad-soft: #3b2420; --warn: #e3b562; --warn-soft: #362c18; --mark: #5f4a1c;
   color-scheme: dark;
@@ -45,7 +45,7 @@ a { color: inherit; text-decoration: none; }
 .btn.primary { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
 .btn.primary:hover:not(:disabled) { background: var(--btn); opacity: .9; }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
-.btn.small { height: 28px; padding: 0 10px; font-size: 13px; }
+.btn.small { height: 32px; padding: 0 10px; font-size: 13px; }
 .icon { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 4px; color: var(--ink-2); flex: none; }
 .icon:hover { background: var(--hover); color: var(--ink); }
 .link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -86,6 +86,7 @@ input[type='text'], input[type='password'], textarea, select {
 select { width: auto; padding: 3px 6px; font-size: 13px; }
 textarea { resize: vertical; min-height: 90px; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--sel); }
+input[aria-invalid='true'], input.invalid { border-color: var(--bad); }
 .hint { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
 .field-error { font-size: 13px; color: var(--bad); margin-top: 6px; }
 
@@ -102,6 +103,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--s
 .lst > :last-child { border-bottom: 0; }
 .lst a:hover, a.lst-row:hover { background: var(--hover); }
 ul.lst, ol.lst { list-style: none; margin: 0; padding: 0; }
+ul.lst.block, ol.lst.block { margin-top: 28px; }
 
 @media (max-width: 860px) {
   .app { grid-template-columns: minmax(0, 1fr); height: auto; }

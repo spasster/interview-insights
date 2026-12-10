@@ -23,11 +23,11 @@ export function countVerdict(
 ): VerdictCount {
   const forN = new Set(support.map((o) => o.interviewId)).size;
   const againstN = new Set(refute.map((o) => o.interviewId)).size;
-  // «Подтверждается» — за больше половины интервью и против не больше одного; «опровергается» — наоборот.
-  const majority = (n: number) => n > total / 2;
+  // «Подтверждается» — за больше половины интервью и минимум вдвое больше, чем против; «опровергается» — наоборот.
+  const clear = (yes: number, no: number) => yes > total / 2 && yes >= 2 * no;
   const mismatch =
-    (verdict === 'supported' && !(majority(forN) && againstN <= 1)) ||
-    (verdict === 'refuted' && !(majority(againstN) && forN <= 1)) ||
+    (verdict === 'supported' && !clear(forN, againstN)) ||
+    (verdict === 'refuted' && !clear(againstN, forN)) ||
     (verdict === 'mixed' && (forN === 0 || againstN === 0)) ||
     (verdict === 'no_data' && forN + againstN >= Math.max(2, Math.ceil(total / 2)));
   return { forN, againstN, total, mismatch };

@@ -190,8 +190,9 @@ describe('countVerdict', () => {
   it('считает разные интервью, а не цитаты', () => {
     expect(countVerdict('mixed', o('a', 'a', 'b'), o('c'), 5)).toEqual({ forN: 2, againstN: 1, total: 5, mismatch: false });
   });
-  it('«подтверждается» — за больше половины интервью и против не больше одного', () => {
+  it('«подтверждается» — за больше половины интервью и минимум вдвое больше, чем против', () => {
     expect(countVerdict('supported', o('a', 'b', 'c'), o('d'), 5).mismatch).toBe(false);
+    expect(countVerdict('supported', o('a', 'b', 'c', 'd'), o('d', 'e'), 5).mismatch).toBe(false);
     expect(countVerdict('supported', o('a', 'b', 'c'), o('d', 'e'), 5).mismatch).toBe(true);
     expect(countVerdict('supported', o('a', 'b'), [], 5).mismatch).toBe(true);
     expect(countVerdict('supported', o('a'), o('b', 'c'), 5).mismatch).toBe(true);

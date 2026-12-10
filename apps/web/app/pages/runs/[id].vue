@@ -92,24 +92,22 @@ const lede = computed(() => {
   return parts.join(' ');
 });
 
-// Гипотезы-аккордеоны: открыта первая и те, где вердикт расходится со счётом
-const accState = ref<Record<string, boolean>>({});
-const isOpen = (h: HypothesisView, i: number) => accState.value[h.code] ?? (i === 0 || h.count.mismatch);
-const toggleAcc = (h: HypothesisView, i: number) => (accState.value[h.code] = !isOpen(h, i));
+// Строки гипотез раскрываются независимо: состояние — по коду гипотезы
+const hypState = ref<Record<string, boolean>>({});
+const hypOpen = (h: HypothesisView) => !!hypState.value[h.code];
+const toggleHyp = (h: HypothesisView) => (hypState.value[h.code] = !hypState.value[h.code]);
 const themeState = ref<Record<string, boolean>>({});
 const themeOpen = (t: Theme, i: number) => themeState.value[t.id] ?? i === 0;
 
 const sections = computed(() => [
   { id: 's-sum', text: 'Сводка', n: '' },
-  { id: 's-hyp', text: 'Гипотезы', n: run.value?.hypotheses.length ?? 0, show: !!run.value?.hypotheses.length },
   { id: 's-themes', text: 'Темы', n: run.value?.themes.length ?? 0, show: true },
   { id: 's-rej', text: 'Отброшено', n: run.value?.rejected.length ?? 0, show: !!run.value?.rejected.length },
   { id: 's-un', text: 'Не вошло', n: run.value?.unthemed.length ?? 0, show: !!run.value?.unthemed.length },
 ].filter((s) => s.show !== false));
 const current = ref('s-sum');
-function go(sec: string, hypCode?: string) {
-  if (hypCode) accState.value[hypCode] = true;
-  nextTick(() => document.getElementById(hypCode ? `hyp-${hypCode}` : sec)?.scrollIntoView({ block: 'start' }));
+function go(sec: string) {
+  nextTick(() => document.getElementById(sec)?.scrollIntoView({ block: 'start' }));
 }
 let io: IntersectionObserver | undefined;
 function observeSections() {
@@ -126,23 +124,16 @@ watch([hasReport, ready], async ([has, rd]) => {
   if (!has || !rd) return;
   await nextTick();
   observeSections();
-  openFirst();
 }, { immediate: true });
 onUnmounted(() => io?.disconnect());
 
-// Цитата → расшифровка рядом с отчётом. На широком экране при первом открытии показываем первую цитату, как в образце.
+// Цитата → расшифровка рядом с отчётом. Закрыта, пока не кликнули по цитате.
 const opened = ref<ObservationView | null>(null);
 const allObs = computed(() => {
   const r = run.value;
   if (!r) return [];
   return [...r.hypotheses.flatMap((h) => [...h.support, ...h.refute]), ...r.themes.flatMap((t) => t.observations), ...r.unthemed];
 });
-let autoOpened = false;
-function openFirst() {
-  if (autoOpened || !import.meta.client || window.innerWidth <= 1240) return;
-  autoOpened = true;
-  opened.value = allObs.value.find((o) => o.interview && o.turnIndex !== null) ?? null;
-}
 function openIv(n: number) {
   const o = allObs.value.find((x) => x.interview?.n === n && x.turnIndex !== null);
   if (o) opened.value = o;
@@ -188,14 +179,9 @@ function exportMd() {
               <div class="facts">
                 <span :class="RUN_STATUS[run.status].cls">● {{ RUN_STATUS[run.status].text }}</span>
                 <span>{{ dateTime(run.createdAt) }}</span>
-                <template v-if="hasReport">
-                  <span><b>{{ interviewTotal }}</b> {{ ivWord(interviewTotal) }}</span>
-                  <span><b>{{ run.stats.exact + run.stats.fuzzy }}/{{ run.stats.observations }}</b> цитат найдены в расшифровках<template v-if="run.stats.fuzzy"> ({{ run.stats.fuzzy }} с мелкими расхождениями)</template></span>
-                  <span><b>{{ run.stats.rejected }}</b> {{ plural(run.stats.rejected, ['отброшена', 'отброшены', 'отброшено']) }}</span>
-                </template>
-                <span v-if="run.status !== 'queued'">{{ run.model }}<template v-if="hasReport"> · {{ run.stats.llmCalls }} {{ plural(run.stats.llmCalls, ['вызов', 'вызова', 'вызовов']) }} · ${{ run.stats.costUsd.toFixed(2) }}</template><template v-if="duration"> · {{ duration }}</template></span>
+                <span v-if="hasReport"><b>{{ run.stats.exact + run.stats.fuzzy }} из {{ run.stats.observations }}</b> цитат найдены в расшифровках<template v-if="run.stats.rejected">, {{ run.stats.rejected }} {{ plural(run.stats.rejected, ['отброшена', 'отброшены', 'отброшено']) }}</template></span>
+                <span v-if="run.status !== 'queued'">{{ run.model }}</span>
               </div>
-              <p v-if="hasReport && run.stats.llmFailedCalls" class="meta" style="margin-top: 6px">{{ run.stats.llmFailedCalls }} {{ plural(run.stats.llmFailedCalls, ['вызов', 'вызова', 'вызовов']) }} с ошибкой, повтор прошёл</p>
               <p v-if="error" class="field-error">Обновление не пришло: {{ errorText(error) }}. Пробую ещё раз.</p>
             </header>
 
@@ -232,7 +218,7 @@ function exportMd() {
               <p v-if="lede" class="lede">{{ lede }}</p>
 
               <div v-if="run.hypotheses.length" class="block">
-                <div class="block-h"><h2>Гипотезы × интервью</h2><span class="mono">кто высказался за и против — посчитано кодом по цитатам</span></div>
+                <div class="block-h"><h2>Гипотезы × интервью</h2><span class="mono">кто высказался за и против — посчитано кодом по цитатам · клик по строке раскрывает цитаты</span></div>
                 <div class="frame">
                   <div class="xscroll">
                     <table class="mx">
@@ -244,15 +230,40 @@ function exportMd() {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr v-for="h in run.hypotheses" :key="h.code" :style="{ '--n': nums.length }" @click="go('s-hyp', h.code)">
-                          <td class="code">{{ h.code }}</td>
-                          <td class="txt">{{ h.text }}<span class="sub">за {{ h.count.forN }} · против {{ h.count.againstN }} из {{ h.count.total }}</span></td>
-                          <td v-for="n in nums" :key="n" class="iv"><IvCells :nums="[n]" :fn="(k) => side(h, k)" :titles="titles" /></td>
-                          <td class="v">
-                            <span class="badge" :class="`b-${h.verdict}`">{{ VERDICT_BADGE[h.verdict] }}</span>
-                            <span v-if="h.count.mismatch" class="sub neq" title="Вердикт поставила модель, а счёт посчитан кодом по цитатам. Они не сходятся — перепроверьте вручную">≠ не сходится со счётом</span>
-                          </td>
-                        </tr>
+                        <template v-for="h in run.hypotheses" :key="h.code">
+                          <tr :id="`hyp-${h.code}`" class="h-row" :class="{ open: hypOpen(h) }" tabindex="0" :aria-expanded="hypOpen(h)" @click="toggleHyp(h)" @keydown.enter.self="toggleHyp(h)" @keydown.space.self.prevent="toggleHyp(h)">
+                            <td class="code">{{ h.code }}</td>
+                            <td class="txt">{{ h.text }}</td>
+                            <td v-for="n in nums" :key="n" class="iv"><IvCells :nums="[n]" :fn="(k) => side(h, k)" :titles="titles" /></td>
+                            <td class="v">
+                              <span class="badge" :class="`b-${h.verdict}`">{{ VERDICT_BADGE[h.verdict] }}</span>
+                              <span v-if="h.count.mismatch" class="sub neq" title="Вердикт поставила модель, а счёт посчитан кодом по цитатам. Они не сходятся — перепроверьте вручную">≠ не сходится со счётом</span>
+                            </td>
+                          </tr>
+                          <tr v-if="hypOpen(h)" class="h-det">
+                            <td :colspan="nums.length + 3">
+                              <div class="count">
+                                <span>За — <b>{{ h.count.forN }} {{ ivWord(h.count.forN) }} из {{ h.count.total }}</b>, против — <b>{{ h.count.againstN }}</b></span>
+                                <span class="mono">счёт кода</span>
+                              </div>
+                              <div v-if="h.count.mismatch" class="callout">
+                                <span class="neq">≠</span>
+                                <span><b>Вердикт расходится со счётом.</b> Модель: «{{ VERDICT[h.verdict].text }}», а по цитатам за — {{ h.count.forN }} из {{ h.count.total }} {{ ivWord(h.count.total) }}, против — {{ h.count.againstN }}. Проверьте цитаты «за» и «против».</span>
+                              </div>
+                              <p class="why">{{ h.rationale }}</p>
+                              <div class="cols">
+                                <div>
+                                  <div class="col-h"><span class="badge b-supported">За</span><span class="mono">{{ h.support.length }} {{ qUnit(h.support.length) }}<template v-if="h.support.length"> · И{{ ivList(h.support).join(', И') }}</template></span></div>
+                                  <QuoteList :obs="h.support" :active-id="opened?.id" @open="opened = $event" />
+                                </div>
+                                <div>
+                                  <div class="col-h"><span class="badge b-refuted">Против</span><span class="mono">{{ h.refute.length }} {{ qUnit(h.refute.length) }}<template v-if="h.refute.length"> · И{{ ivList(h.refute).join(', И') }}</template></span></div>
+                                  <QuoteList :obs="h.refute" :active-id="opened?.id" @open="opened = $event" />
+                                </div>
+                              </div>
+                            </td>
+                          </tr>
+                        </template>
                       </tbody>
                     </table>
                   </div>
@@ -263,43 +274,13 @@ function exportMd() {
               </div>
 
               <details class="block steps-d">
-                <summary class="mono">шаги разбора</summary>
+                <summary class="mono">Шаги разбора и расход</summary>
+                <p class="meta" style="margin-top: 10px">
+                  {{ interviewTotal }} {{ ivWord(interviewTotal) }} · {{ run.stats.llmCalls }} {{ plural(run.stats.llmCalls, ['вызов', 'вызова', 'вызовов']) }} модели · ${{ run.stats.costUsd.toFixed(2) }}<template v-if="duration"> · {{ duration }}</template>
+                  <template v-if="run.stats.llmFailedCalls"> · {{ run.stats.llmFailedCalls }} {{ plural(run.stats.llmFailedCalls, ['вызов', 'вызова', 'вызовов']) }} с ошибкой, повтор прошёл</template>
+                </p>
                 <div style="margin-top: 10px"><RunSteps :steps="run.steps" /></div>
               </details>
-
-              <div v-if="run.hypotheses.length" id="s-hyp" class="block">
-                <div class="block-h"><h2>Гипотезы</h2><span class="mono">{{ run.hypotheses.length }}</span></div>
-                <div v-for="(h, i) in run.hypotheses" :id="`hyp-${h.code}`" :key="h.code" class="acc" :class="{ open: isOpen(h, i) }">
-                  <button class="acc-h" :aria-expanded="isOpen(h, i)" @click="toggleAcc(h, i)">
-                    <span class="code">{{ h.code }}</span><span class="t">{{ h.text }}</span>
-                    <span class="n">{{ h.count.forN }}/{{ h.count.total }} за · {{ h.count.againstN }}/{{ h.count.total }} против</span>
-                    <span class="badge" :class="`b-${h.verdict}`">{{ VERDICT_BADGE[h.verdict] }}{{ h.count.mismatch ? ' ≠' : '' }}</span>
-                    <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-                  </button>
-                  <div class="acc-b">
-                    <div class="count">
-                      <IvCells :nums="nums" :fn="(n) => side(h, n)" :titles="titles" />
-                      <span>за — <b>{{ h.count.forN }} {{ ivWord(h.count.forN) }} из {{ h.count.total }}</b>, против — <b>{{ h.count.againstN }}</b></span>
-                      <span class="mono">счёт кода</span>
-                    </div>
-                    <div v-if="h.count.mismatch" class="callout">
-                      <span class="neq">≠</span>
-                      <span><b>Вердикт расходится со счётом.</b> Модель: «{{ VERDICT[h.verdict].text }}», а по цитатам за — {{ h.count.forN }} из {{ h.count.total }} {{ ivWord(h.count.total) }}, против — {{ h.count.againstN }}. Проверьте цитаты «за» и «против».</span>
-                    </div>
-                    <p class="why">{{ h.rationale }}</p>
-                    <div class="cols">
-                      <div>
-                        <div class="col-h"><span class="badge b-supported">За</span><span class="mono">{{ h.support.length }} {{ qUnit(h.support.length) }}<template v-if="h.support.length"> · И{{ ivList(h.support).join(', И') }}</template></span></div>
-                        <QuoteList :obs="h.support" :active-id="opened?.id" @open="opened = $event" />
-                      </div>
-                      <div>
-                        <div class="col-h"><span class="badge b-refuted">Против</span><span class="mono">{{ h.refute.length }} {{ qUnit(h.refute.length) }}<template v-if="h.refute.length"> · И{{ ivList(h.refute).join(', И') }}</template></span></div>
-                        <QuoteList :obs="h.refute" :active-id="opened?.id" @open="opened = $event" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
 
               <div id="s-themes" class="block">
                 <div class="block-h"><h2>Темы</h2><span class="mono">{{ run.themes.length }} · тема из 1–2 интервью — сигнал</span></div>
@@ -316,7 +297,7 @@ function exportMd() {
                       <tr v-if="themeOpen(t, i)" class="det">
                         <td colspan="4">
                           <p class="desc">{{ t.description }}</p>
-                          <QuoteList :obs="t.observations" show-type :active-id="opened?.id" @open="opened = $event" />
+                          <QuoteList :obs="t.observations" :active-id="opened?.id" @open="opened = $event" />
                         </td>
                       </tr>
                     </template>
@@ -340,7 +321,7 @@ function exportMd() {
               <div v-if="run.unthemed.length" id="s-un" class="block">
                 <div class="block-h"><h2>Не вошло в темы</h2><span class="mono">{{ run.unthemed.length }}</span></div>
                 <div class="frame" style="padding: 4px 12px">
-                  <QuoteItem v-for="o in run.unthemed" :key="o.id" :o="o" show-type :active="opened?.id === o.id" @open="opened = $event" />
+                  <QuoteItem v-for="o in run.unthemed" :key="o.id" :o="o" :active="opened?.id === o.id" @open="opened = $event" />
                 </div>
               </div>
             </template>
@@ -350,18 +331,6 @@ function exportMd() {
     </div>
 
     <TranscriptPanel v-if="opened" :o="opened" :interviews="interviews" @close="opened = null" @open-iv="openIv" />
-
-    <!-- «В отчёте» в сайдбаре -->
-    <Teleport v-if="ready && hasReport && run" to="#side-report">
-      <div class="label nav-h">В отчёте</div>
-      <nav class="nav" aria-label="В отчёте">
-        <a v-for="h in run.hypotheses" :key="h.code" :href="`#hyp-${h.code}`" @click.prevent="go('s-hyp', h.code)">
-          <span class="dot" :class="`b-${h.verdict}`" /><span class="t">{{ h.code }} · {{ h.text }}</span>
-        </a>
-        <a href="#s-themes" @click.prevent="go('s-themes')"><span class="t">Темы</span><span class="c">{{ run.themes.length }}</span></a>
-        <a v-if="run.rejected.length" href="#s-rej" @click.prevent="go('s-rej')"><span class="t">Отброшено</span><span class="c">{{ run.rejected.length }}</span></a>
-      </nav>
-    </Teleport>
   </div>
 </template>
 
@@ -382,6 +351,8 @@ function exportMd() {
 .facts { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 14px; font: 12px/1.6 var(--mono); color: var(--ink-2); }
 .facts > span + span::before { content: '·'; margin: 0 10px; color: var(--ink-3); }
 .facts b { color: var(--ink); font-weight: 500; }
+/* На узком экране строка переносится, и точка-разделитель повисала в начале строки */
+@media (max-width: 640px) { .facts { gap: 4px 14px; } .facts > span + span::before { content: none; } }
 .lede { margin-top: 18px; max-width: 75ch; font-size: 15px; line-height: 1.55; }
 .fails { margin: 0; padding-left: 18px; }
 .steps-d { margin-top: 14px; }
@@ -405,23 +376,16 @@ function exportMd() {
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend .mk-c { width: 18px; height: 18px; font-size: 11px; }
 
-/* Гипотезы: строки-аккордеоны */
-.acc { border: 1px solid var(--line); border-radius: 6px; background: var(--card); scroll-margin-top: 12px; }
-.acc + .acc { margin-top: 8px; }
-.acc-h { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto 20px; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; }
-.acc-h:hover { background: var(--hover); }
-.acc-h .code { font: 500 12px var(--mono); color: var(--ink-3); }
-.acc-h .t { font-weight: 550; font-size: 14.5px; line-height: 1.4; }
-.acc-h .n { font: 12px var(--mono); color: var(--ink-2); white-space: nowrap; }
-.chev { transition: transform .15s; color: var(--ink-3); }
-.acc.open .chev { transform: rotate(90deg); }
-.acc-b { display: none; padding: 4px 14px 16px 66px; border-top: 1px solid var(--line); }
-.acc.open .acc-b { display: block; }
+/* Гипотезы: раскрытие под строкой таблицы */
+.mx tr.h-row:focus-visible { outline: 2px solid var(--sel); outline-offset: -2px; }
+.mx tr.h-row.open td { border-bottom-color: transparent; }
+.mx tr.h-det td { padding: 0 16px 18px 52px; background: var(--card); }
+.mx tr.h-det { scroll-margin-top: 12px; }
 .why { margin-top: 12px; max-width: 75ch; }
 .callout { margin-top: 12px; display: flex; gap: 10px; padding: 10px 12px; border-radius: 4px; background: var(--warn-soft); font-size: 13.5px; }
 .callout b { color: var(--warn); }
 .callout .neq { font-size: 15px; line-height: 1.3; }
-.count { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; }
+.count { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13.5px; }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 16px; }
 .col-h { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
 
@@ -450,11 +414,7 @@ function exportMd() {
 @media (max-width: 860px) {
   .hide-m { display: none; }
   .tabs { position: sticky; top: 52px; z-index: 10; padding: 0 8px; }
-  [id^='s-'], .acc { scroll-margin-top: 104px; }
-  .acc-h { grid-template-columns: 30px minmax(0, 1fr) 16px; gap: 6px 10px; }
-  .acc-h .badge, .acc-h .n { grid-column: 2; justify-self: start; }
-  .acc-h .chev { grid-row: 1; grid-column: 3; }
-  .acc-b { padding: 4px 14px 16px 14px; }
+  [id^='s-'], .h-row { scroll-margin-top: 104px; }
   .cols { grid-template-columns: 1fr; }
   .tt .cv { display: none; }
   .tt tr.det td { padding-left: 12px; }
@@ -465,5 +425,7 @@ function exportMd() {
   .mx td.txt { flex: 0 0 100%; margin-bottom: 8px; }
   .mx td.iv { width: auto; }
   .mx td.v { width: auto; margin-left: auto; text-align: right; padding-left: 0; }
+  .mx tr.h-det { display: block; padding: 0 12px 14px; }
+  .mx tr.h-det td { display: block; padding: 0; }
 }
 </style>

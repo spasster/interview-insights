@@ -8,7 +8,7 @@ import { prepareInterview } from './prepare.js';
 import { guessInterviewer } from './speakers.js';
 import { normalize, verifyQuote } from './quotes.js';
 import { InputError, type Turn } from './types.js';
-import { countVerdict } from './verdict.js';
+import { countVerdict, stripRefs } from './verdict.js';
 
 const DEMO = join(import.meta.dirname, '../../../../demo/disco-ege/interviews');
 const demoFiles = readdirSync(DEMO).filter((f) => f.endsWith('.txt'));
@@ -206,5 +206,14 @@ describe('countVerdict', () => {
   it('«мало данных» при цитатах из половины интервью — расхождение', () => {
     expect(countVerdict('no_data', o('a'), [], 5).mismatch).toBe(false);
     expect(countVerdict('no_data', o('a', 'b', 'c'), [], 5).mismatch).toBe(true);
+  });
+});
+
+describe('stripRefs', () => {
+  it('убирает внутренние id наблюдений из текста модели', () => {
+    expect(stripRefs('решают подряд (o5, o73, o38), и просят (o83). Исключения: И3 (o53).')).toBe('решают подряд, и просят. Исключения: И3.');
+  });
+  it('не трогает обычные скобки', () => {
+    expect(stripRefs('родители (мама) платят (до 250 руб.)')).toBe('родители (мама) платят (до 250 руб.)');
   });
 });

@@ -3,7 +3,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import type { Queue } from 'bullmq';
 import { timingSafeEqual } from 'node:crypto';
 import type { Turn } from '../core/types.js';
-import { countVerdict } from '../core/verdict.js';
+import { countVerdict, stripRefs } from '../core/verdict.js';
 import { env } from '../env.js';
 import { createProvider } from '../llm/factory.js';
 import { Pipeline } from '../pipeline/pipeline.js';
@@ -140,7 +140,7 @@ export class RunsService {
             code: h.hypothesis.code,
             text: h.hypothesis.text,
             verdict: h.verdict,
-            rationale: h.rationale,
+            rationale: stripRefs(h.rationale),
             count: countVerdict(h.verdict, support, refute, interviews.length),
             support: support.map(view),
             refute: refute.map(view),

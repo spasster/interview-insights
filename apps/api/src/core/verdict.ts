@@ -32,3 +32,6 @@ export function countVerdict(
     (verdict === 'no_data' && forN + againstN >= Math.max(2, Math.ceil(total / 2)));
   return { forN, againstN, total, mismatch };
 }
+
+/** Модель ссылается на наблюдения внутренними id «(o5, o73)» — читателю отчёта они ничего не говорят. */
+export const stripRefs = (text: string) => text.replace(/\s*\((?:\s*o\d+\s*,?)+\)/g, '');

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Сайдбар: список исследований из GET /studies; у открытого — ссылки на отчёт и на интервью. Страница отчёта добавляет «В отчёте».
+// Сайдбар: список исследований из GET /studies; у открытого — ссылки на отчёт и на интервью.
 const route = useRoute();
 const { data: studies, refresh } = useAsyncData('studies', () => api<StudyListItem[]>('/studies'), { lazy: true });
 // Открытое исследование ставят страницы исследования и отчёта
@@ -28,7 +28,6 @@ const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].inclu
         </template>
         <div v-if="!studies" class="skeleton" style="margin: 8px; width: 70%" />
       </nav>
-      <div id="side-report" />
       <div class="side-foot"><ThemeToggle /><span class="theme-note">Тема</span><span class="spacer" /><NuxtLink to="/studies/new" class="btn small">Новое</NuxtLink></div>
     </aside>
     <NuxtPage />
@@ -46,13 +45,10 @@ const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].inclu
 
 <style>
 .nav-h { padding: 14px 8px 6px; }
-/* Пункты навигации: общие для app.vue и страницы отчёта (через телепорт в #side-report) */
 .nav a, .nav button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border-radius: 4px; color: var(--ink-2); font-size: 13.5px; line-height: 1.35; }
 .nav a:hover, .nav button:hover { background: var(--hover); color: var(--ink); }
 .nav a.on { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); font-weight: 500; }
 .nav .c { margin-left: auto; font: 11.5px var(--mono); color: var(--ink-3); }
 .nav .sub { padding-left: 22px; }
 .nav .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.nav .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
-.nav .dot.b-supported { color: var(--ok); } .nav .dot.b-refuted { color: var(--bad); } .nav .dot.b-mixed { color: var(--warn); } .nav .dot.b-no_data { color: var(--ink-3); }
 </style>

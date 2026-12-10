@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Цитаты списком: первые три, остальные — по кнопке «Показать ещё N». Порядок — по одной из каждого интервью.
-const props = defineProps<{ obs: ObservationView[]; showType?: boolean; activeId?: string | null }>();
+const props = defineProps<{ obs: ObservationView[]; activeId?: string | null }>();
 const emit = defineEmits<{ open: [o: ObservationView] }>();
 const SHOWN = 3;
 const open = ref(false);
@@ -10,7 +10,7 @@ const shown = computed(() => (open.value ? list.value : list.value.slice(0, SHOW
 
 <template>
   <div>
-    <QuoteItem v-for="o in shown" :key="o.id" :o="o" :show-type="showType" :active="activeId === o.id" @open="emit('open', $event)" />
+    <QuoteItem v-for="o in shown" :key="o.id" :o="o" :active="activeId === o.id" @open="emit('open', $event)" />
     <button v-if="list.length > SHOWN" class="more" @click="open = !open">
       {{ open ? 'Свернуть' : `Показать ещё ${list.length - SHOWN}` }}
     </button>

@@ -19,21 +19,24 @@ const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].inclu
       <div class="label nav-h">Исследования</div>
       <nav class="nav" aria-label="Исследования">
         <template v-for="s in studies ?? []" :key="s.id">
-          <NuxtLink :to="`/studies/${s.id}`" :class="{ on: activeStudy === s.id && route.path.startsWith('/studies/') }">
-            <span class="t">{{ s.title }}</span><span class="c">{{ s.interviewCount }}</span>
+          <NuxtLink :to="`/studies/${s.id}`" :title="`${s.title}: ${s.interviewCount} ${plural(s.interviewCount, ['интервью', 'интервью', 'интервью'])}`">
+            <span class="t">{{ s.title }}</span><span class="c" title="Интервью в исследовании">{{ s.interviewCount }}</span>
           </NuxtLink>
+          <!-- У открытого исследования — две его страницы: что загружено и что получилось -->
           <template v-if="activeStudy === s.id">
-            <NuxtLink v-if="lastReport(s)" :to="`/runs/${lastReport(s)!.id}`" class="sub" :class="{ on: route.params.id === lastReport(s)!.id }">
-              <span class="t">Отчёт · {{ dateTime(lastReport(s)!.createdAt) }}</span>
+            <NuxtLink :to="`/studies/${s.id}`" class="sub" :class="{ on: route.path.startsWith('/studies/') }" title="Гипотезы, расшифровки, запуск разбора">
+              <span class="t">Гипотезы и файлы</span>
             </NuxtLink>
-            <NuxtLink v-if="route.path.startsWith('/runs/')" :to="`/studies/${s.id}`" class="sub"><span class="t">Интервью и гипотезы</span></NuxtLink>
+            <NuxtLink v-if="lastReport(s)" :to="`/runs/${lastReport(s)!.id}`" class="sub" :class="{ on: route.params.id === lastReport(s)!.id }" title="Последний готовый отчёт">
+              <span class="t">Отчёт</span><span class="c">{{ dateTime(lastReport(s)!.createdAt) }}</span>
+            </NuxtLink>
           </template>
         </template>
         <p v-if="error && !all" class="side-note">Не загрузилось</p>
         <div v-else-if="!studies" class="skeleton" style="margin: 8px; width: 70%" />
         <p v-else-if="!studies.length" class="side-note">Пока нет</p>
       </nav>
-      <div class="side-foot"><ThemeToggle /><span class="theme-note">Тема</span><span class="spacer" /><NuxtLink v-if="route.path !== '/'" to="/studies/new" class="btn small">Новое</NuxtLink></div>
+      <div class="side-foot"><ThemeToggle with-label /><span class="spacer" /><NuxtLink v-if="route.path !== '/'" to="/studies/new" class="btn small" title="Создать исследование">+ Новое</NuxtLink></div>
     </aside>
     <NuxtPage />
   </div>
@@ -44,7 +47,6 @@ const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].inclu
 .logo { display: flex; align-items: center; gap: 9px; padding: 4px 8px 14px; font-weight: 650; font-size: 14px; }
 .mk { width: 20px; height: 20px; border-radius: 4px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font: 600 11px var(--mono); }
 .side-note { margin: 0; padding: 5px 8px; font-size: 13px; color: var(--ink-3); }
-.theme-note { font-size: 13px; color: var(--ink-2); }
 .side-foot { margin-top: auto; display: flex; align-items: center; gap: 4px; padding: 12px 0 2px; border-top: 1px solid var(--line); }
 @media (max-width: 860px) { .side { display: none; } }
 </style>

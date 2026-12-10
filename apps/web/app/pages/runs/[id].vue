@@ -110,10 +110,10 @@ const themeState = ref<Record<string, boolean>>({});
 const themeOpen = (t: Theme, i: number) => themeState.value[t.id] ?? i === 0;
 
 const sections = computed(() => [
-  { id: 's-sum', text: 'Сводка', n: '' },
-  { id: 's-themes', text: 'Темы', n: run.value?.themes.length ?? 0, show: true },
-  { id: 's-rej', text: 'Отброшено', n: run.value?.rejected.length ?? 0, show: !!run.value?.rejected.length },
-  { id: 's-un', text: 'Без темы', n: run.value?.unthemed.length ?? 0, show: !!run.value?.unthemed.length },
+  { id: 's-sum', text: 'Сводка', n: '', hint: 'Главное: вердикты по гипотезам' },
+  { id: 's-themes', text: 'Темы', n: run.value?.themes.length ?? 0, show: true, hint: 'О чём говорили в нескольких интервью' },
+  { id: 's-rej', text: 'Отброшено', n: run.value?.rejected.length ?? 0, show: !!run.value?.rejected.length, hint: 'Цитаты модели, которых нет в расшифровках: в выводы не попали' },
+  { id: 's-un', text: 'Без темы', n: run.value?.unthemed.length ?? 0, show: !!run.value?.unthemed.length, hint: 'Проверенные цитаты, которые не вошли ни в одну тему' },
 ].filter((s) => s.show !== false));
 const current = ref('s-sum');
 const scrollEl = ref<HTMLElement>();
@@ -186,7 +186,7 @@ function exportMd() {
         <button v-if="hasReport" class="btn primary" @click="exportMd">Экспорт .md</button>
       </AppBar>
       <nav v-if="hasReport" class="tabs" aria-label="Разделы отчёта">
-        <a v-for="s in sections" :key="s.id" :href="`#${s.id}`" :class="{ on: current === s.id }" @click.prevent="go(s.id)">{{ s.text }}<span v-if="s.n !== ''" class="c">{{ s.n }}</span></a>
+        <a v-for="s in sections" :key="s.id" :href="`#${s.id}`" :title="s.hint" :class="{ on: current === s.id }" @click.prevent="go(s.id)">{{ s.text }}<span v-if="s.n !== ''" class="c">{{ s.n }}</span></a>
       </nav>
 
       <div ref="scrollEl" class="scroll">
@@ -416,8 +416,9 @@ function exportMd() {
 .mx td.iv :deep(.mk-c) { width: 22px; height: 22px; font-size: 13px; }
 .neq { font: 12px var(--mono); color: var(--warn); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 12px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--ink-3); background: var(--bg); }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend .mk-c { width: 18px; height: 18px; font-size: 11px; }
+.legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.legend .mk-c { width: 20px; height: 20px; font-size: 11px; }
+.legend .mk-c.none { box-shadow: inset 0 0 0 1px var(--line-2); }
 .legend .rule { flex: 0 0 100%; margin: 2px 0 0; font: 12.5px/1.5 var(--sans); color: var(--ink-2); max-width: 90ch; }
 
 /* Гипотезы: раскрытие под строкой таблицы */

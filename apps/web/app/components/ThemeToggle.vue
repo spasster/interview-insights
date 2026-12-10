@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // Тема: по умолчанию как в системе, кнопка по кругу переключает системная → светлая → тёмная и запоминает выбор.
 type Scheme = 'system' | 'light' | 'dark';
+/** withLabel — рядом со значком подпись текущего режима (в сайдбаре), без неё — только значок (шапка на мобиле). */
+defineProps<{ withLabel?: boolean }>();
 const scheme = useState<Scheme>('scheme', () => 'system');
 onMounted(() => {
   const saved = localStorage.getItem('scheme');
@@ -17,10 +19,11 @@ watch(scheme, (v) => {
 });
 const next = { system: 'light', light: 'dark', dark: 'system' } as const;
 const label = { system: 'Тема как в системе', light: 'Светлая тема', dark: 'Тёмная тема' };
+const short = { system: 'Как в системе', light: 'Светлая', dark: 'Тёмная' };
 </script>
 
 <template>
-  <button class="icon" type="button" :title="`${label[scheme]} — нажмите, чтобы сменить`" :aria-label="label[scheme]" @click="scheme = next[scheme]">
+  <button class="icon" :class="{ labeled: withLabel }" type="button" :title="`${label[scheme]} — нажмите, чтобы сменить`" :aria-label="label[scheme]" @click="scheme = next[scheme]">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <template v-if="scheme === 'light'">
         <circle cx="12" cy="12" r="4" />
@@ -32,5 +35,11 @@ const label = { system: 'Тема как в системе', light: 'Светл�
         <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
       </template>
     </svg>
+    <span v-if="withLabel" class="tl">{{ short[scheme] }}</span>
   </button>
 </template>
+
+<style scoped>
+.icon.labeled { display: inline-flex; align-items: center; width: auto; gap: 8px; padding: 0 8px 0 6px; font-size: 13px; color: var(--ink-2); }
+.icon.labeled:hover { color: var(--ink); }
+</style>

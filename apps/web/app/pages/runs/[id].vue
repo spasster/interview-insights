@@ -390,7 +390,7 @@ function exportMd() {
 
 /* Матрица гипотеза × интервью */
 .xscroll { overflow-x: auto; }
-.mx { width: 100%; border-collapse: collapse; min-width: 600px; }
+.mx { width: 100%; border-collapse: collapse; }
 .mx th { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--bg); white-space: nowrap; }
 .mx th.iv, .mx td.iv { text-align: center; width: 30px; padding-left: 0; padding-right: 0; }
 .mx td.v { width: 170px; padding-left: 16px; }

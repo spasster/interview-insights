@@ -30,6 +30,51 @@ jobs:
 
   docker:
     runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    env:
+      COMPOSE_PROJECT_NAME: ci
+      IMAGE: ghcr.io/${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
       - run: docker compose build
+      # На стенд уходят те же образы, что собирает docker compose у проверяющего
+      - name: Образы в GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for s in api web; do
+            docker tag "ci-$s" "$IMAGE/$s:$GITHUB_SHA"
+            docker push -q "$IMAGE/$s:$GITHUB_SHA"
+          done
+
+  # Выкладка публичного стенда: только из main и только после тестов. Что делает сервер — deploy/deploy.sh
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [check, docker]
+    runs-on: ubuntu-latest
+    permissions: { packages: read }
+    concurrency: deploy
+    steps:
+      - name: Выкатить
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ vars.DEPLOY_SSH }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy)
+          printf '%s\n' "$TOKEN" | ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes "$TARGET" "$GITHUB_SHA"
+      - name: Проверить, что стенд отвечает
+        env:
+          URL: ${{ vars.DEMO_URL }}
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fs --max-time 5 "$URL/api/capabilities" | grep -q '"demoOnly":true'; then exit 0; fi
+            sleep 5
+          done
+          echo "Стенд не ответил за 150 секунд" >&2
+          exit 1

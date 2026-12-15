@@ -1,0 +1,64 @@
+# Публичный стенд: только просмотр готового примера, без ключей модели и без воркера.
+# Образы собирает CI и кладёт в GHCR, сервер их только скачивает (deploy.sh).
+# Рядом лежит .env с DEMO_HOST и DB_PASSWORD.
+name: insights
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: insights
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?В .env нет DB_PASSWORD}"
+      POSTGRES_DB: insights
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insights"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    image: "ghcr.io/spasster/interview-insights/api:${IMAGE_TAG:?Нужен IMAGE_TAG — sha коммита}"
+    restart: unless-stopped
+    environment:
+      DEMO_ONLY: "true"
+      LLM_PROVIDER: mock
+      DATABASE_URL: "postgresql://insights:${DB_PASSWORD}@postgres:5432/insights"
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    image: "ghcr.io/spasster/interview-insights/web:${IMAGE_TAG}"
+    restart: unless-stopped
+    environment:
+      NUXT_API_URL: http://api:3001
+    depends_on:
+      api: { condition: service_started }
+
+  # Наружу смотрит только Caddy: сам получает и продлевает сертификат
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    ports: ["80:80", "443:443"]
+    environment:
+      DEMO_HOST: "${DEMO_HOST:?В .env нет DEMO_HOST}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+
+volumes:
+  pgdata:
+  caddydata:
+  caddyconfig:

@@ -36,6 +36,12 @@ async function importDemo() {
   if (!existsSync(FILE)) return console.log('seed: нет seed/demo.json, пропускаю');
   // Prisma 7 ждёт Date, а не ISO-строку
   const d = JSON.parse(readFileSync(FILE, 'utf8'), (k, v) => (k.endsWith('At') && typeof v === 'string' ? new Date(v) : v));
+  // Публичный стенд только показывает пример, своих данных на нём нет:
+  // пример из прошлой версии demo.json убираем, иначе после выкладки их станет два.
+  if (env.DEMO_ONLY) {
+    const stale = await db.study.deleteMany({ where: { isDemo: true, id: { not: d.study.id } } });
+    if (stale.count) console.log(`seed: убран устаревший пример (${stale.count})`);
+  }
   const existing = await db.study.findUnique({ where: { id: d.study.id } });
   if (existing) {
     // Обновляем только разметку и имена файлов готового примера, не затрагивая личные исследования.

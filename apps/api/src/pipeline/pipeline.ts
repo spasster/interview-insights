@@ -2,6 +2,7 @@ import { chunkTurns } from '../core/chunk.js';
 import { maskPii } from '../core/mask.js';
 import { normalize, verifyQuote, type QuoteStatus } from '../core/quotes.js';
 import type { Turn } from '../core/types.js';
+import { byCode } from '../core/verdict.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
 import { loadPrompt, type LlmClient } from '../llm/llm.client.js';
 import { extractionSchema, hypothesesSchema, themesSchema, type Extraction } from './schemas.js';
@@ -52,7 +53,7 @@ export class Pipeline {
 
     // В брифе тоже встречаются имена и контакты. Скрываем их во всех запросах к модели.
     const goal = maskPii(run.study.goal || run.study.title).text;
-    const hypotheses = run.study.hypotheses;
+    const hypotheses = run.study.hypotheses.sort(byCode);
     const brief = hypotheses.map((h) => `${h.code}. ${maskPii(h.text).text}`).join('\n') || '—';
     const interviewIds = run.steps.filter((s) => s.name.startsWith('extract:')).map((s) => s.name.slice('extract:'.length));
     const pending = run.steps.filter((s) => s.status !== 'done' && s.status !== 'skipped');
@@ -102,6 +103,14 @@ export class Pipeline {
       // Падение одного интервью не роняет прогон: остальные разберутся, отчёт будет частичным.
       await this.db.runStep.update({ where: { id: step.id }, data: { status: 'failed', error: (e as Error).message, finishedAt: new Date() } });
     }
+  }
+
+  /** Воркер исчерпал повторы вне шагов (например, пропала база): без этого прогон навсегда остался бы «идёт». */
+  async markCrashed(runId: string, error: string) {
+    await this.db.run.updateMany({
+      where: { id: runId, status: { in: ['queued', 'running'] } },
+      data: { status: 'failed', finishedAt: new Date(), error },
+    });
   }
 
   /** Сбросить упавшие шаги, чтобы продолжить прогон с места падения. */

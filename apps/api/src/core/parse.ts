@@ -117,7 +117,9 @@ export function validateTranscript(t: Transcript): void {
   if (speakers.size < 2)
     throw new InputError('Не найдено двух спикеров. Ожидаются строки вида «Спикер 1: текст» или «[00:01:20] Анна: текст»');
   if (t.turns.length < MIN_TURNS || chars < MIN_CHARS)
-    throw new InputError(`Слишком короткая расшифровка: ${t.turns.length} реплик, ${chars} символов`);
+    throw new InputError(
+      `Слишком короткая расшифровка: реплик — ${t.turns.length}, символов — ${chars}. Нужно от ${MIN_TURNS} реплик и ${MIN_CHARS} символов`,
+    );
 }
 
 export async function parseFile(filename: string, buf: Uint8Array): Promise<{ format: FileFormat; transcript: Transcript }> {

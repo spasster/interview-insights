@@ -13,11 +13,18 @@ watch(() => run.value?.study.id, (v) => { if (v) activeStudy.value = v; }, { imm
 // Пока разбор идёт — опрашиваем раз в 2 с. Страницу можно закрыть: разбор идёт на сервере.
 const active = computed(() => run.value?.status === 'queued' || run.value?.status === 'running');
 let timer: ReturnType<typeof setInterval> | undefined;
+// Сколько опросов подряд разбор стоит в очереди: через минуту подсказываем проверить воркер
+const queuedPolls = ref(0);
 watch(
   active,
   (on) => {
     clearInterval(timer);
-    if (on) timer = setInterval(() => refresh(), 2000);
+    queuedPolls.value = 0;
+    if (on)
+      timer = setInterval(() => {
+        queuedPolls.value = run.value?.status === 'queued' ? queuedPolls.value + 1 : 0;
+        refresh();
+      }, 2000);
   },
   { immediate: true },
 );
@@ -220,7 +227,7 @@ function exportMd() {
 <template>
   <div class="runview" :class="{ 'pane-on': opened }">
     <div class="view">
-      <AppBar :crumbs="[{ text: run?.study.title ?? '…', to: run ? `/studies/${run.study.id}` : undefined }, { text: hasReport ? 'Отчёт' : 'Разбор' }]">
+      <AppBar :crumbs="[run ? { text: run.study.title, to: `/studies/${run.study.id}` } : error ? { text: 'Исследования', to: '/' } : { text: '…' }, { text: hasReport ? 'Отчёт' : 'Разбор' }]">
         <NuxtLink v-if="run && !active && !isDemo" :to="`/studies/${run.study.id}`" class="btn hide-m">Новый разбор</NuxtLink>
         <button v-if="hasReport" class="btn primary" @click="exportMd">Экспорт .md</button>
       </AppBar>
@@ -266,6 +273,7 @@ function exportMd() {
                 {{ run.status === 'queued' ? 'Разбор в очереди.' : 'Модель читает интервью, код сверяет каждую цитату с расшифровкой.' }}
                 Страницу можно закрыть — разбор идёт на сервере.
               </p>
+              <p v-if="queuedPolls > 30" class="notice warn" style="margin-bottom: 12px">Разбор ждёт в очереди больше минуты. Проверьте, что воркер запущен: <code>docker compose ps worker</code>. Когда воркер поднимется, разбор начнётся сам.</p>
               <RunSteps :steps="run.steps" />
             </section>
 
@@ -311,8 +319,8 @@ function exportMd() {
                       </thead>
                       <tbody>
                         <template v-for="h in run.hypotheses" :key="h.code">
-                          <tr :id="`hyp-${h.code}`" class="h-row" :class="{ open: hypOpen(h) }" tabindex="0" :aria-expanded="hypOpen(h)" @click="toggleHyp(h)" @keydown.enter.self.prevent="toggleHyp(h)" @keydown.space.self.prevent="toggleHyp(h)">
-                            <td class="code">{{ h.code }}</td>
+                          <tr :id="`hyp-${h.code}`" class="h-row" :class="{ open: hypOpen(h) }" @click="toggleHyp(h)">
+                            <td class="code"><button class="rowbtn" :aria-expanded="hypOpen(h)" :aria-label="`${h.code}: цитаты и обоснование`" @click.stop="toggleHyp(h)">{{ h.code }}</button></td>
                             <td class="txt">{{ h.text }}</td>
                             <td v-for="n in nums" :key="n" class="iv">
                               <button class="pick" :disabled="side(h, n) === 'none'" :aria-pressed="selected[h.code] === n"
@@ -375,8 +383,8 @@ function exportMd() {
                 <div v-else class="frame">
                   <table class="tt">
                     <template v-for="(t, i) in run.themes" :key="t.id">
-                      <tr class="th-row" tabindex="0" :aria-expanded="themeOpen(t, i)" @click="themeState[t.id] = !themeOpen(t, i)" @keydown.enter.self.prevent="themeState[t.id] = !themeOpen(t, i)" @keydown.space.self.prevent="themeState[t.id] = !themeOpen(t, i)">
-                        <td class="no">{{ String(i + 1).padStart(2, '0') }}</td>
+                      <tr class="th-row" @click="themeState[t.id] = !themeOpen(t, i)">
+                        <td class="no"><button class="rowbtn" :aria-expanded="themeOpen(t, i)" :aria-label="`Тема ${String(i + 1).padStart(2, '0')}: цитаты`" @click.stop="themeState[t.id] = !themeOpen(t, i)">{{ String(i + 1).padStart(2, '0') }}</button></td>
                         <td><span class="tl">{{ t.title }}</span><span v-if="t.isSignal" class="sig" title="Встречается в 1–2 интервью: стоит проверить на следующих">сигнал</span></td>
                         <td class="cv"><IvCells :nums="nums" :fn="(n) => themeHas(t, n)" :titles="titles" /></td>
                         <td class="nq"><span>{{ t.respondentCount }} из {{ interviewTotal }} {{ ivWord(interviewTotal) }}</span><span class="meta">{{ t.observations.length }} {{ qUnit(t.observations.length) }}</span></td>
@@ -492,7 +500,9 @@ function exportMd() {
 .legend .rule { flex: 0 0 100%; margin: 2px 0 0; font: 12.5px/1.5 var(--sans); color: var(--ink-2); max-width: 90ch; }
 
 /* Гипотезы: раскрытие под строкой таблицы */
-.mx tr.h-row:focus-visible { outline: 2px solid var(--sel); outline-offset: -2px; }
+/* Раскрывает строку кнопка в первой ячейке, рамку фокуса показываем на всей строке */
+.rowbtn:focus-visible { outline: none; }
+.mx tr.h-row:has(.rowbtn:focus-visible) { outline: 2px solid var(--sel); outline-offset: -2px; }
 .mx tr.h-row.open td { border-bottom-color: transparent; }
 .mx tr.h-det td { padding: 0 16px 18px 52px; background: var(--card); }
 .mx tr.h-det { scroll-margin-top: 12px; }
@@ -512,7 +522,7 @@ function exportMd() {
 .tt { width: 100%; border-collapse: collapse; }
 .tt td { border-bottom: 1px solid var(--line); padding: 12px; vertical-align: top; }
 .tt tr.th-row { cursor: pointer; } .tt tr.th-row:hover td { background: var(--hover); }
-.tt tr.th-row:focus-visible { outline: 2px solid var(--sel); outline-offset: -2px; }
+.tt tr.th-row:has(.rowbtn:focus-visible) { outline: 2px solid var(--sel); outline-offset: -2px; }
 .tt .no { font: 12px/1.9 var(--mono); color: var(--ink-3); width: 36px; }
 .tt .tl { font-weight: 550; line-height: 1.4; }
 .tt .cv { width: 1%; white-space: nowrap; }

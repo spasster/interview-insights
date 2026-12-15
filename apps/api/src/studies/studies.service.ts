@@ -2,6 +2,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import { createHash } from 'node:crypto';
 import { prepareInterview, type PreparedInterview } from '../core/prepare.js';
 import { InputError, type Turn } from '../core/types.js';
+import { byCode } from '../core/verdict.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma.service.js';
 import type { CreateStudyDto } from './dto.js';
@@ -72,6 +73,7 @@ export class StudiesService {
       },
     });
     if (!study) throw new NotFoundException('Исследование не найдено');
+    study.hypotheses.sort(byCode);
     const steps = await this.db.runStep.findMany({
       where: { run: { studyId: id }, name: { startsWith: 'extract:' } },
       distinct: ['name'],

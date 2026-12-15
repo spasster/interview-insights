@@ -173,6 +173,25 @@ describe('pipeline с mock-LLM', () => {
     expect(state.steps.find((s) => s.name === `extract:${interviews[0]!.id}`)!.attempts).toBe(1);
   });
 
+  it('воркер исчерпал повторы: прогон помечается упавшим и продолжается', async () => {
+    const study = await makeStudy(1);
+    const llm = new LlmClient(salted(new MockProvider(), `crash-${Date.now()}`), prismaLlmStore(db), noSleep);
+    const pipeline = new Pipeline(db, llm);
+    const run = await pipeline.createRun(study.id);
+    // Воркер взял задачу и упал вне шагов: статус остался «идёт»
+    await db.run.update({ where: { id: run.id }, data: { status: 'running' } });
+
+    await pipeline.markCrashed(run.id, 'воркер не смог закончить разбор');
+    expect(await db.run.findUniqueOrThrow({ where: { id: run.id } })).toMatchObject({ status: 'failed', error: 'воркер не смог закончить разбор' });
+
+    await pipeline.resetFailed(run.id);
+    await pipeline.execute(run.id);
+    expect((await db.run.findUniqueOrThrow({ where: { id: run.id } })).status).toBe('done');
+    // Готовый прогон поздняя ошибка воркера не портит
+    await pipeline.markCrashed(run.id, 'поздняя ошибка');
+    expect((await db.run.findUniqueOrThrow({ where: { id: run.id } })).status).toBe('done');
+  });
+
   it('в темы модель получает номера интервью И1..ИN как в отчёте', async () => {
     const study = await makeStudy(2);
     const prompts: string[] = [];

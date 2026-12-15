@@ -74,9 +74,12 @@ export interface RunReport {
 /** Понятный текст ошибки из ответа Nest ({ message }) или сети. */
 export function errorText(e: unknown): string {
   const err = e as { data?: { message?: unknown }; statusCode?: number; message?: string };
-  // 502–504 отдаёт прокси, когда API не поднят: его текст «Bad Gateway» человеку ничего не скажет
-  if (!err?.statusCode || [502, 503, 504].includes(err.statusCode)) return 'Сервер не отвечает. Проверьте, что API запущен, и попробуйте ещё раз.';
-  if (err.statusCode >= 500) return 'Ошибка на сервере. Попробуйте ещё раз через минуту.';
+  // 502–504 отдаёт прокси, когда API не поднят: его текст «Bad Gateway» человеку ничего не скажет.
+  // Обрыв сети useAsyncData заворачивает в ошибку с кодом 500, узнаём его по тексту ofetch.
+  const code = err?.statusCode;
+  if (!code || /<no response>/.test(err.message ?? '') || [502, 503, 504].includes(code))
+    return 'Сервер не отвечает. Проверьте, что API запущен, и попробуйте ещё раз.';
+  if (code >= 500) return 'Ошибка на сервере. Попробуйте ещё раз через минуту.';
   const m = err?.data?.message;
   if (typeof m === 'string') return m.replace(/^Прогон/, 'Разбор');
   if (Array.isArray(m)) return m.join('; ');

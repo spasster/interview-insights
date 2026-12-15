@@ -8,7 +8,7 @@ import { prepareInterview } from './prepare.js';
 import { guessInterviewer } from './speakers.js';
 import { normalize, verifyQuote } from './quotes.js';
 import { InputError, type Turn } from './types.js';
-import { countVerdict, stripRefs, unquotedMentions } from './verdict.js';
+import { byCode, countVerdict, stripRefs, unquotedMentions } from './verdict.js';
 
 const DEMO = join(import.meta.dirname, '../../../../demo/disco-ege/interviews');
 const demoFiles = readdirSync(DEMO).filter((f) => f.endsWith('.txt'));
@@ -230,6 +230,12 @@ describe('countVerdict', () => {
   it('проверяет mixed даже при явном перевесе одной стороны', () => {
     expect(countVerdict('mixed', o('a', 'b', 'c'), o('d'), 5).mismatch).toBe(true);
     expect(countVerdict('mixed', o('a', 'b', 'c'), o('d', 'e'), 5).mismatch).toBe(false);
+  });
+});
+
+describe('byCode', () => {
+  it('десятая гипотеза идёт после второй', () => {
+    expect(['H10', 'H2', 'H1'].map((code) => ({ code })).sort(byCode).map((h) => h.code)).toEqual(['H1', 'H2', 'H10']);
   });
 });
 

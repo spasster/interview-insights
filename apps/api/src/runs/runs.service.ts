@@ -3,7 +3,7 @@ import { BadRequestException, ConflictException, ForbiddenException, Injectable,
 import type { Queue } from 'bullmq';
 import { timingSafeEqual } from 'node:crypto';
 import type { Turn } from '../core/types.js';
-import { countVerdict, stripRefs, unquotedMentions } from '../core/verdict.js';
+import { byCode, countVerdict, stripRefs, unquotedMentions } from '../core/verdict.js';
 import { env } from '../env.js';
 import { createProvider } from '../llm/factory.js';
 import { Pipeline, SIGNAL_BELOW } from '../pipeline/pipeline.js';
@@ -176,7 +176,7 @@ export class RunsService {
         })
         .filter((t) => t.respondentCount > 0),
       hypotheses: run.hypotheses
-        .sort((a, b) => a.hypothesis.code.localeCompare(b.hypothesis.code, 'en', { numeric: true }))
+        .sort((a, b) => byCode(a.hypothesis, b.hypothesis))
         .map((h) => {
           const support = resolve(h.supportIds);
           const refute = resolve(h.refuteIds);

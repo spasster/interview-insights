@@ -1,3 +1,6 @@
+const DESCRIPTION =
+  'Разбор пользовательских интервью по гипотезам: какие интервью подтверждают гипотезу, какие ей противоречат. Каждая цитата открывается в расшифровке.';
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
   // Отчёт — рабочий инструмент за ссылкой, SEO не нужен: SPA проще и без гидрации.
@@ -13,7 +16,14 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'ru' },
       title: 'Interview Insights',
-      meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
+      // Описание и og-теги нужны для превью ссылки в мессенджерах
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: DESCRIPTION },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: 'Interview Insights' },
+        { property: 'og:description', content: DESCRIPTION },
+      ],
       // Выбранная тема ставится до отрисовки, иначе при загрузке мигает светлая
       script: [{ innerHTML: "try{var s=localStorage.getItem('scheme');if(s==='light'||s==='dark')document.documentElement.dataset.theme=s}catch(e){}" }],
     },

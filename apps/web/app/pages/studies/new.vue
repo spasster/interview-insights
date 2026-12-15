@@ -21,6 +21,8 @@ async function submit() {
   titleError.value = title.value.trim() ? '' : 'Нужно название';
   if (titleError.value) return;
   if (hypotheses.value.length > 10) return (error.value = 'Не больше 10 гипотез');
+  const long = hypotheses.value.findIndex((h) => h.length > 500);
+  if (long >= 0) return (error.value = `Гипотеза ${long + 1} длиннее 500 символов`);
   saving.value = true;
   error.value = '';
   try {

@@ -44,3 +44,6 @@ export function unquotedMentions(rationale: string, quotedNs: number[]): number[
   const mentioned = [...rationale.matchAll(/(?<![\p{L}\d])И(\d{1,2})(?!\d)/gu)].map((m) => Number(m[1]));
   return [...new Set(mentioned)].filter((n) => !quoted.has(n)).sort((a, b) => a - b);
 }
+
+/** Коды гипотез сортируем по номеру: строковый порядок ставит H10 перед H2. */
+export const byCode = (a: { code: string }, b: { code: string }) => a.code.localeCompare(b.code, 'en', { numeric: true });

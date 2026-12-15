@@ -102,7 +102,8 @@ export class LlmClient {
         const usage = { inputTokens: res.inputTokens, outputTokens: res.outputTokens, costUsd: res.costUsd };
         if (!parsed.success) {
           await this.store.record({ ...base, ...usage, ok: false, error: 'Ответ не прошёл схему', durationMs: Date.now() - started });
-          throw new RetryableLlmError(`Ответ не прошёл схему: ${parsed.error.issues[0]?.message ?? ''}`);
+          // Текст zod английский и без места ошибки: человеку в списке шагов полезнее поле
+          throw new RetryableLlmError(`Ответ не прошёл схему: поле ${parsed.error.issues[0]?.path.join('.') || 'верхнего уровня'}`);
         }
         await this.store.record({ ...base, ...usage, ok: true, durationMs: Date.now() - started, response: parsed.data });
         return parsed.data;

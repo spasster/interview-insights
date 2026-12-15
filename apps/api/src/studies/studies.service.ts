@@ -1,6 +1,8 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { prepareInterview } from '../core/prepare.js';
+import { BadRequestException, ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import { prepareInterview, type PreparedInterview } from '../core/prepare.js';
 import { InputError, type Turn } from '../core/types.js';
+import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma.service.js';
 import type { CreateStudyDto } from './dto.js';
 
@@ -11,6 +13,19 @@ export const DEMO_READONLY = 'Пример только для просмотр�
 /** Демо видят все по ссылке: менять его нельзя, иначе следующий проверяющий откроет сломанный пример. */
 export function assertNotDemo(study: { isDemo: boolean } | null) {
   if (study?.isDemo) throw new ForbiddenException(DEMO_READONLY);
+}
+
+/** Запуск разбора и изменения его источников не могут обогнать друг друга. */
+export async function lockStudy(db: Prisma.TransactionClient, id: string) {
+  const [study] = await db.$queryRaw<{ isDemo: boolean }[]>`SELECT "isDemo" FROM "Study" WHERE id = ${id} FOR UPDATE`;
+  if (!study) throw new NotFoundException('Исследование не найдено');
+  assertNotDemo(study);
+}
+
+// Сравниваем уже обезличенный диалог, даже если изменились файл, заголовок или таймкоды.
+function fingerprint(turns: Turn[]) {
+  const lines = turns.map((t) => [t.speaker, t.text.trim().replace(/\s+/gu, ' ')]);
+  return createHash('sha256').update(JSON.stringify(lines)).digest('hex');
 }
 
 export interface UploadResult {
@@ -35,8 +50,9 @@ export class StudiesService {
     });
   }
 
-  async list() {
+  async list(demoOnly = false) {
     const studies = await this.db.study.findMany({
+      where: demoOnly ? { isDemo: true } : {},
       orderBy: { createdAt: 'desc' },
       include: {
         _count: { select: { interviews: true } },
@@ -51,14 +67,24 @@ export class StudiesService {
       where: { id },
       include: {
         hypotheses: { orderBy: { code: 'asc' } },
-        interviews: { orderBy: { createdAt: 'asc' } },
+        interviews: { orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] },
         runs: { orderBy: { createdAt: 'desc' }, select: { id: true, status: true, createdAt: true, finishedAt: true } },
       },
     });
     if (!study) throw new NotFoundException('Исследование не найдено');
+    const steps = await this.db.runStep.findMany({
+      where: { run: { studyId: id }, name: { startsWith: 'extract:' } },
+      distinct: ['name'],
+      select: { name: true },
+    });
+    const locked = new Set(steps.map((s) => s.name.slice('extract:'.length)));
     return {
       ...study,
-      interviews: study.interviews.map(({ turns, ...i }) => ({ ...i, ...summarizeTurns(turns as unknown as Turn[]) })),
+      interviews: study.interviews.map(({ turns, ...i }) => ({
+        ...i,
+        locked: locked.has(i.id),
+        ...summarizeTurns(turns as unknown as Turn[]),
+      })),
     };
   }
 
@@ -72,22 +98,50 @@ export class StudiesService {
   /** Каждый файл обрабатывается отдельно: ошибка одного не мешает остальным. */
   async upload(studyId: string, files: Express.Multer.File[]): Promise<UploadResult[]> {
     if (!files?.length) throw new BadRequestException('Не выбрано ни одного файла');
-    const existing = await this.db.interview.count({ where: { studyId } });
     const study = await this.db.study.findUnique({ where: { id: studyId }, select: { id: true, isDemo: true } });
     if (!study) throw new NotFoundException('Исследование не найдено');
     assertNotDemo(study);
 
-    const results: UploadResult[] = [];
-    let slots = MAX_INTERVIEWS - existing;
+    // Парсим до транзакции, чтобы не держать блокировку во время разбора .docx.
+    const prepared: ({ filename: string; interview: PreparedInterview } | { filename: string; error: string })[] = [];
     for (const file of files) {
       const filename = file.originalname;
-      if (slots <= 0) {
-        results.push({ filename, ok: false, error: `В исследовании уже ${MAX_INTERVIEWS} интервью — это максимум` });
-        continue;
-      }
       try {
-        const p = await prepareInterview(filename, file.buffer);
-        const created = await this.db.interview.create({
+        prepared.push({ filename, interview: await prepareInterview(filename, file.buffer) });
+      } catch (e) {
+        if (!(e instanceof InputError)) throw e;
+        prepared.push({ filename, error: e.message });
+      }
+    }
+
+    return this.db.$transaction(async (db) => {
+      await lockStudy(db, studyId);
+      const current = await db.interview.findMany({
+        where: { studyId },
+        orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+        select: { turns: true },
+      });
+      const seen = new Map(current.map((i, n) => [fingerprint(i.turns as unknown as Turn[]), n + 1]));
+      let total = current.length;
+      const results: UploadResult[] = [];
+      for (const item of prepared) {
+        const { filename } = item;
+        if ('error' in item) {
+          results.push({ filename, ok: false, error: item.error });
+          continue;
+        }
+        const p = item.interview;
+        const hash = fingerprint(p.turns);
+        const duplicate = seen.get(hash);
+        if (duplicate) {
+          results.push({ filename, ok: false, error: `Эта расшифровка уже загружена как И${duplicate}` });
+          continue;
+        }
+        if (total >= MAX_INTERVIEWS) {
+          results.push({ filename, ok: false, error: `В исследовании уже ${MAX_INTERVIEWS} интервью — это максимум` });
+          continue;
+        }
+        const created = await db.interview.create({
           data: {
             studyId,
             filename,
@@ -98,14 +152,11 @@ export class StudiesService {
             pii: p.pii,
           },
         });
-        slots--;
+        seen.set(hash, ++total);
         results.push({ filename, ok: true, interviewId: created.id });
-      } catch (e) {
-        if (!(e instanceof InputError)) throw e;
-        results.push({ filename, ok: false, error: e.message });
       }
-    }
-    return results;
+      return results;
+    });
   }
 
   async getInterview(id: string) {
@@ -114,24 +165,28 @@ export class StudiesService {
     return i;
   }
 
-  private async interviewOfEditableStudy(id: string) {
-    const i = await this.db.interview.findUnique({ where: { id }, include: { study: { select: { isDemo: true } } } });
+  private async editableInterview(db: Prisma.TransactionClient, id: string) {
+    const i = await db.interview.findUnique({ where: { id } });
     if (!i) throw new NotFoundException('Интервью не найдено');
-    assertNotDemo(i.study);
+    await lockStudy(db, i.studyId);
+    if (await db.runStep.findFirst({ where: { name: `extract:${id}`, run: { studyId: i.studyId } }, select: { id: true } }))
+      throw new ConflictException('Интервью уже использовано в разборе. Изменить его нельзя, чтобы сохранить отчёт.');
     return i;
   }
 
   async setInterviewer(id: string, interviewer: string) {
-    const i = await this.interviewOfEditableStudy(id);
-    const speakers = new Set((i.turns as unknown as Turn[]).map((t) => t.speaker));
-    if (!speakers.has(interviewer)) throw new BadRequestException(`В интервью нет спикера «${interviewer}»`);
-    return this.db.interview.update({ where: { id }, data: { interviewer }, select: { id: true, interviewer: true } });
+    return this.db.$transaction(async (db) => {
+      const i = await this.editableInterview(db, id);
+      const speakers = new Set((i.turns as unknown as Turn[]).map((t) => t.speaker));
+      if (!speakers.has(interviewer)) throw new BadRequestException(`В интервью нет спикера «${interviewer}»`);
+      return db.interview.update({ where: { id }, data: { interviewer }, select: { id: true, interviewer: true } });
+    });
   }
 
   async removeInterview(id: string) {
-    await this.interviewOfEditableStudy(id);
-    await this.db.interview.delete({ where: { id } }).catch(() => {
-      throw new NotFoundException('Интервью не найдено');
+    await this.db.$transaction(async (db) => {
+      await this.editableInterview(db, id);
+      await db.interview.delete({ where: { id } });
     });
   }
 }

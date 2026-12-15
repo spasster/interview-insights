@@ -1,4 +1,5 @@
 import { chunkTurns } from '../core/chunk.js';
+import { maskPii } from '../core/mask.js';
 import { normalize, verifyQuote, type QuoteStatus } from '../core/quotes.js';
 import type { Turn } from '../core/types.js';
 import type { Prisma, PrismaClient } from '../generated/prisma/client.js';
@@ -11,7 +12,8 @@ const EXTRACT_CONCURRENCY = 3;
 export const SIGNAL_BELOW = 3;
 const TYPE_RU = { pain: 'боль', need: 'потребность', behavior: 'поведение' } as const;
 
-type InterviewRow = { id: string; filename: string; title: string | null; turns: unknown; interviewer: string };
+type InterviewRow = { id: string; title: string | null; turns: unknown; interviewer: string };
+type Hypothesis = { id: string; code: string; text: string };
 
 /**
  * Шаги прогона: extract:<интервью> для каждого интервью → themes → hypotheses.
@@ -24,10 +26,10 @@ export class Pipeline {
     private readonly llm: LlmClient,
   ) {}
 
-  async createRun(studyId: string) {
-    const interviews = await this.db.interview.findMany({ where: { studyId }, orderBy: { createdAt: 'asc' }, select: { id: true } });
+  async createRun(studyId: string, db: Prisma.TransactionClient = this.db) {
+    const interviews = await db.interview.findMany({ where: { studyId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }], select: { id: true } });
     const names = [...interviews.map((i) => `extract:${i.id}`), 'themes', 'hypotheses'];
-    return this.db.run.create({
+    return db.run.create({
       data: {
         studyId,
         provider: this.llm.provider.name,
@@ -48,6 +50,11 @@ export class Pipeline {
       data: { status: 'running', error: null, provider: this.llm.provider.name, model: this.llm.provider.model },
     });
 
+    // В брифе тоже встречаются имена и контакты. Скрываем их во всех запросах к модели.
+    const goal = maskPii(run.study.goal || run.study.title).text;
+    const hypotheses = run.study.hypotheses;
+    const brief = hypotheses.map((h) => `${h.code}. ${maskPii(h.text).text}`).join('\n') || '—';
+    const interviewIds = run.steps.filter((s) => s.name.startsWith('extract:')).map((s) => s.name.slice('extract:'.length));
     const pending = run.steps.filter((s) => s.status !== 'done' && s.status !== 'skipped');
     // Интервью разбираются параллельно (до EXTRACT_CONCURRENCY), темы и гипотезы — после всех.
     const extracts = pending.filter((s) => s.name.startsWith('extract:'));
@@ -55,7 +62,7 @@ export class Pipeline {
       this.runStep(step, async () => {
         const interview = run.study.interviews.find((i) => i.id === step.name.slice('extract:'.length));
         if (!interview) return null;
-        return this.extract(runId, run.study, interview);
+        return this.extract(runId, goal, brief, interview);
       }),
     );
     for (const step of pending.filter((s) => !s.name.startsWith('extract:'))) {
@@ -65,7 +72,7 @@ export class Pipeline {
         continue;
       }
       await this.runStep(step, () =>
-        step.name === 'themes' ? this.themes(runId, run.study.goal ?? run.study.title) : this.hypotheses(runId, run.study.hypotheses),
+        step.name === 'themes' ? this.themes(runId, interviewIds, goal) : this.hypotheses(runId, interviewIds, hypotheses, brief),
       );
     }
 
@@ -107,11 +114,7 @@ export class Pipeline {
     await this.db.run.update({ where: { id: runId }, data: { status: 'queued', finishedAt: null, error: null } });
   }
 
-  private async extract(
-    runId: string,
-    study: { title: string; goal: string | null; hypotheses: { code: string; text: string }[] },
-    interview: InterviewRow,
-  ) {
+  private async extract(runId: string, goal: string, brief: string, interview: InterviewRow) {
     const turns = interview.turns as Turn[];
     const respondents = [...new Set(turns.map((t) => t.speaker))].filter((s) => s !== interview.interviewer);
     const label = (s: string) =>
@@ -123,9 +126,9 @@ export class Pipeline {
 
     for (const [ci, chunk] of chunks.entries()) {
       const { system, prompt } = loadPrompt('extract', {
-        goal: study.goal ?? study.title,
-        hypotheses: study.hypotheses.map((h) => `${h.code}. ${h.text}`).join('\n') || '—',
-        title: interview.title ?? interview.filename,
+        goal,
+        hypotheses: brief,
+        title: interview.title ?? 'без заголовка',
         transcript: chunk.map((t) => `[${t.index}] ${label(t.speaker)}: ${t.text}`).join('\n'),
       });
       const out = await this.llm.generate({
@@ -140,10 +143,12 @@ export class Pipeline {
 
       for (const o of out.observations.slice(0, MAX_OBS_PER_CHUNK)) {
         const m = verifyQuote(o.quote, turns, interview.interviewer, o.turn);
-        counts[m.status]++;
         // Куски перекрываются — одна и та же цитата могла прийти дважды.
         const key = m.turnIndex !== undefined ? `${m.turnIndex}:${m.start}` : `x:${normalize(o.quote).norm}`;
-        if (rows.has(key)) continue;
+        const previous = rows.get(key);
+        if (previous && !(previous.quoteStatus === 'fuzzy' && m.status === 'exact')) continue;
+        if (previous) counts[previous.quoteStatus]--;
+        counts[m.status]++;
         rows.set(key, {
           runId,
           interviewId: interview.id,
@@ -166,14 +171,10 @@ export class Pipeline {
     return { chunks: chunks.length, ...counts };
   }
 
-  private async observationList(runId: string) {
-    const run = await this.db.run.findUniqueOrThrow({ where: { id: runId }, select: { studyId: true } });
-    // Номер интервью «И2» совпадает с номером в отчёте: порядок загрузки в исследование.
-    const interviewIds = (
-      await this.db.interview.findMany({ where: { studyId: run.studyId }, orderBy: { createdAt: 'asc' }, select: { id: true } })
-    ).map((i) => i.id);
+  private async observationList(runId: string, interviewIds: string[]) {
+    // Похожие фразы показываем для проверки, но не даём модели строить на них выводы.
     const obs = await this.db.observation.findMany({
-      where: { runId, quoteStatus: { in: ['exact', 'fuzzy'] } },
+      where: { runId, quoteStatus: 'exact' },
       orderBy: [{ interviewId: 'asc' }, { turnIndex: 'asc' }],
     });
     // Короткие id вместо cuid: меньше токенов и меньше шансов, что модель исказит id.
@@ -185,9 +186,12 @@ export class Pipeline {
     return { text, byRef, refs };
   }
 
-  private async themes(runId: string, goal: string) {
-    const { text, byRef, refs } = await this.observationList(runId);
-    if (!refs.length) throw new Error('Нет проверенных цитат для группировки');
+  private async themes(runId: string, interviewIds: string[], goal: string) {
+    const { text, byRef, refs } = await this.observationList(runId, interviewIds);
+    if (!refs.length) {
+      await this.db.theme.deleteMany({ where: { runId } });
+      return { themes: 0, droppedIds: 0 };
+    }
     const { system, prompt } = loadPrompt('themes', { goal, observations: text });
     const out = await this.llm.generate({
       runId,
@@ -202,7 +206,7 @@ export class Pipeline {
     const themes = out.themes
       .map((t) => {
         // Код, а не модель, решает, какие id настоящие и сколько за темой интервью.
-        const ids = t.observationIds.filter((id) => byRef.has(id) && !used.has(id));
+        const ids = [...new Set(t.observationIds)].filter((id) => byRef.has(id) && !used.has(id));
         ids.forEach((id) => used.add(id));
         const obs = ids.map((id) => byRef.get(id)!);
         const respondentCount = new Set(obs.map((o) => o.interviewId)).size;
@@ -230,14 +234,15 @@ export class Pipeline {
     return { themes: themes.length, droppedIds: out.themes.flatMap((t) => t.observationIds).filter((id) => !byRef.has(id)).length };
   }
 
-  private async hypotheses(runId: string, hypotheses: { id: string; code: string; text: string }[]) {
+  private async hypotheses(runId: string, interviewIds: string[], hypotheses: Hypothesis[], brief: string) {
     if (!hypotheses.length) return { hypotheses: 0 };
-    const { text, byRef } = await this.observationList(runId);
+    const { text, byRef } = await this.observationList(runId, interviewIds);
     const { system, prompt } = loadPrompt('hypotheses', {
-      hypotheses: hypotheses.map((h) => `${h.code}. ${h.text}`).join('\n'),
+      hypotheses: brief,
+      total: String(interviewIds.length),
       observations: text,
     });
-    const out = await this.llm.generate({
+    const out = byRef.size ? await this.llm.generate({
       runId,
       step: 'hypotheses',
       system,
@@ -252,7 +257,7 @@ export class Pipeline {
           refuteIds: [],
         })),
       }),
-    });
+    }) : { results: [] };
     const toIds = (refs: string[]) => [...new Set(refs.filter((r) => byRef.has(r)).map((r) => byRef.get(r)!.id))];
 
     await this.db.$transaction([
@@ -264,7 +269,7 @@ export class Pipeline {
             runId,
             hypothesisId: h.id,
             verdict: r?.verdict ?? 'no_data',
-            rationale: r?.rationale ?? 'Модель не дала ответа по этой гипотезе',
+            rationale: r?.rationale ?? (byRef.size ? 'Модель не дала ответа по этой гипотезе' : 'Нет дословных цитат для проверки гипотезы'),
             supportIds: toIds(r?.supportIds ?? []),
             refuteIds: toIds(r?.refuteIds ?? []),
           },

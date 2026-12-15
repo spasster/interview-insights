@@ -6,9 +6,9 @@ import type { Turn } from '../core/types.js';
 import { countVerdict, stripRefs, unquotedMentions } from '../core/verdict.js';
 import { env } from '../env.js';
 import { createProvider } from '../llm/factory.js';
-import { Pipeline } from '../pipeline/pipeline.js';
+import { Pipeline, SIGNAL_BELOW } from '../pipeline/pipeline.js';
 import { PrismaService } from '../prisma.service.js';
-import { assertNotDemo } from '../studies/studies.service.js';
+import { assertNotDemo, lockStudy } from '../studies/studies.service.js';
 import { RUNS_QUEUE } from '../queue.js';
 
 const JOB_OPTS = { attempts: 2, backoff: { type: 'exponential', delay: 10_000 }, removeOnComplete: 100, removeOnFail: 100 };
@@ -47,26 +47,43 @@ export class RunsService {
 
   async start(studyId: string, password?: string) {
     this.checkPassword(password);
-    const study = await this.db.study.findUnique({ where: { id: studyId }, include: { _count: { select: { interviews: true } } } });
-    if (!study) throw new NotFoundException('Исследование не найдено');
-    assertNotDemo(study);
-    if (study._count.interviews === 0) throw new BadRequestException('Сначала загрузите хотя бы одну расшифровку');
-    const active = await this.db.run.findFirst({ where: { studyId, status: { in: ['queued', 'running'] } } });
-    if (active) throw new ConflictException({ message: 'Прогон уже идёт', runId: active.id });
-
-    const run = await this.pipeline().createRun(studyId);
+    const run = await this.db.$transaction(async (db) => {
+      await lockStudy(db, studyId);
+      if (!(await db.interview.count({ where: { studyId } })))
+        throw new BadRequestException('Сначала загрузите хотя бы одну расшифровку');
+      const active = await db.run.findFirst({ where: { studyId, status: { in: ['queued', 'running'] } } });
+      if (active) throw new ConflictException({ message: 'Прогон уже идёт', runId: active.id });
+      return this.pipeline().createRun(studyId, db);
+    });
     await this.queue.add('run', { runId: run.id }, { ...JOB_OPTS, jobId: run.id });
     return run;
   }
 
   async resume(runId: string, password?: string) {
     this.checkPassword(password);
-    const run = await this.db.run.findUnique({ where: { id: runId } });
+    const run = await this.db.run.findUnique({ where: { id: runId }, include: { study: { select: { isDemo: true } } } });
     if (!run) throw new NotFoundException('Прогон не найден');
+    assertNotDemo(run.study);
     if (run.status !== 'partial' && run.status !== 'failed') throw new ConflictException('Продолжить можно только прогон с ошибками');
     await this.pipeline().resetFailed(runId);
     await this.queue.add('run', { runId }, { ...JOB_OPTS, jobId: `${runId}-${Date.now()}` });
     return { id: runId, status: 'queued' };
+  }
+
+  async setExcluded(runId: string, observationId: string, excluded: boolean) {
+    const run = await this.db.run.findUnique({
+      where: { id: runId },
+      select: { status: true, study: { select: { isDemo: true } } },
+    });
+    if (!run) throw new NotFoundException('Прогон не найден');
+    assertNotDemo(run.study);
+    if (run.status !== 'done') throw new ConflictException('Изменять цитаты можно только в готовом отчёте');
+    const changed = await this.db.observation.updateMany({
+      where: { id: observationId, runId, quoteStatus: 'exact' },
+      data: { excluded },
+    });
+    if (!changed.count) throw new NotFoundException('Дословная цитата не найдена в этом отчёте');
+    return { id: observationId, excluded };
   }
 
   async get(runId: string) {
@@ -81,9 +98,11 @@ export class RunsService {
     });
     if (!run) throw new NotFoundException('Прогон не найден');
 
+    // Состав и номера фиксируются при создании разбора. Позже в исследование могут добавить файлы.
+    const interviewIds = run.steps.filter((s) => s.name.startsWith('extract:')).map((s) => s.name.slice('extract:'.length));
     const [observations, interviews, llm] = await Promise.all([
       this.db.observation.findMany({ where: { runId }, orderBy: [{ interviewId: 'asc' }, { turnIndex: 'asc' }] }),
-      this.db.interview.findMany({ where: { studyId: run.studyId }, orderBy: { createdAt: 'asc' } }),
+      this.db.interview.findMany({ where: { studyId: run.studyId, id: { in: interviewIds } } }),
       this.db.llmCall.aggregate({
         where: { runId },
         _count: true,
@@ -92,31 +111,51 @@ export class RunsService {
     ]);
     const failedCalls = await this.db.llmCall.count({ where: { runId, ok: false } });
 
-    const interviewInfo = new Map(
-      interviews.map((i, n) => [i.id, { id: i.id, n: n + 1, filename: i.filename, title: i.title, turns: i.turns as unknown as Turn[] }]),
-    );
+    const interviewInfo = new Map(interviews.map((i) => [
+      i.id,
+      { id: i.id, n: interviewIds.indexOf(i.id) + 1, filename: i.filename, title: i.title, turns: i.turns as unknown as Turn[] },
+    ]));
     const view = (o: (typeof observations)[number]) => {
       const i = interviewInfo.get(o.interviewId);
+      const turn = o.turnIndex !== null ? i?.turns[o.turnIndex] : null;
+      // Нормализация ищет по границам слов. Возвращаем кавычки и знаки конца фразы из источника.
+      let { start, end } = o;
+      if (turn && start !== null && end !== null) {
+        while (start > 0 && /[«[(]/u.test(turn.text[start - 1]!)) start--;
+        while (end < turn.text.length && /[»\]).!?…]/u.test(turn.text[end]!)) end++;
+      }
+      const source = turn && start !== null && end !== null ? turn.text.slice(start, end) : null;
       return {
         id: o.id,
-        quote: o.quote,
+        quote: source ?? o.quote,
+        modelQuote: o.quoteStatus === 'fuzzy' ? o.quote : null,
+        speaker: turn?.speaker ?? null,
         summary: o.summary,
         type: o.type,
         quoteStatus: o.quoteStatus,
         score: o.score,
         turnIndex: o.turnIndex,
-        start: o.start,
-        end: o.end,
-        timecode: o.turnIndex !== null ? (i?.turns[o.turnIndex]?.start ?? null) : null,
+        start,
+        end,
+        timecode: turn?.start ?? null,
         interview: i ? { id: i.id, n: i.n, filename: i.filename, title: i.title } : null,
       };
     };
-    const obsById = new Map(observations.map((o) => [o.id, view(o)]));
+    // В старых отчётах могли остаться ссылки на похожие фразы. Считаем только действующие аргументы.
+    const exact = observations.filter((o) => o.quoteStatus === 'exact' && interviewInfo.has(o.interviewId));
+    const evidence = exact.filter((o) => !o.excluded);
+    const byId = new Map(evidence.map((o) => [o.id, o]));
+    const resolve = (ids: string[]) => ids.map((id) => byId.get(id)).filter((o) => o !== undefined);
+    const review = observations.filter((o) => o.quoteStatus === 'fuzzy').map(view);
+    const rejected = observations.filter((o) => o.quoteStatus === 'not_found' || o.quoteStatus === 'interviewer').map(view);
     const inThemes = new Set(run.themes.flatMap((t) => t.observations.map((x) => x.observationId)));
 
     const stepView = run.steps.map((s) => {
-      const id = s.name.startsWith('extract:') ? s.name.slice(8) : null;
-      return { ...s, interview: id ? (interviewInfo.get(id) ? { n: interviewInfo.get(id)!.n, filename: interviewInfo.get(id)!.filename } : null) : null };
+      if (!s.name.startsWith('extract:')) return { ...s, interview: null };
+      const id = s.name.slice('extract:'.length);
+      // Некоторые источники могли удалить до появления блокировки. Их номера переиспользовать нельзя.
+      const filename = interviewInfo.get(id)?.filename ?? 'Интервью удалено';
+      return { ...s, interview: { n: interviewIds.indexOf(id) + 1, filename } };
     });
 
     return {
@@ -129,39 +168,45 @@ export class RunsService {
       finishedAt: run.finishedAt,
       study: run.study,
       steps: stepView,
-      themes: run.themes.map(({ observations: links, ...t }) => ({
-        ...t,
-        observations: links.map((l) => obsById.get(l.observationId)!).filter(Boolean),
-      })),
+      themes: run.themes
+        .map(({ observations: links, ...t }) => {
+          const obs = resolve(links.map((l) => l.observationId));
+          const respondentCount = new Set(obs.map((o) => o.interviewId)).size;
+          return { ...t, respondentCount, isSignal: respondentCount < SIGNAL_BELOW, observations: obs.map(view) };
+        })
+        .filter((t) => t.respondentCount > 0),
       hypotheses: run.hypotheses
-        .sort((a, b) => a.hypothesis.code.localeCompare(b.hypothesis.code))
+        .sort((a, b) => a.hypothesis.code.localeCompare(b.hypothesis.code, 'en', { numeric: true }))
         .map((h) => {
-          const support = h.supportIds.map((id) => observations.find((o) => o.id === id)).filter((o) => o !== undefined);
-          const refute = h.refuteIds.map((id) => observations.find((o) => o.id === id)).filter((o) => o !== undefined);
+          const support = resolve(h.supportIds);
+          const refute = resolve(h.refuteIds);
+          const ids = new Set([...h.supportIds, ...h.refuteIds]);
+          const removed = exact.filter((o) => o.excluded && ids.has(o.id));
+          const numbers = (rows: typeof exact) => rows.map((o) => interviewInfo.get(o.interviewId)!.n);
           return {
             code: h.hypothesis.code,
             text: h.hypothesis.text,
             verdict: h.verdict,
             rationale: stripRefs(h.rationale),
-            count: countVerdict(h.verdict, support, refute, interviews.length),
-            /** Интервью из обоснования, у которых нет цитат по этой гипотезе. */
-            unquoted: unquotedMentions(
-              h.rationale,
-              [...support, ...refute].map((o) => interviewInfo.get(o.interviewId)?.n ?? 0),
-            ),
+            count: countVerdict(h.verdict, support, refute, interviewIds.length),
+            // Отделяем ручную правку от изначально неподкреплённого довода модели.
+            excludedFrom: [...new Set(numbers(removed))].sort((a, b) => a - b),
+            unquoted: unquotedMentions(h.rationale, numbers([...support, ...refute, ...removed])),
             support: support.map(view),
             refute: refute.map(view),
           };
         }),
       /** Проверенные цитаты, которые не вошли ни в одну тему. */
-      unthemed: observations.filter((o) => ['exact', 'fuzzy'].includes(o.quoteStatus) && !inThemes.has(o.id)).map(view),
+      unthemed: evidence.filter((o) => !inThemes.has(o.id)).map(view),
+      review,
+      excluded: exact.filter((o) => o.excluded).map(view),
       /** Цитаты, которые не нашлись в исходнике или принадлежат интервьюеру: в отчёт не идут, показываем для прозрачности. */
-      rejected: observations.filter((o) => o.quoteStatus === 'not_found' || o.quoteStatus === 'interviewer').map(view),
+      rejected,
       stats: {
         observations: observations.length,
-        exact: observations.filter((o) => o.quoteStatus === 'exact').length,
-        fuzzy: observations.filter((o) => o.quoteStatus === 'fuzzy').length,
-        rejected: observations.filter((o) => o.quoteStatus === 'not_found' || o.quoteStatus === 'interviewer').length,
+        exact: exact.length,
+        fuzzy: review.length,
+        rejected: rejected.length,
         llmCalls: llm._count,
         llmFailedCalls: failedCalls,
         inputTokens: llm._sum.inputTokens ?? 0,

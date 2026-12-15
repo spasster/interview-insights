@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Сайдбар: список исследований из GET /studies; у открытого — ссылки на отчёт и на интервью.
 const route = useRoute();
+const { data: access, error: accessError, refresh: retryAccess } = useAsyncData('capabilities', () => api<Capabilities>('/capabilities'));
 const { data: all, error, refresh } = useAsyncData('studies', () => api<StudyListItem[]>('/studies'), { lazy: true });
 // Только демо и исследования, созданные в этом браузере (см. myStudies)
 const studies = computed(() => visibleStudies(all.value));
@@ -36,9 +37,14 @@ const lastReport = (s: StudyListItem) => (s.lastRun && ['done', 'partial'].inclu
         <div v-else-if="!studies" class="skeleton" style="margin: 8px; width: 70%" />
         <p v-else-if="!studies.length" class="side-note">Пока нет</p>
       </nav>
-      <div class="side-foot"><ThemeToggle with-label /><span class="spacer" /><NuxtLink v-if="route.path !== '/'" to="/studies/new" class="btn small" title="Создать исследование">+ Новое</NuxtLink></div>
+      <div class="side-foot"><ThemeToggle with-label /><span class="spacer" /><NuxtLink v-if="access && !access.demoOnly && route.path !== '/'" to="/studies/new" class="btn small" title="Создать исследование">+ Новое</NuxtLink></div>
     </aside>
-    <NuxtPage />
+    <main v-if="accessError" class="content">
+      <p class="notice bad">Не удалось узнать режим доступа. {{ errorText(accessError) }}</p>
+      <button class="btn block" @click="retryAccess()">Повторить</button>
+    </main>
+    <NuxtPage v-else-if="access" />
+    <main v-else class="content"><div class="skeleton" style="width: 55%" /></main>
   </div>
 </template>
 

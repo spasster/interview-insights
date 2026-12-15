@@ -1,5 +1,10 @@
-import { Controller, Get, Headers, Param, Post } from '@nestjs/common';
+import { Body, Controller, Get, Headers, Param, Patch, Post } from '@nestjs/common';
+import { z } from 'zod';
+import { DemoRead } from '../demo.guard.js';
+import { ZodPipe } from '../zod.pipe.js';
 import { RunsService } from './runs.service.js';
+
+const reviewSchema = z.strictObject({ excluded: z.boolean() });
 
 @Controller()
 export class RunsController {
@@ -11,8 +16,18 @@ export class RunsController {
   }
 
   @Get('runs/:id')
+  @DemoRead('runs')
   get(@Param('id') id: string) {
     return this.runs.get(id);
+  }
+
+  @Patch('runs/:id/observations/:observationId')
+  review(
+    @Param('id') runId: string,
+    @Param('observationId') observationId: string,
+    @Body(new ZodPipe(reviewSchema)) body: z.infer<typeof reviewSchema>,
+  ) {
+    return this.runs.setExcluded(runId, observationId, body.excluded);
   }
 
   @Post('runs/:id/resume')

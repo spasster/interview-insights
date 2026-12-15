@@ -154,6 +154,25 @@ describe('quotes', () => {
     expect(m.score).toBeGreaterThanOrEqual(0.9);
   });
 
+  it.each(['хочу платить за подписку каждый месяц', 'Я хочу платить за подписку каждый месяц'])(
+    'не теряет отрицание при проверке «%s»',
+    (quote) => {
+      const text = 'Я не хочу платить за подписку каждый месяц.';
+      const source = [{ ...turns[1]!, text }];
+      const m = verifyQuote(quote, source, 'Спикер 1');
+      expect(m.status).toBe('fuzzy');
+      expect(text.slice(m.start, m.end)).toContain('не хочу платить');
+      expect(verifyQuote('не хочу платить за подписку', source, 'Спикер 1').status).toBe('exact');
+    },
+  );
+
+  it('потерянный ноль в сумме требует проверки', () => {
+    const text = 'Я уже платил за курс 2500 рублей в месяц.';
+    const m = verifyQuote(text.replace('2500', '250'), [{ ...turns[1]!, text }], 'Спикер 1');
+    expect(m.status).toBe('fuzzy');
+    expect(text.slice(m.start, m.end)).toContain('2500');
+  });
+
   it('пересказ своими словами не проходит даже как fuzzy', () => {
     expect(verifyQuote('записи накапливаются и я их не открываю', turns, 'Спикер 1').status).toBe('not_found');
   });
@@ -203,9 +222,14 @@ describe('countVerdict', () => {
     expect(countVerdict('mixed', o('a'), o('b'), 5).mismatch).toBe(false);
     expect(countVerdict('mixed', o('a', 'b'), [], 5).mismatch).toBe(true);
   });
-  it('«мало данных» при цитатах из половины интервью — расхождение', () => {
+  it('односторонних цитат ровно из половины интервью недостаточно для подтверждения', () => {
     expect(countVerdict('no_data', o('a'), [], 5).mismatch).toBe(false);
+    expect(countVerdict('no_data', o('a', 'b'), [], 4).mismatch).toBe(false);
     expect(countVerdict('no_data', o('a', 'b', 'c'), [], 5).mismatch).toBe(true);
+  });
+  it('проверяет mixed даже при явном перевесе одной стороны', () => {
+    expect(countVerdict('mixed', o('a', 'b', 'c'), o('d'), 5).mismatch).toBe(true);
+    expect(countVerdict('mixed', o('a', 'b', 'c'), o('d', 'e'), 5).mismatch).toBe(false);
   });
 });
 

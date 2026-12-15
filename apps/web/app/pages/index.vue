@@ -2,6 +2,7 @@
 // Не блокируем рендер ожиданием: пока список едет, показываем скелетоны
 const { data: all, error, status, refresh } = useAsyncData('studies', () => api<StudyListItem[]>('/studies'), { lazy: true });
 // Только демо и исследования, созданные в этом браузере (см. myStudies)
+const access = useCapabilities();
 const studies = computed(() => visibleStudies(all.value));
 const demo = computed(() => studies.value?.find((s) => s.isDemo));
 const demoTo = computed(() => (demo.value ? (demo.value.lastRun ? `/runs/${demo.value.lastRun.id}` : `/studies/${demo.value.id}`) : '/'));
@@ -16,16 +17,19 @@ const mark = (s: RunStatus) => (s === 'done' ? '●' : s === 'failed' ? '✕' : 
     <div class="scroll">
       <main class="content narrow">
         <header class="head">
-          <h1 class="value">Загрузите 3–10 расшифровок интервью — получите вердикт по гипотезам и темы. Каждую цитату код сверяет с расшифровкой.</h1>
-          <ol class="steps">
-            <li><span class="mono">1</span>Создайте исследование и впишите гипотезы</li>
-            <li><span class="mono">2</span>Загрузите расшифровки</li>
+          <h1 class="value">Какие гипотезы подтверждают интервью?</h1>
+          <p class="goal">Сравните аргументы за и против. Сервис сверяет каждую цитату с расшифровкой. Нажмите на фразу, чтобы увидеть весь разговор.</p>
+          <ol v-if="!access?.demoOnly" class="steps">
+            <li><span class="mono">1</span>Создайте исследование</li>
+            <li><span class="mono">2</span>Загрузите 3–10 расшифровок</li>
             <li><span class="mono">3</span>Откройте отчёт</li>
           </ol>
           <div class="row" style="margin-top: 18px">
-            <NuxtLink to="/studies/new" class="btn primary">Новое исследование</NuxtLink>
-            <NuxtLink v-if="demo" :to="demoTo" class="btn">Открыть пример</NuxtLink>
+            <NuxtLink v-if="demo" :to="demoTo" class="btn primary">Открыть демо-отчёт</NuxtLink>
+            <NuxtLink v-if="!access?.demoOnly" to="/studies/new" class="btn" :class="{ primary: !demo }">Новое исследование</NuxtLink>
           </div>
+          <p v-if="demo" class="hint">{{ demo.interviewCount }} синтетических интервью · отчёт уже готов</p>
+          <RunAvailability />
         </header>
 
         <div v-if="status === 'pending' && !all" class="block stack" style="--gap: 10px">
@@ -41,7 +45,7 @@ const mark = (s: RunStatus) => (s === 'done' ? '●' : s === 'failed' ? '✕' : 
 
         <ul v-else class="lst block">
           <li v-for="s in studies" :key="s.id" class="row-item">
-            <NuxtLink :to="`/studies/${s.id}`" class="item">
+            <NuxtLink :to="s.isDemo && s.lastRun ? `/runs/${s.lastRun.id}` : `/studies/${s.id}`" class="item">
               <span class="tl">{{ s.title }}<span v-if="s.isDemo" class="sig">пример</span></span>
               <span v-if="s.lastRun" class="st" :class="RUN_STATUS[s.lastRun.status].cls">{{ mark(s.lastRun.status) }} {{ RUN_STATUS[s.lastRun.status].text }}</span>
               <span v-else class="st muted">○ нет разбора</span>
@@ -52,6 +56,12 @@ const mark = (s: RunStatus) => (s === 'done' ? '●' : s === 'failed' ? '✕' : 
             </NuxtLink>
           </li>
         </ul>
+
+        <div v-if="demo && !access?.demoOnly" class="block">
+          <div class="block-h"><h2>Попробовать на примере</h2></div>
+          <p class="muted">Скопируйте бриф и расшифровки Disco. Проверьте роли участников и запустите свой разбор{{ access?.runMode === 'unconfigured' ? ' после подключения модели' : '' }}.</p>
+          <CopyDemo :study-id="demo.id" style="margin-top: 12px" />
+        </div>
       </main>
     </div>
   </div>

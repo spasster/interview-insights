@@ -120,6 +120,8 @@ model Observation {
   summary     String
   type        ObservationType
   quoteStatus QuoteStatus
+  /// Исследователь исключил цитату из аргументов, но может вернуть её в отчёт.
+  excluded    Boolean     @default(false)
   score       Float
   /// Позиция цитаты в тексте реплики, для подсветки
   start       Int?
@@ -172,7 +174,7 @@ model HypothesisResult {
 model LlmCall {
   id           String   @id @default(cuid())
   runId        String?
-  run          Run?     @relation(fields: [runId], references: [id], onDelete: SetNull)
+  run          Run?     @relation(fields: [runId], references: [id], onDelete: Cascade)
   step         String
   provider     String
   model        String

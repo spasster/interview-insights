@@ -16,7 +16,7 @@ export interface StudyListItem {
 export interface InterviewSummary {
   id: string; filename: string; format: string; title: string | null; interviewer: string;
   pii: Record<string, number>; createdAt: string;
-  turnCount: number; speakers: string[]; samples: Record<string, string>; durationSec: number | null;
+  locked: boolean; turnCount: number; speakers: string[]; samples: Record<string, string>; durationSec: number | null;
 }
 
 export interface Study {
@@ -33,6 +33,7 @@ export interface UploadResult { filename: string; ok: boolean; error?: string; i
 
 export interface ObservationView {
   id: string; quote: string; summary: string; type: ObsType; quoteStatus: QuoteStatus; score: number;
+  speaker: string | null; modelQuote: string | null;
   turnIndex: number | null; start: number | null; end: number | null; timecode: number | null;
   interview: { id: string; n: number; filename: string; title: string | null } | null;
 }
@@ -53,7 +54,7 @@ export interface HypothesisView {
   /** Счёт по цитатам считает код; mismatch — вердикт модели с ним не сходится. */
   count: { forN: number; againstN: number; total: number; mismatch: boolean };
   /** Номера интервью, которые модель упомянула в обосновании, но цитат оттуда к гипотезе нет. */
-  unquoted: number[];
+  unquoted: number[]; excludedFrom: number[];
   support: ObservationView[]; refute: ObservationView[];
 }
 
@@ -62,6 +63,7 @@ export interface RunReport {
   createdAt: string; finishedAt: string | null;
   study: { id: string; title: string; goal: string | null; isDemo: boolean };
   steps: RunStep[]; themes: Theme[]; hypotheses: HypothesisView[];
+  review: ObservationView[]; excluded: ObservationView[];
   unthemed: ObservationView[]; rejected: ObservationView[];
   stats: {
     observations: number; exact: number; fuzzy: number; rejected: number;
@@ -83,8 +85,7 @@ export function errorText(e: unknown): string {
 
 export const isNotFound = (e: unknown) => (e as { statusCode?: number } | null)?.statusCode === 404;
 
-// Исследования, созданные в этом браузере. Это не защита, а чтобы проверяющие на общем стенде не видели чужие
-// исследования: сервер отдаёт всё подряд, список просто фильтруется по id из localStorage.
+// В локальном режиме запоминаем свои исследования для списка. Доступ на публичном стенде ограничивает API.
 const MY_KEY = 'my-studies';
 export const myStudies = {
   get: (): string[] => {
@@ -107,8 +108,12 @@ export const visibleStudies = (list: StudyListItem[] | null | undefined) => {
 
 export const api = <T>(path: string, opts: Parameters<typeof $fetch>[1] = {}) => $fetch<T>(`/api${path}`, opts as never);
 
-const PASSWORD_KEY = 'run-password';
-export const runPassword = {
-  get: () => (import.meta.client ? (localStorage.getItem(PASSWORD_KEY) ?? '') : ''),
-  set: (v: string) => localStorage.setItem(PASSWORD_KEY, v),
-};
+export interface Capabilities {
+  demoOnly: boolean;
+  runMode: 'demo' | 'unconfigured' | 'password' | 'ready';
+}
+
+export const useCapabilities = () => useNuxtData<Capabilities>('capabilities').data;
+
+// Пароль живёт только в памяти текущей вкладки.
+export const useRunPassword = () => useState('run-password', () => '');

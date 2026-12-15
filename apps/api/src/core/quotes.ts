@@ -3,7 +3,7 @@ import type { Turn } from './types.js';
 /**
  * Проверка цитат: каждая цитата от LLM ищется в исходной (замаскированной) расшифровке.
  * exact — нашлась дословно (с точностью до регистра, ё/е, пунктуации и пробелов);
- * fuzzy — похожа на кусок реплики на ≥ FUZZY_MIN, уходит в «на проверку»;
+ * fuzzy — похожа на кусок реплики на ≥ FUZZY_MIN или потеряла отрицание, требует проверки;
  * interviewer — это слова интервьюера, а не респондента;
  * not_found — выдумана или пересказана, отбрасываем.
  */
@@ -70,6 +70,16 @@ function toOriginal(n: Normalized, normStart: number, normEnd: number) {
   return { start: n.map[normStart]!, end: n.map[normEnd - 1]! + 1 };
 }
 
+// «Хочу платить» дословно встречается в «не хочу платить», но меняет смысл.
+// В таком случае подсвечиваем фрагмент вместе с отрицанием и исключаем из выводов.
+function checkNegation(m: QuoteMatch, turn: Turn): QuoteMatch {
+  const prefix = turn.text.slice(0, m.start).match(/(?<![\p{L}\p{N}])(?:не|ни)\s+$/iu);
+  if (!prefix) return m;
+  const start = prefix.index!;
+  const length = m.end! - start;
+  return { ...m, status: 'fuzzy', start, score: Math.min(m.score, 1 - prefix[0].length / length) };
+}
+
 function findExact(quote: string, turn: Turn): QuoteMatch | null {
   const nt = normalize(turn.text);
   // Только по границам слов: иначе обрезанное «пофи» засчитывается как дословное «пофиг»
@@ -124,7 +134,7 @@ export function verifyQuote(
 
   for (const t of respondent) {
     const m = findExact(q, t);
-    if (m) return m;
+    if (m) return checkNegation(m, t);
   }
   for (const t of ordered.filter((t) => t.speaker === interviewer)) {
     const m = findExact(q, t);
@@ -133,7 +143,9 @@ export function verifyQuote(
   let best: QuoteMatch | null = null;
   for (const t of respondent) {
     const m = findFuzzy(q, t);
-    if (m && (!best || m.score > best.score)) best = m;
+    if (!m) continue;
+    const candidate = checkNegation(m, t);
+    if (!best || candidate.score > best.score) best = candidate;
   }
   return best ?? { status: 'not_found', score: 0 };
 }

@@ -36,7 +36,23 @@ async function importDemo() {
   if (!existsSync(FILE)) return console.log('seed: нет seed/demo.json, пропускаю');
   // Prisma 7 ждёт Date, а не ISO-строку
   const d = JSON.parse(readFileSync(FILE, 'utf8'), (k, v) => (k.endsWith('At') && typeof v === 'string' ? new Date(v) : v));
-  if (await db.study.findUnique({ where: { id: d.study.id } })) return console.log('seed: демо уже загружено');
+  const existing = await db.study.findUnique({ where: { id: d.study.id } });
+  if (existing) {
+    // Обновляем только разметку и имена файлов готового примера, не затрагивая личные исследования.
+    if (existing.isDemo) await db.$transaction([
+      ...d.interviews.map((i: { id: string; filename: string }) =>
+        db.interview.updateMany({ where: { studyId: existing.id, id: i.id, filename: { not: i.filename } }, data: { filename: i.filename } }),
+      ),
+      db.observation.updateMany({
+        where: {
+          runId: d.run.id, run: { studyId: existing.id }, excluded: false,
+          id: { in: d.observations.filter((o: { excluded?: boolean }) => o.excluded).map((o: { id: string }) => o.id) },
+        },
+        data: { excluded: true },
+      }),
+    ]);
+    return console.log('seed: демо уже загружено');
+  }
   await db.$transaction([
     db.study.create({ data: d.study }),
     db.hypothesis.createMany({ data: d.hypotheses }),

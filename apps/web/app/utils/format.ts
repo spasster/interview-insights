@@ -81,15 +81,28 @@ export const stepTitle = (name: string, interview: { n: number; filename: string
 };
 
 export const quoteRef = (o: ObservationView) =>
-  [o.interview ? `И${o.interview.n}` : null, o.timecode !== null ? timecode(o.timecode) : null].filter(Boolean).join(' · ');
+  [o.interview ? `И${o.interview.n}` : null, o.timecode !== null ? timecode(o.timecode) : null, o.speaker].filter(Boolean).join(' · ');
+
+export const quoteWithSource = (o: ObservationView) => `«${o.quote}» — ${quoteRef(o)}`;
+
+export function bothSides(h: HypothesisView) {
+  const against = new Set(h.refute.map((o) => o.interview?.n));
+  const shared = h.support.map((o) => o.interview?.n).filter((n): n is number => !!n && against.has(n));
+  return [...new Set(shared)].sort((a, b) => a - b).map((n) => `И${n}`).join(', ');
+}
+
+export const reviewChange = (h: HypothesisView) =>
+  `При проверке исключили цитаты из ${h.excludedFrom.map((n) => 'И' + n).join(', ')}.`;
+
+export const editedNote = 'Счёт обновлён после ручной проверки. Тексты и вердикты модели сохранены в исходном виде.';
 
 /** Отчёт в Markdown: команда вставит его в Confluence, Notion или issue. */
 export function reportMarkdown(r: RunReport): string {
-  // Интервью по номерам: файл и заголовок берём из шагов и цитат, список печатаем один раз
-  const ivs = new Map<number, { filename: string; title: string | null }>();
-  for (const s of r.steps) if (s.interview) ivs.set(s.interview.n, { filename: s.interview.filename, title: null });
+  // Исходные имена файлов могут содержать личные данные.
+  const ivs = new Map<number, string>();
+  for (const s of r.steps) if (s.interview) ivs.set(s.interview.n, `Расшифровка ${s.interview.n}`);
   const all = [...r.hypotheses.flatMap((h) => [...h.support, ...h.refute]), ...r.themes.flatMap((t) => t.observations), ...r.unthemed];
-  for (const o of all) if (o.interview) ivs.set(o.interview.n, { filename: o.interview.filename, title: o.interview.title });
+  for (const o of all) if (o.interview?.title) ivs.set(o.interview.n, o.interview.title);
   const nums = [...ivs.keys()].sort((a, b) => a - b);
   const side = (h: HypothesisView, n: number) => {
     const f = h.support.some((o) => o.interview?.n === n);
@@ -99,20 +112,22 @@ export function reportMarkdown(r: RunReport): string {
   const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   const pipe = (t: string) => t.replace(/\|/g, '\\|');
   const unq = (h: HypothesisView) => (h.unquoted ?? []).map((n) => `И${n}`).join(', ');
-  // Только «И2 · 15:28»: имя файла — в списке интервью выше
-  const q = (o: ObservationView) => [`> «${o.quote}» — ${quoteRef(o)}`, ''];
+  const q = (o: ObservationView) => [`> ${quoteWithSource(o)}`, ''];
 
   const out: string[] = [`# ${r.study.title}`, ''];
   if (r.study.goal) out.push(`**Цель:** ${r.study.goal}`, '');
   out.push(
-    `Разбор ${dateTime(r.createdAt)}, ${r.model}. Цитат проверено по расшифровкам: ${r.stats.exact + r.stats.fuzzy}, отброшено: ${r.stats.rejected}.`,
+    `Разбор ${dateTime(r.createdAt)}, ${r.model}. Дословных совпадений — ${r.stats.exact} (из них исключено вручную — ${r.excluded.length}), на проверку — ${r.review.length}, отброшено — ${r.stats.rejected}.`,
     '',
   );
+  if (r.provider === 'mock') out.push('**Тестовый разбор без модели.**', '');
+  if (r.study.isDemo) out.push('Пример на синтетических данных.', '');
+  if (r.status === 'partial') out.push('**Частичный отчёт.** Некоторые шаги не завершены.', '');
+  if (r.excluded.length) out.push(editedNote, '');
   if (nums.length) {
     out.push('**Интервью:**', '');
     for (const n of nums) {
-      const iv = ivs.get(n)!;
-      out.push(`- И${n} — ${iv.filename}${iv.title ? `, ${iv.title}` : ''}`);
+      out.push(`- И${n} — ${ivs.get(n)}`);
     }
     out.push('');
   }
@@ -125,13 +140,15 @@ export function reportMarkdown(r: RunReport): string {
     }
     out.push(
       '',
-      '+ цитата «за», − «против», ± и то и другое, · цитат нет. Вердикт ставит модель; код считает интервью с цитатами: «подтверждается» — если «за» больше половины и вдвое больше, чем «против». ≠ — вердикт не сходится с этим счётом.',
+      '+ цитата «за», − «против», ± и то и другое, · цитат нет. Вердикт даёт модель. Для подтверждения нужны цитаты за более чем в половине интервью и как минимум двукратный перевес. ≠ — вердикт не сходится с этим счётом.',
       '',
     );
     for (const h of r.hypotheses) {
       out.push(`### ${h.code}. ${h.text}`, '', `**${VERDICT_BADGE[h.verdict]}.** ${h.rationale}`, '');
       const c = h.count;
       out.push(`За — ${c.forN} из ${c.total} ${plural(c.total, ['интервью', 'интервью', 'интервью'])}, против — ${c.againstN}${c.mismatch ? '. ≠ Вердикт модели не сходится со счётом по цитатам.' : '.'}`, '');
+      if (h.excludedFrom.length) out.push(reviewChange(h), '');
+      if (bothSides(h)) out.push(`Обе позиции встречаются в ${bothSides(h)}.`, '');
       if (h.unquoted?.length) out.push(`≠ Модель упоминает ${unq(h)}, но цитат оттуда по этой гипотезе нет — довод не проверить по отчёту.`, '');
       if (h.support.length) out.push('За:', '', ...h.support.flatMap(q));
       if (h.refute.length) out.push('Против:', '', ...h.refute.flatMap(q));
@@ -141,6 +158,11 @@ export function reportMarkdown(r: RunReport): string {
   for (const t of r.themes) {
     const who = `${t.respondentCount} из ${nums.length} ${plural(nums.length, ['интервью', 'интервью', 'интервью'])}${t.isSignal ? ', сигнал' : ''}`;
     out.push(`### ${t.title} (${who})`, '', t.description, '', ...t.observations.flatMap(q));
+  }
+  if (r.unthemed.length) out.push('## Цитаты без темы', '', ...r.unthemed.flatMap(q));
+  if (r.review.length) {
+    out.push('## На проверку', '', 'Эти фрагменты не учитываются в счёте. Ниже приведён текст из расшифровок.', '');
+    for (const o of r.review) out.push(`- ${quoteWithSource(o)} (расхождение с моделью)`, '');
   }
   if (typeof window !== 'undefined') out.push('---', '', `Отчёт: ${window.location.href}`, '');
   return out.join('\n');

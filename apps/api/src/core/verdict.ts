@@ -5,7 +5,7 @@ export interface VerdictCount {
   forN: number;
   /** Интервью, где есть цитата «против». */
   againstN: number;
-  /** Всего интервью в исследовании. */
+  /** Всего интервью в этом разборе. */
   total: number;
   /** Вердикт модели не сходится со счётом по цитатам. */
   mismatch: boolean;
@@ -25,12 +25,11 @@ export function countVerdict(
   const againstN = new Set(refute.map((o) => o.interviewId)).size;
   // «Подтверждается» — за больше половины интервью и минимум вдвое больше, чем против; «опровергается» — наоборот.
   const clear = (yes: number, no: number) => yes > total / 2 && yes >= 2 * no;
-  const mismatch =
-    (verdict === 'supported' && !clear(forN, againstN)) ||
-    (verdict === 'refuted' && !clear(againstN, forN)) ||
-    (verdict === 'mixed' && (forN === 0 || againstN === 0)) ||
-    (verdict === 'no_data' && forN + againstN >= Math.max(2, Math.ceil(total / 2)));
-  return { forN, againstN, total, mismatch };
+  let expected: Verdict = 'no_data';
+  if (clear(forN, againstN)) expected = 'supported';
+  else if (clear(againstN, forN)) expected = 'refuted';
+  else if (forN && againstN) expected = 'mixed';
+  return { forN, againstN, total, mismatch: verdict !== expected };
 }
 
 /** Модель ссылается на наблюдения внутренними id «(o5, o73)» — читателю отчёта они ничего не говорят. */

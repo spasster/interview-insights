@@ -1,4 +1,6 @@
 <script setup lang="ts">
+const access = useCapabilities();
+if (access.value?.demoOnly) await navigateTo('/', { replace: true });
 const activeStudy = useState<string | null>('activeStudy');
 activeStudy.value = null;
 const title = ref('');
@@ -42,7 +44,8 @@ async function submit() {
     <div class="scroll">
       <main class="content narrow">
         <header class="head"><h1>Новое исследование</h1></header>
-        <form class="block stack" style="--gap: 22px" @submit.prevent="submit">
+        <RunAvailability />
+        <form v-if="!access?.demoOnly" class="block stack" style="--gap: 22px" @submit.prevent="submit">
           <div>
             <label for="title">Название</label>
             <input id="title" v-model="title" type="text" placeholder="Например: онбординг в мобильном банке" maxlength="200" :aria-invalid="!!titleError" :aria-describedby="titleError ? 'title-err' : undefined" :class="{ invalid: titleError }" />
@@ -56,7 +59,7 @@ async function submit() {
           </div>
 
           <div>
-            <label for="hyp">Гипотезы <span class="meta">— по одной на строку, до 10</span></label>
+            <label for="hyp">Гипотезы <span class="meta">— необязательно, по одной на строку, до 10</span></label>
             <textarea id="hyp" v-model="hypothesesText" rows="5" placeholder="Например: школьники бросают подготовку из-за скуки, а не из-за сложности&#10;Решение о платном курсе принимают родители" />
             <p class="hint">
               По каждой гипотезе будет вердикт и цитаты «за» и «против».
@@ -64,6 +67,7 @@ async function submit() {
             </p>
           </div>
 
+          <p class="hint">Используйте тестовые данные. Автоматическая маскировка может пропустить личные сведения.</p>
           <div v-if="error" class="notice bad">{{ error }}</div>
 
           <div class="row">

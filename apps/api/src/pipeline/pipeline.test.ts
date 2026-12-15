@@ -10,6 +10,7 @@ import { LlmClient } from '../llm/llm.client.js';
 import { MockProvider, type MockFailure } from '../llm/mock.provider.js';
 import { FatalLlmError, type LlmProvider, type ProviderRequest } from '../llm/types.js';
 import { Pipeline } from './pipeline.js';
+import { extractionSchema, themesSchema } from './schemas.js';
 
 // Интеграционный тест: нужна база из `docker compose up -d postgres`.
 const DEMO = join(import.meta.dirname, '../../../../demo/disco-ege/interviews');
@@ -68,11 +69,63 @@ describe('pipeline с mock-LLM', () => {
     const themes = await db.theme.findMany({ where: { runId: run.id }, include: { observations: { include: { observation: true } } } });
     expect(themes.length).toBeGreaterThan(0);
     // В темы попадают только проверенные цитаты
-    expect(themes.flatMap((t) => t.observations).every((x) => x.observation.quoteStatus !== 'not_found')).toBe(true);
+    expect(themes.flatMap((t) => t.observations).every((x) => x.observation.quoteStatus === 'exact')).toBe(true);
     expect(await db.hypothesisResult.count({ where: { runId: run.id } })).toBe(1);
 
     const calls = await db.llmCall.findMany({ where: { runId: run.id } });
     expect(calls.every((c) => c.ok)).toBe(true);
+  });
+
+  it.each([true, false])('маскирует бриф и оставляет сомнительные цитаты только на проверку (есть точные: %s)', async (hasExact) => {
+    const study = await makeStudy(0);
+    await db.study.update({
+      where: { id: study.id },
+      data: { title: 'Пилот pilot@example.com', goal: hasExact ? null : 'Пилот goal@example.com' },
+    });
+    await db.hypothesis.updateMany({ where: { studyId: study.id }, data: { text: 'Пишут на team@example.com' } });
+    const text = 'Я не хочу платить за подписку каждый месяц. Занимаюсь два раза в неделю.';
+    await db.interview.create({
+      data: {
+        studyId: study.id, filename: 'personal-file.txt', format: 'txt', interviewer: 'Спикер 1',
+        turns: [{ index: 0, speaker: 'Спикер 2', start: 5, text }], pii: {},
+      },
+    });
+    const prompts: string[] = [];
+    const provider: LlmProvider = {
+      name: `review-${study.id}`,
+      model: 'mock',
+      async complete(req) {
+        prompts.push(req.prompt);
+        if (req.schema === extractionSchema) {
+          const observations = [{ turn: 0, type: 'need', quote: 'хочу платить за подписку каждый месяц', summary: 'Потеряно отрицание' }];
+          if (hasExact) observations.push({ turn: 0, type: 'behavior', quote: 'Занимаюсь два раза в неделю', summary: 'Частота занятий' });
+          return { data: { observations } };
+        }
+        if (req.schema === themesSchema)
+          return { data: { themes: [{ title: 'Занятия', description: 'Частота', observationIds: ['o1', 'o1'] }] } };
+        return { data: req.mock() };
+      },
+    };
+    const pipeline = new Pipeline(db, new LlmClient(provider, prismaLlmStore(db), noSleep));
+    const run = await pipeline.createRun(study.id);
+    await pipeline.execute(run.id);
+
+    expect(prompts).toHaveLength(hasExact ? 3 : 1);
+    expect(prompts.join(' ')).not.toMatch(/example\.com|personal-file/);
+    expect(prompts[0]).toContain('Пилот [ПОЧТА]');
+    expect(prompts[0]).toContain('Пишут на [ПОЧТА]');
+    expect(prompts.slice(1).join(' ')).not.toMatch(/Потеряно отрицание|хочу платить/);
+    if (hasExact) expect(prompts[2]).toContain('Всего интервью в разборе: 1');
+    const result = await db.run.findUniqueOrThrow({
+      where: { id: run.id }, include: { observations: true, themes: { include: { observations: true } }, hypotheses: true },
+    });
+    expect(result.status).toBe('done');
+    expect(result.observations.some((o) => o.quoteStatus === 'fuzzy')).toBe(true);
+    const exactIds = result.observations.filter((o) => o.quoteStatus === 'exact').map((o) => o.id);
+    expect(exactIds).toHaveLength(hasExact ? 1 : 0);
+    expect(result.themes.flatMap((t) => t.observations.map((o) => o.observationId))).toEqual(exactIds);
+    expect(result.hypotheses[0]?.supportIds).toEqual(exactIds);
+    if (!hasExact) expect(result.hypotheses[0]?.verdict).toBe('no_data');
   });
 
   it('переживает 429 и мусорный JSON: повторяет и доходит до конца', async () => {

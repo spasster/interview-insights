@@ -77,7 +77,7 @@ function drop(e: DragEvent) {
     </label>
 
     <ul v-if="rows.length" class="files">
-      <li v-for="r in rows" :key="r.name">
+      <li v-for="(r, i) in rows" :key="i">
         <span class="meta" :class="{ 'st-ok': r.state === 'ok', 'st-bad': r.state === 'error' }">
           {{ r.state === 'ok' ? 'загружен' : r.state === 'error' ? 'не загружен' : 'загружаю' }}
         </span>

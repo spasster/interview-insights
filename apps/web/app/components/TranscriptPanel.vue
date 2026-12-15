@@ -3,21 +3,24 @@
 const props = defineProps<{ o: ObservationView; interviews: { n: number; filename: string }[] }>();
 const emit = defineEmits<{ close: []; 'open-iv': [n: number] }>();
 
-const cache = useState<Record<string, Interview>>('interviews', () => ({}));
+const cache: Record<string, Interview> = {};
 const interview = ref<Interview | null>(null);
 const error = ref('');
 const body = ref<HTMLElement>();
 
 async function load() {
   const id = props.o.interview!.id;
+  interview.value = null;
   error.value = '';
   try {
-    interview.value = cache.value[id] ??= await api<Interview>(`/interviews/${id}`);
+    const data = cache[id] ??= await api<Interview>(`/interviews/${id}`);
+    if (props.o.interview?.id !== id) return;
+    interview.value = data;
     await nextTick();
     const hit = body.value?.querySelector<HTMLElement>('.hit');
     if (hit && body.value) body.value.scrollTop = hit.offsetTop - body.value.clientHeight / 2 + hit.clientHeight / 2;
   } catch (e) {
-    error.value = errorText(e);
+    if (props.o.interview?.id === id) error.value = errorText(e);
   }
 }
 watch(() => props.o.id, load, { immediate: true });
@@ -50,8 +53,10 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
       <p class="mono">{{ o.interview!.filename }}<template v-if="interview"> · {{ interview.turns.length }} реплик</template></p>
       <div class="pane-q">
         <span class="label">{{ OBS_TYPE[o.type] }}<template v-if="o.timecode !== null"> · {{ timecode(o.timecode) }}</template> · {{ o.quoteStatus === 'fuzzy' ? 'найдена с расхождениями' : 'найдена дословно' }}</span>
-        {{ o.summary }}
+        <template v-if="o.quoteStatus === 'fuzzy'">Модель предложила «{{ o.modelQuote }}». Сверьте с выделенным фрагментом.</template>
+        <template v-else>{{ o.summary }}</template>
       </div>
+      <slot />
     </div>
     <div ref="body" class="pane-body">
       <div v-if="error" class="notice bad">{{ error }} <button class="link" @click="load">Повторить</button></div>
@@ -60,13 +65,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
       </div>
       <template v-else>
         <div v-for="t in interview.turns" :key="t.index" class="turn" :class="{ hit: t.index === o.turnIndex, me: t.speaker === interview.interviewer }" :title="t.speaker === interview.interviewer ? 'Интервьюер' : 'Респондент'">
-          <span class="who">{{ t.start !== null ? timecode(t.start) : '' }}</span>
+          <span class="who"><b>{{ t.speaker === interview.interviewer ? 'Интервьюер' : t.speaker }}</b>{{ timecode(t.start) }}</span>
           <p v-if="parts(t)">{{ parts(t)![0] }}<mark>{{ parts(t)![1] }}</mark>{{ parts(t)![2] }}</p>
           <p v-else>{{ t.text }}</p>
         </div>
       </template>
     </div>
-    <div class="pane-note">Персональные данные скрыты при загрузке — так текст видела модель.</div>
+    <div class="pane-note">Автоматическая маскировка может пропустить личные данные.</div>
   </aside>
 </template>
 
@@ -77,14 +82,15 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 .ivtabs button { font: 500 12px var(--mono); padding: 0 8px; min-height: 32px; min-width: 32px; border-radius: 3px; color: var(--ink-3); white-space: nowrap; }
 .ivtabs button:hover { background: var(--hover); color: var(--ink); }
 .ivtabs button.on { background: var(--ink); color: var(--bg); }
-.pane-info { padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.pane-info { max-height: 50%; overflow-y: auto; overflow-wrap: anywhere; padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
 .pane-info h3 { font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
 .pane-q { margin-top: 10px; padding: 10px 12px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; }
 .pane-q .label { display: block; margin-bottom: 4px; }
 .pane-body { position: relative; flex: 1; overflow-y: auto; padding: 8px 8px 80px; }
-.turn { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 7px 8px; border-radius: 4px; }
+.turn { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 7px 8px; border-radius: 4px; }
 .who { font: 11.5px/1.75 var(--mono); color: var(--ink-3); }
-.turn p { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+.who b { display: block; font: 500 12px/1.6 var(--sans); }
+.turn p { overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
 .turn.me p { color: var(--ink-3); }
 .turn.hit { background: var(--sel-soft); }
 .turn.hit .who { color: var(--sel); }

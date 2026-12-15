@@ -6,9 +6,9 @@ function detail(s: RunStep): string {
   const m = s.meta;
   if (s.status !== 'done' || !m) return s.attempts > 1 ? `попытка ${s.attempts}` : '';
   if (s.name.startsWith('extract:')) {
-    const ok = (m.exact ?? 0) + (m.fuzzy ?? 0);
+    const ok = m.exact ?? 0;
     const bad = (m.not_found ?? 0) + (m.interviewer ?? 0);
-    return `${ok} ${plural(ok, ['цитата проверена', 'цитаты проверены', 'цитат проверено'])}${bad ? `, ${bad} отброшено` : ''}`;
+    return `${ok} ${plural(ok, ['дословная цитата', 'дословные цитаты', 'дословных цитат'])}${m.fuzzy ? `, на проверку — ${m.fuzzy}` : ''}${bad ? `, ${bad} отброшено` : ''}`;
   }
   if (s.name === 'themes' && m.themes !== undefined) return `${m.themes} ${plural(m.themes, ['тема', 'темы', 'тем'])}`;
   return '';

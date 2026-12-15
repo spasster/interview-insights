@@ -6,7 +6,9 @@ const { data: study, error, status, refresh } = useAsyncData(`study-${id}`, () =
   deep: true, // интервьюера меняем прямо в данных
   lazy: true,
 });
-const readonly = computed(() => !!study.value?.isDemo);
+const access = useCapabilities();
+const readonly = computed(() => !!study.value?.isDemo || access.value?.demoOnly);
+const unavailable = computed(() => access.value?.runMode === 'unconfigured');
 
 const activeStudy = useState<string | null>('activeStudy');
 activeStudy.value = id;
@@ -54,18 +56,18 @@ async function removeInterview(i: InterviewSummary) {
   }
 }
 
-// Запуск разбора. На публичном демо новый прогон закрыт паролем (403) — тогда показываем поле.
+// Условия запуска известны ещё до загрузки файлов.
 const starting = ref(false);
 const startError = ref('');
-const needPassword = ref(false);
-const password = ref(runPassword.get());
+const needPassword = ref(access.value?.runMode === 'password');
+const password = useRunPassword();
 
 async function start() {
+  if (starting.value || unavailable.value || !study.value?.interviews.length) return;
   starting.value = true;
   startError.value = '';
   try {
     const run = await api<{ id: string }>(`/studies/${id}/runs`, { method: 'POST', headers: { 'x-run-password': password.value } });
-    runPassword.set(password.value);
     await navigateTo(`/runs/${run.id}`);
   } catch (e) {
     const err = e as { statusCode?: number; data?: { runId?: string } };
@@ -90,7 +92,7 @@ const minutes = (s: number | null) => (s ? `${Math.round(s / 60)} мин` : null
 <template>
   <div class="view">
     <AppBar :crumbs="[{ text: 'Исследования', to: '/' }, { text: study?.title ?? '…' }]">
-      <button v-if="study && !readonly" class="btn primary" :disabled="!count || starting" @click="start">
+      <button v-if="study && !readonly" class="btn primary" :disabled="!count || starting || unavailable || (needPassword && !password)" @click="start">
         {{ starting ? 'Запускаю…' : 'Запустить разбор' }}
       </button>
     </AppBar>
@@ -112,8 +114,10 @@ const minutes = (s: number | null) => (s ? `${Math.round(s / 60)} мин` : null
 
         <template v-else-if="study">
           <div v-if="readonly" class="notice demo-note">
-            <b>Это пример — только просмотр.</b>
-            <NuxtLink to="/studies/new" class="btn small primary">Создать своё исследование</NuxtLink>
+            <b>Синтетические интервью · только просмотр</b>
+            <NuxtLink v-if="study.runs[0]" :to="`/runs/${study.runs[0].id}`" class="btn small primary">Открыть демо-отчёт</NuxtLink>
+            <CopyDemo :study-id="study.id" />
+            <NuxtLink v-if="!access?.demoOnly" to="/studies/new" class="link">Создать своё исследование</NuxtLink>
           </div>
 
           <header class="head" :style="readonly ? 'margin-top: 20px' : ''">
@@ -121,12 +125,13 @@ const minutes = (s: number | null) => (s ? `${Math.round(s / 60)} мин` : null
             <p v-if="study.goal" class="goal">{{ study.goal }}</p>
           </header>
 
+          <RunAvailability v-if="unavailable && !readonly" />
           <!-- Запуск: пароль, ошибка и подсказка про число интервью. Кнопка — в верхней полосе -->
           <div v-if="!readonly && (needPassword || startError || (count > 0 && count < 3) || !count)" class="block stack" style="--gap: 10px">
             <div v-if="needPassword" style="max-width: 320px">
               <label for="pw">Пароль для запуска</label>
               <input id="pw" v-model="password" type="password" autocomplete="off" @keydown.enter="start" />
-              <p class="hint">На демо разбор тратит кредиты API, поэтому запуск по паролю. Готовые отчёты открыты.</p>
+              <p class="hint">Пароль нужен для запуска и продолжения разбора.</p>
             </div>
             <div v-if="startError" class="notice bad">{{ startError }}</div>
             <p v-if="!count" class="muted">Чтобы запустить разбор, сначала загрузите расшифровки.</p>
@@ -150,6 +155,7 @@ const minutes = (s: number | null) => (s ? `${Math.round(s / 60)} мин` : null
                   <strong class="ttl" :title="i.title || i.filename">{{ i.title || i.filename }}</strong>
                   <span class="spacer" />
                   <template v-if="readonly" />
+                  <span v-else-if="i.locked" class="mono">в разборе</span>
                   <template v-else-if="confirmDelete === i.id">
                     <span class="mono ivn">удалить?</span>
                     <button class="link meta tap" @click="removeInterview(i)">да</button>
@@ -162,20 +168,21 @@ const minutes = (s: number | null) => (s ? `${Math.round(s / 60)} мин` : null
                 </p>
                 <div class="interviewer">
                   <span class="muted">Интервьюер:</span>
-                  <span v-if="readonly">{{ i.interviewer }}</span>
+                  <span v-if="readonly || i.locked">{{ i.interviewer }}</span>
                   <select v-else :value="i.interviewer" :aria-label="`Интервьюер в ${i.filename}`" @change="setInterviewer(i, ($event.target as HTMLSelectElement).value)">
                     <option v-for="sp in i.speakers" :key="sp" :value="sp">{{ sp }}</option>
                   </select>
                   <span class="muted sample">«{{ i.samples[i.interviewer] }}»</span>
                 </div>
                 <p v-if="rowError[i.id]" class="field-error">{{ rowError[i.id] }}</p>
-                <p v-else-if="saved[i.id]" class="hint" style="margin: 0" role="status">Сохранено. Чтобы учесть, запустите разбор заново.</p>
+                <p v-else-if="saved[i.id]" class="hint" style="margin: 0" role="status">Сохранено.</p>
               </li>
             </ul>
             <p v-if="count && !readonly" class="hint">
-              Интервьюера сервис определяет сам — по вопросам. Если ошибся, поменяйте: его слова не попадают в цитаты.
+              Проверьте, кто задаёт вопросы. После запуска состав разбора и роли участников фиксируются. Новые файлы попадут в следующий разбор.
             </p>
 
+            <p v-if="!readonly" class="hint">Проверьте, что в файлах и их названиях нет личных данных. Автоматическая маскировка может что-то пропустить.</p>
             <div v-if="!readonly" style="margin-top: 12px"><UploadZone :study-id="study.id" :slots="10 - count" @uploaded="uploaded" /></div>
           </div>
 

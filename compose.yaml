@@ -25,6 +25,7 @@ services:
     build: { context: ., dockerfile: apps/api/Dockerfile }
     env_file: .env
     environment:
+      DEMO_ONLY: "${DEMO_ONLY:-false}"
       DATABASE_URL: postgresql://insights:insights@postgres:5432/insights
       REDIS_URL: redis://redis:6379
     # Наружу смотрит только web; API доступен через его /api
@@ -48,7 +49,7 @@ services:
     build: { context: ., dockerfile: apps/web/Dockerfile }
     environment:
       NUXT_API_URL: http://api:3001
-    ports: ["3000:3000"]
+    ports: ["${WEB_HOST:-127.0.0.1}:3000:3000"]
     depends_on:
       api: { condition: service_started }
 

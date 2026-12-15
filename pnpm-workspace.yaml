@@ -6,3 +6,8 @@ onlyBuiltDependencies:
   - "@nestjs/core"
   - esbuild
   - msgpackr-extract
+# Закрывают находки pnpm audit: node-tar 7 приходит через сборщик Nuxt (@vercel/nft → node-pre-gyp),
+# effect 3.20 — через @prisma/config. Убрать, когда Nuxt и Prisma обновят зависимости сами.
+overrides:
+  tar: 8.1.5
+  effect: 3.22.5

@@ -43,9 +43,11 @@ flowchart LR
   W --> A["api<br/>NestJS"]
   A -- задача --> Q[("Redis<br/>BullMQ")]
   Q --> K["worker<br/>NestJS"]
+  A <--> DB[(PostgreSQL)]
+  DB <--> K
   K --> L["адаптер<br/>модели"]
-  A --> DB[(PostgreSQL)]
-  K --> DB
+  L ~~~ P1["· · · · · · · · ·"]:::pad
+  classDef pad fill:none,stroke:none,color:transparent
 ```
 
 Шаги разбора:
@@ -58,6 +60,8 @@ flowchart LR
   V -- похожа --> R["На проверку<br/>человеку"]
   V -- нет --> X[Отброшена]
   T --> O["Код:<br/>счёт по<br/>интервью"]
+  O ~~~ P2["· · · · · · · · ·"]:::pad
+  classDef pad fill:none,stroke:none,color:transparent
 ```
 
 1. Nuxt 4 и NestJS позволяют писать интерфейс и сервер на привычном мне TypeScript. API и воркер собираются из одного Dockerfile.
